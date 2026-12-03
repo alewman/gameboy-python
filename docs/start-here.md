@@ -56,7 +56,7 @@ Fields the machine table needs (each with its source in a comment, as
 sms-python does):
 
 - `model` (dmg, mgb, sgb, sgb2, cgb, agb) and `revision` (0, A, B, C, … E);
-- `boot_rom` (real ROM path by default, see "Boot ROMs" below; quickboot / SameBoy's as labelled fallbacks);
+- `boot_rom` (real ROM path by default, see "Boot ROMs" below; SameBoy's open ROM as the labelled fallback, else skip-boot);
 - `cgb_mode` (CGB hardware running a CGB cartridge vs DMG compatibility
   mode, chosen by the boot ROM from header byte $0143 and latched in KEY0);
 - `oam_bug` (DMG/MGB/SGB yes; CGB/AGB no: `pandocs/OAM_Corruption_Bug.md`);
@@ -249,8 +249,10 @@ output is pinned; the analogue stage is a labelled fit.
 
 The boot ROMs are Nintendo's; never ship them, never copy them into this
 repository. **Decided (Aubrey, 2026-10-05): every harness boots with the
-real boot ROM; `quickboot.bin` only when no real ROM is available; SameBoy's
-open ROM is a last fallback, labelled.** The path is configurable (`--boot`,
+real boot ROM; SameBoy's open ROM is a last fallback, labelled; else the
+skip-boot state.** (The 2026-10-05 decision put dmg-sim's `quickboot.bin`
+second; it was set aside on 2026-11-26 and its path removed in `3d1d93e`:
+provenance.md "Author respect".) The path is configurable (`--boot`,
 or `GAMEBOY_BOOT_ROM`; otherwise a No-Intro `[BIOS]` set under `GAMEBOY_NOINTRO_DIR` or
 `NO_INTRO_DIR`); a `.zip` is read in place. The images, identified 2026-10-05:
 

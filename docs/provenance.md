@@ -26,8 +26,9 @@ the Excluded row).
 The fetched trees and builds (`reference/src/dmg-sim`, `dmg-schematics`, `gbdoc`,
 `reference/build-gateboy`, `reference/trash/excluded-2026-11-12/DMG-CPU-Inside`) moved
 unopened to `/data/backup/gameboy-python-furrtek-lineage-2026-11-26/`. `reference/build-iverilog`
-(Icarus Verilog, GPL-2.0, built only for dmg-sim) is not in the lineage and stays where it is,
-unpinned. The repository's history before 2026-11-19 was reset to one commit, so earlier uses
+(Icarus Verilog, GPL-2.0, built only for dmg-sim) is not in the lineage; with nothing left to
+simulate it moved to `/data/backup/gameboy-python-cleanup-2026-12-02/` on 2026-12-02, beside 520
+stale `reference/build/compat_rom_*.tmp` copies `scripts/compat_sweep.py` had left. The repository's history before 2026-11-19 was reset to one commit, so earlier uses
 are known from the documents only.
 
 The earlier text "furrtek's DMG-CPU-Inside is not used" (validation.md, 2026-10-05 and
@@ -59,21 +60,21 @@ dmg-sim's speed and fitted delays, "every miss run on dmg-sim") are kept, dated,
 **Gates.** No rung was the die rung here: dmg-sim was a judge to consult, never a gate. The
 one gate that used the lineage, milestone 1's `test_quickboot` (the 66 Mooneye ROMs booted from
 quickboot), is removed; `test_real_boot_rom` (the same ROMs from Nintendo's ROM, read in place)
-and the skip-boot suites carry the claim. The Rust tiers' rung 4 still lists
-`mooneye-dmg-quick/*` jobs (they read quickboot through this repository's `reference/`): a
-carry-down for gameboy-rust and gameboy-rust-fast, in their own gated session.
+and the skip-boot suites carry the claim. The Rust tiers' rung 4 listed `mooneye-dmg-quick/*`
+jobs (they read quickboot through this repository's `reference/`); the carry-down is done:
+gameboy-rust `cd31eff` ("drop the quick boot"), merged into gameboy-rust-fast as `5a64cc9`, every
+rung passing against this repository at `3d1d93e` (`980ad91` in both; gameboy-rust-fast
+`df766a0`).
 
 ### Lineage notes on the judges that remain
 
 - **GBMicrotest** (aappleby, MIT): "All tests in this repo have been checked on real hardware
   (version DMG-CPU-08 I believe)" (its README), so its verdicts are hardware results. It was
-  written "to debug GateBoy", by GateBoy's author. Kept as a gate (481 passes) for now; whether
-  a hardware-checked test written alongside a port of furrtek's schematics is in the lineage is
-  Aubrey's call.
+  written "to debug GateBoy", by GateBoy's author. Its tests are his own, checked on real
+  hardware, so they are not in furrtek's lineage: **kept** as a gate (481 passes; Aubrey,
+  2026-11-26; emulator-lineage `docs/sources.md`, the test-suites row).
 - **Pan Docs** (CC0): lists Furrtek among its authors and links his schematics and his Game Boy
-  Printer page in its references. Facts cited here from Pan Docs should be checked page by page
-  for ones that rest on him (the Game Boy Printer page links his write-up; nothing here uses the
-  printer).
+  Printer page in its references. Checked page by page on 2026-12-02: the next section.
 - **SameBoy** (Expat), **Mooneye** (MIT), **GBCTR** and **gb-research** (Gekkio, own decap of
   an SGB-CPU 01), **Mealybug Tearoom**, **SameSuite**, **AGE**, **blargg**, **Gambatte's
   suite**, **docboy**, **dmg/cgb-acid2**: their fetched trees name none of furrtek, his
@@ -87,6 +88,39 @@ carry-down for gameboy-rust and gameboy-rust-fast, in their own gated session.
   Pan Docs' STOP page with LIJI's flowchart and SameBoy `stop()`, which were beside it. The STOP
   outcomes on DMG stay untested here (HYPOTHESIS; sm83-python provenance.md S11-S12 say what
   would settle them). No behaviour changed.
+
+### Pan Docs, page by page (2026-12-02)
+
+Every Pan Docs page this repository cites for a fact (in `src/` and in docs/start-here.md,
+timing.md, undocumented-behavior.md, cartridge.md, sgb.md, validation.md: 40 pages), at the
+pinned `0191af06`, was checked two ways. **The page text**: searched for furrtek, DMG-CPU-Inside,
+msinger, dmg-sim, dmg-schematics, gbdoc, GateBoy, metroboy, dmgcpu, emu-russia, SonoSooS,
+aappleby and "schematic". **The page's history**: gbdev/pandocs issues and pull requests (bodies,
+comments and reviews, through GitHub's search) for furrtek, DMG-CPU-Inside, schematic(s),
+msinger, dmgcpu, GateBoy and SonoSooS, each hit read; the timer diagrams' commits through the
+GitHub API. No page text attributes anything to furrtek or his lineage; four pages' histories
+do, and one editor (SonoSooS, whose *Gameboy CPU internals* is set aside) touched two of them.
+
+| Pan Docs page(s) | What the board takes (where) | Lineage found | Other evidence | Result |
+| --- | --- | --- | --- | --- |
+| `Timer_and_Divider_Registers.md`, `Timer_Obscure_Behaviour.md` | the counter, TIMA's falling-edge rule, the one-M-cycle reload and its write rules, the DIV-write and TAC-change edges, the TAC-disable glitch (`timer.py`, `machines.py` `tac_disable_glitch`); DIV-APU on the counter's bit 12 falling edge, a DIV write ticking it (`board.py`) | not in the text. History: pull request #543 (2024, the timer-bug rewrite and its diagrams): "The bulk of this research hails from @Gekkio's currently-unpublished (...) schematics (DMG-CPU-Inside was originally being used, but several finer yet crucial details were unclear; gekkio cleared those up)"; issue #492 (2023) on the DIV-APU tap: "that section was written referencing DMG-CPU-Inside" | TEST ROM: Mooneye `acceptance/timer/*` (13, hardware-checked) and `rapid_toggle` (which overrules Pan Docs' "CGB no" for the TAC glitch); SameSuite `apu/div_write_trigger*`, `div_trigger_volume_10` (pass, `tests/cgb_suites_pass.txt`); blargg `dmg_sound` 12/12 | **backed**: every rule the board takes has a hardware-run test; the diagrams are partly in the lineage and nothing here rests on them alone |
+| `Power_Up_Sequence.md`, `Hardware_Reg_List.md` | the post-boot registers and I/O (`board.py` `_skip_boot`, `_skip_boot_cgb`), the register map | not in the text. History: pull request #535 (2024, SonoSooS: registers not set by the boot ROM marked `??`, "likely from schematics" as the future proof); his Pan Docs edit, not his set-aside document | TEST ROM: Mooneye `boot_regs-*`, `boot_hwio-*` (pass); the board running the real boot ROMs | **backed** |
+| `Audio.md`, `Audio_details.md`, `Audio_Registers.md` | the DIV-APU rates, the mixer and the high-pass named in start-here.md and timing.md; the channel rules are gb-apu-python's | not in the text (`Audio_details.md` credits a figure to LIJI32). History: pull request #633 (2025, merged; NR43 clock shifts 14 and 15 freeze the noise channel, "EVER and ETOV are not connected (...) DMG-CPU-Inside 20_CHANNEL4.png"); issue #471 (2023; NR31 is 8 bits, "according to both dmg-cpu-inside and SameBoy") | inherited through the pinned core: gb-apu-python's `_noise_period` freezes on shifts 14 and 15, which SameBoy's 14-bit noise counter also implies (OBSERVED, `Core/apu.c` at `c458e7c5`: `counter &= 0x3FFF`, read through `1 << shift`; whether SameBoy took it from the same schematic is not known); NR31's 8 bits are SameBoy's and blargg `dmg_sound` 02's (TEST ROM) | **inherited**: NR31 backed; the NR43 freeze has only SameBoy beside the schematic and is reported to gb-apu-python for its own provenance (a CGB reading PCM34 with NR43 shift 14 would settle it) |
+| `Serial_Data_Transfer_(Link_Cable).md` | the 8,192 Hz and 262,144 Hz clocks, MSB first, $FF received with nothing attached (`serial.py`) | not in the text. History: issues #558 and #564 (2024, open) reason from DMG-CPU-Inside about open transfers and writing SB after SC; neither is in the pinned text and the board takes neither | TEST ROM: Mooneye `serial/boot_sclk_align` (facts 3 and 4 above); every blargg ROM reports through an internal-clock transfer | **backed** |
+| `Rendering.md`, `pixel_fifo.md`, `STAT.md`, `LCDC.md`, `Interrupt_Sources.md`, `OAM.md`, `Accessing_VRAM_and_OAM.md`, `Palettes.md`, `Window.md`, `Scrolling.md`, `Tile_Data.md`, `Tile_Maps.md` | the frame (456 dots, 154 lines), mode 3's length and the object penalty, the discarded first fetch, the STAT write glitch and blocking, line 153, object priority, VRAM/OAM/palette locking (`ppu.py`, `pixels.py`, `machines.py`) | none. History: pull request #379 (the "Rendering Internals" overhaul, which names schematics) is open and unmerged, so not in the pinned text | TEST ROM: Mooneye `ppu/*`, Gambatte, Mealybug, dmg-acid2, GBMicrotest; the pixel pipeline is docboy's (MIT) | **clean** |
+| `OAM_Corruption_Bug.md`, `OAM_DMA_Transfer.md`, `Memory_Map.md` | the OAM bug's triggers and patterns (`ppu.py`, `oam_bug`), the DMA's bus conflicts (`dma.py`), $FEA0-$FEFF reads (`fea0_read`) | none | TEST ROM: blargg `oam_bug` (8), Mooneye `oam_dma/*`, Gambatte `fexx_*` dumps | **clean** |
+| `Joypad_Input.md` | the P1 rows and the joypad interrupt (`joypad.py`); fact 5's settling | none | TEST ROM: Gambatte `jpadirq_*`; fact 5's settling time still needs a probe (unchanged) | **clean** (fact 5 stays open) |
+| `CGB_Registers.md` | KEY0, KEY1, HDMA, OPRI, $FF72-$FF75 (`board.py`) | none (pull request #580, KEY0, matched a search word; its body, comments and reviews name no lineage source) | TEST ROM: SameSuite `dma/*`, Gambatte CGB lists, Mooneye CGB | **clean** |
+| `Reducing_Power_Consumption.md` ("Using the STOP Instruction") | the STOP outcomes (`board.py` `_stop`) | none ("Source: Lior Halphon" on the flowchart). `CPU_Instruction_Set.md` beside it links SonoSooS's set-aside gist; it is not cited here | SameBoy `stop()` (OBSERVED); STOP on a DMG stays untested (HYPOTHESIS, as already noted) | **clean** |
+| `MBC1.md`, `MBC2.md`, `MBC3.md`, `MBC5.md`, `MMM01.md`, `The_Cartridge_Header.md`, `External_Connectors.md` | the MBCs and the header table (`cartridge/`) | none | TEST ROM: Mooneye `emulator-only/mbc*`, rtc3test, MBC3-Tester; MMM01 is documents only (as noted in cartridge.md) | **clean** |
+| `SGB_*.md` (7 pages) | the SGB packets, commands, VRAM transfer and border (`sgb.py`, `joypad.py`) | none | snes-python running the real SGB BIOS (`sgb.py`); `tests/test_sgb.py` | **clean** |
+| `References.md`, `Authors.md`, `Gameboy_Printer.md` | nothing (no printer here) | Furrtek among the authors; links to his schematics and his printer write-up | n/a | **not used** |
+
+Result: no fact this board takes from Pan Docs rests only on furrtek's lineage. No evidence tag
+here is lowered, nothing goes to the probe queue from this repository, and no behaviour changed.
+The one thin point is in the pinned sound core (the NR43 freeze), for gb-apu-python to record. The
+`0191af06` pin is older than Pan Docs' 2026-11 register edits (#702, #708); a repin re-runs the
+history search.
 
 ### Replacing a die-level answer
 
