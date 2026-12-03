@@ -10,6 +10,7 @@ from typing import Protocol
 
 from gameboy_python.cartridge.header import Header, parse_header
 from gameboy_python.cartridge.mbc import MBC1, MBC2, MBC3, MBC5, MMM01, Cartridge
+from gameboy_python.cartridge.megaduck import DUCK_CARTS, load_megaduck_cartridge
 
 
 class CartridgeConnector(Protocol):
@@ -59,6 +60,7 @@ def load_cartridge(rom: bytes, clock: Callable[[], float] | None = None) -> Cart
 
 
 __all__ = [
+    "DUCK_CARTS",
     "MBC1",
     "MBC2",
     "MBC3",
@@ -68,5 +70,6 @@ __all__ = [
     "CartridgeConnector",
     "Header",
     "load_cartridge",
+    "load_megaduck_cartridge",
     "parse_header",
 ]

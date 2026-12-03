@@ -86,12 +86,20 @@ OAM_IDLE_KIND = "write"  # the OAM-bug pattern an IDU step without an access cau
 class GameBoy:
     """One console: a machine row, a cartridge, an optional boot ROM, and all the units."""
 
+    #: the I/O wiring this class decodes (``Machine.io_map``); the Mega Duck's is
+    #: ``megaduck.MegaDuck``'s
+    io_map = "dmg"
+
     def __init__(
         self,
         cartridge: Cartridge,
         machine: Machine = DMG_B,
         boot_rom: bytes | None = None,
     ) -> None:
+        if machine.io_map != self.io_map:
+            raise ValueError(
+                f"the {machine.name} row needs its own board class (io_map {machine.io_map!r})"
+            )
         self.machine = machine
         self.cartridge = cartridge
         self.t = 0  # PPU dots (4.19 MHz T-cycles of real time) since power-on

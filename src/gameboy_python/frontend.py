@@ -23,6 +23,7 @@ BGB, SameBoy and mGBA share: docs/cartridge.md).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import sys
 import threading
 import time
@@ -31,9 +32,9 @@ from array import array
 from collections.abc import Callable
 from pathlib import Path
 
-from gameboy_python import GameBoy, load_cartridge
+from gameboy_python import GameBoy, MegaDuck, load_cartridge, load_megaduck_cartridge
 from gameboy_python.boot import find_boot_rom
-from gameboy_python.cartridge import parse_header
+from gameboy_python.cartridge import DUCK_CARTS, parse_header
 from gameboy_python.image import write_png, write_rgb_png
 from gameboy_python.machines import CLOCK_HZ, DOTS_PER_FRAME, MACHINES
 
@@ -125,7 +126,10 @@ def save_path(rom: Path) -> Path:
 
 
 def machine_for(rom: bytes) -> str:
-    """``cgb`` for a cartridge that asks for a Game Boy Color, else ``dmg``."""
+    """``megaduck`` for a Mega Duck image in ``DUCK_CARTS`` (a Duck image has no header to read),
+    ``cgb`` for a cartridge that asks for a Game Boy Color, else ``dmg``."""
+    if hashlib.sha1(rom).hexdigest() in DUCK_CARTS:
+        return "megaduck"
     return "cgb" if parse_header(rom).cgb_enhanced else "dmg"
 
 
@@ -169,16 +173,24 @@ class Console:
         image = read_rom(rom)
         self.machine = MACHINES[machine_for(image) if machine == "auto" else machine]
         self.cgb = self.machine.cgb_hardware
-        boot_rom, self.boot_label = (
-            (None, "skip-boot state") if boot == "skip" else find_boot_rom(self.machine.boot_rom)
-        )
-        if boot == "real" and self.boot_label != "real boot ROM":
-            raise SystemExit(f"no real {self.machine.boot_rom} boot ROM ({self.boot_label})")
-        self.cartridge = load_cartridge(image)
-        save = save_path(rom)
-        if save.exists():
-            self.cartridge.load_ram(save.read_bytes())
-        self.gb = GameBoy(self.cartridge, self.machine, boot_rom=boot_rom)
+        if self.machine.io_map == "megaduck":
+            # no boot ROM exists; the mapper comes from DUCK_CARTS (an unknown image stops here)
+            self.boot_label = "no boot ROM (Mega Duck)"
+            self.cartridge = load_megaduck_cartridge(image)
+            self.gb: GameBoy = MegaDuck(self.cartridge, self.machine)
+        else:
+            boot_rom, self.boot_label = (
+                (None, "skip-boot state")
+                if boot == "skip"
+                else find_boot_rom(self.machine.boot_rom or "DMG")
+            )
+            if boot == "real" and self.boot_label != "real boot ROM":
+                raise SystemExit(f"no real {self.machine.boot_rom} boot ROM ({self.boot_label})")
+            self.cartridge = load_cartridge(image)
+            save = save_path(rom)
+            if save.exists():
+                self.cartridge.load_ram(save.read_bytes())
+            self.gb = GameBoy(self.cartridge, self.machine, boot_rom=boot_rom)
         self.gb.apu.capture = True
         self.sample_rate = self.gb.apu.sample_rate
         self._frames = 0

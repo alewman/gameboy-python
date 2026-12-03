@@ -28,8 +28,9 @@ class Machine:
     name: str
     model: str  # "dmg", "mgb", "sgb", "sgb2", "cgb", "agb"
     revision: str  # "0", "A", "B", "C"; CGB "0".."E"
-    #: which No-Intro boot ROM image boots it (docs/start-here.md "Boot ROMs")
-    boot_rom: str
+    #: which No-Intro boot ROM image boots it (docs/start-here.md "Boot ROMs"); None: the
+    #: machine has no boot ROM (the Mega Duck: megaduck-info "System ROMs", DOC)
+    boot_rom: str | None
     #: monochrome PPU model; CGB hardware runs a DMG-compatible mode (KEY0) on top
     cgb_hardware: bool = False
     #: the OAM corruption bug (DMG/MGB/SGB yes, CGB/AGB no: Pan Docs OAM_Corruption_Bug.md;
@@ -65,6 +66,9 @@ class Machine:
     #: or E (SameBoy sm83_cpu.c GB_CONFLICT_PALETTE_CGB, model >= CGB_D; Mealybug m3_bgp_change
     #: and m3_obp0_change, CPU CGB C photos)
     palette_write_late: bool = False
+    #: the I/O page's wiring: "dmg" (the Game Boy's addresses and bit orders) or "megaduck" (the
+    #: Mega Duck's moved registers and swapped data lines, built by ``megaduck.MegaDuck``)
+    io_map: str = "dmg"
     #: has the machine been judged by a suite? Rows below are data only until then.
     certified: bool = False
 
@@ -120,6 +124,14 @@ MACHINES["cgb-c"] = Machine(
     scy_at_data_fetch=True,
     palette_write_late=True,
 )
+# The Mega Duck / Cougar Boy (Welback, 1993): a Game Boy with its I/O registers moved and partly
+# re-wired, a headerless cartridge with its own bank latches, and no boot ROM (megaduck-python
+# 4a1cb7c, docs/relation-to-gameboy.md). Its SoC is taken to behave as a DMG-CPU B behind that
+# wiring, so it keeps the DMG row's quirk flags: HYPOTHESIS (megaduck-python U1; no test ROM has
+# been run on a unit). Built by ``gameboy_python.megaduck.MegaDuck`` (``GameBoy`` refuses it).
+# Provisional (decision 1 of megaduck-python's handoff brief, taken 2026-12-02 as a default).
+MEGADUCK = Machine("Mega Duck", "megaduck", "-", None, io_map="megaduck")
+MACHINES["megaduck"] = MEGADUCK
 
 __all__ = [
     "CLOCK_HZ",
@@ -128,5 +140,6 @@ __all__ = [
     "DOTS_PER_LINE",
     "LINES_PER_FRAME",
     "MACHINES",
+    "MEGADUCK",
     "Machine",
 ]
