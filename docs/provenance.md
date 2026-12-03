@@ -130,3 +130,29 @@ sm83-python's 24 HALT cases); or a Super Game Boy (SGB-CPU 01, the die Gekkio tr
 Game Boy flash cartridge in Aubrey's Super Famicom (the Super Game Boy and the cartridge would
 be new hardware; the family's rule today is emulation only). Either is a decision for Aubrey, and any
 behaviour change that came of it would be a separate one.
+
+## The Mega Duck row (2026-12-02)
+
+What `megaduck.py` and `cartridge/megaduck.py` were written from (docs/megaduck.md has each fact
+with its tag):
+
+| Source | Terms | How used |
+| --- | --- | --- |
+| megaduck-info (bbbbbr, git `555c6fe`) | CC0-1.0 | facts, cited by section: register addresses, the LCDC bit table, the sound data conversions (MDI's two C expressions restated as Python), the mappers, start-up |
+| bbbbbr's Mega Duck `hardware.inc` | gbdev base CC0-1.0; the fork states no licence | facts only, as checked by megaduck-python (not opened again here) |
+| Sean Riddle, "Mega Duck Cart Dumping" | none stated | facts: the traced latch (D0, /RESET), the MD2 bank-0 line (tier 5, from MESS) |
+| megaduck-python `4a1cb7c` (census, docs) | MIT (the family's) | the 25 SHA-1s and their mappers; the unknowns U1-U10, C1-C3 |
+| MAME 0.285, `megaduck` driver | binary run as a closed box | outputs only: per-instruction PC/SP/cycles, write logs and end-of-run snapshots (`scripts/megaduck_mame_compare.py`) |
+
+Not read: MAME's Game Boy and Mega Duck source files (`nintendo/gb.cpp`, `bus/gameboy/*`,
+`video/gb_lcd.cpp`, `sound/gb.cpp`). Aubrey's 2026-11-26 ruling lets MAME's BSD-3 files be read
+for facts, but MAME's Game Boy files may carry furrtek's lineage, so here they are treated as
+set aside until their provenance is checked (an open question for Aubrey). Gameboy_MiSTer
+(`rtl/megaswizzle.sv`, unlicensed, possibly in the same lineage), SameDuck and the Analogue Pocket
+core were not opened. ManCloud's laptop schematics (GPL-3.0 documents) were not used: the
+laptops are not built.
+
+**Author respect:** megaduck-info's README credits Sean Riddle, Ruud van Falier, Nitro2k, Toxa,
+Youkal3, Zwenergy, Inside Gadgets, Kuddel and ManCloud and cites MAME and MiSTer; none of the
+furrtek lineage (megaduck-python's check, 2026-11-26). No fact in the row comes from a source in
+the lineage. No Pan Docs fact was added for the row.

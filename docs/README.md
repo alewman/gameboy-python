@@ -15,6 +15,7 @@ written (2026-10-05) and kept up as the board corrected them; handoff-brief is h
 | [validation.md](validation.md) | Every oracle by tier with pins and provenance quotes; the result protocols; the die-level models (dmg-sim and GateBoy, set aside 2026-11-26); SameBoy and MAME measured as detectors; what is not available; local romsets |
 | [provenance.md](provenance.md) | "Author respect" (2026-11-26): what furrtek's lineage (dmg-schematics, gbdoc, dmg-sim, GateBoy) was used for, what backs each fact now, what needs new evidence; the Pan Docs page-by-page check (2026-12-02) |
 | [sgb.md](sgb.md) | The HLE Super Game Boy (`sgb.py`): structure, state, each command, the picture, what it was validated against, open items |
+| [megaduck.md](megaduck.md) | The Mega Duck row (2026-12-02): its shape, each fact with its evidence, how it was judged (the 25 titles, MAME lockstep, seeded faults), what is open |
 | [mame-oracle.md](mame-oracle.md) | The verified MAME 0.285 recipe for `gameboy`, its output, six traps, and its measured score |
 | [handoff-brief.md](handoff-brief.md) | Historical (2026-10-05): the brief the board was built from: decisions, what the board needs from sm83-python, seven milestones with acceptance tests, constraints |
 

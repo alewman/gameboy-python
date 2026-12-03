@@ -14,6 +14,8 @@ what the board is and how to run it is in the [README](../README.md).
 - **Author respect**: furrtek's lineage is set aside (2026-11-26); 11 facts listed, 9 backed by
   other evidence, 2 needing new evidence (provenance.md "Author respect"). The Pan Docs page-by-page
   check is done (2026-12-02): no fact rests only on the lineage.
+- **Mega Duck row** (`megaduck`, `b7bca77`, provisional): below, "The Mega Duck row". Not yet
+  carried to the Rust tiers; the Rust pin below predates it.
 - **Next pin for the Rust tiers**: `adb82c5`, once Aubrey tags it
   (`git -C /data/emu/gameboy-python tag gameboy-rust-pin-5 adb82c5`).
 
@@ -47,6 +49,24 @@ M-cycle's `digital()`, the 44.1 kHz samples and `capture_state()` once a frame, 
 of blargg `dmg_sound` (12, DMG), `cgb_sound` (12, CGB, and 12-wave on `cgb-c`), five SameSuite
 APU ROMs and dmg-acid2: 31 of 31 identical, with 30 distinct sample hashes among them. The sm83-python diff is
 comments and docstrings only.
+
+## The Mega Duck row (`megaduck`, 2026-12-02)
+
+Added at `b7bca77` ([megaduck.md](megaduck.md)); the DMG path is unchanged (a subclass; `GameBoy`
+only refuses a row it does not decode). Measured at `b7bca77` on 2026-12-02, PyPy 3.11,
+`PYPY_GC_NURSERY=1M`, `nice taskset -c 0-19,21-31`, carts through `NO_INTRO_DIR`, MAME's logs
+from megaduck-python's (git-ignored) `tests/mame_traces/`.
+
+| Rung | Command | Count | Measured |
+| --- | --- | --- | --- |
+| Smoke (the DMG and CGB gate, after the row) | `python scripts/smoke.py --jobs 4` | pytest 169/169, Gambatte DMG 141/144, CGB 242/253; 0 regressions, 0 gains (the same as at `adb82c5`) | `b7bca77`, 2026-12-02 |
+| The row: decode, conversions, holes, power-on, mappers, frontend pick, PyPy layout, the 25 No-Intro images to their titles | `python -m pytest -q tests/test_megaduck.py` | 84 passed (59 unit, the 25 images; run as 4 shards of 21) | `b7bca77`, 2026-12-02 |
+| MAME lockstep, Armour Force (MD2, MAME's 3 s run of 2026-11-26) | `python scripts/megaduck_mame_compare.py ../megaduck-python/tests/mame_traces/megaduck-Armour_Force__World_/error.log "$NO_INTRO_DIR/Welback - Mega Duck/Armour Force (World).zip"` | agree: 1,119,253 instructions (PC, SP, T-cycles), 1,456 writes; last frame 22,724 of 23,040 pixels as MAME's snapshot | `b7bca77`, 2026-12-02 |
+| MAME lockstep, Puppet Knight (MD1, a 12 s run with the `$B000` tap, 2026-12-02) | the same script on `megaduck-Puppet_Knight__World_` | agree: 4,440,869 instructions, 4,960 writes (1,379 to `$B000`, 306 sound); last frame identical | `b7bca77`, 2026-12-02 |
+| Seeded faults (LCDC bits 6/0, LY/LYC, MD2 0 -> 0, NR32 unconverted) | by hand, the fast tests | 4 of 4 caught by `tests/test_megaduck.py`; the Armour Force lockstep catches none of the first two | 2026-12-02 |
+
+Not run for this change: the full `pytest`, the Gambatte pass lists in full, the Shootout (the
+coordinator's rule: curated smoke only; the change adds modules and one constructor check).
 
 ## Open
 

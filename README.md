@@ -40,6 +40,12 @@ CPU CGB C (`cgb-c`, the revision Gambatte's captures match). Cartridges: ROM-onl
 multicarts, MBC2, MBC3 with the real-time clock, MBC30, MBC5 (with rumble) and MMM01, which
 together cover 98.9 % of the licensed No-Intro dumps ([docs/cartridge.md](docs/cartridge.md)).
 
+The **Mega Duck** (`megaduck`, 2026-12-02, provisional) is a row too: the DMG behind the Duck's
+moved and re-wired registers, with no boot ROM and its MD1/MD2 cartridges chosen by SHA-1
+(`gameboy_python.megaduck.MegaDuck`; [docs/megaduck.md](docs/megaduck.md)). All 25 No-Intro
+images reach their titles, and two games agree with MAME 0.285 on every instruction, cycle and
+write; that the Duck behaves as a DMG-CPU B is a hypothesis no unit has tested.
+
 ## Install and play
 
 PyPy 3.11 is the intended interpreter; CPython works, more slowly.
