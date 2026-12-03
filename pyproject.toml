@@ -23,10 +23,12 @@ classifiers = [
 # The CPU and sound cores, pinned by revision, never a local path. Develop against local
 # checkouts with `pip install -e ../sm83-python -e ../gb-apu-python` after installing this.
 dependencies = [
-    # 1f312fa = sm83-python 95f2b8b and d4393c6 = gb-apu-python f0a7f48 after their history
-    # rewrites of 2026-11-21 (same trees).
-    "sm83-python @ git+https://github.com/alewman/sm83-python.git@1f312fa3c9e60c2fc43d7044ddf2a95219d0d36b",
-    "gb-apu-python @ git+https://github.com/alewman/gb-apu-python.git@d4393c6af0d634e637ff63a421278fd0c6b6700f",
+    # The cores' pushed mains of 2026-12-02: sm83-python 40c387f (from 1f312fa: comments and
+    # citations only, the author-respect re-citing) and gb-apu-python 98d785a (from d4393c6: the
+    # AGB row and the odd-T hold in run(); the DMG and CGB rows replay unchanged on this board,
+    # docs/status.md). gb-apu-python's local b6a5753 above it changes documents only.
+    "sm83-python @ git+https://github.com/alewman/sm83-python.git@40c387f6f0fb7c734e2981782db9e8217d41c745",
+    "gb-apu-python @ git+https://github.com/alewman/gb-apu-python.git@98d785ab0b549a24820496a81b84fb26ea3e1a90",
 ]
 
 [project.optional-dependencies]

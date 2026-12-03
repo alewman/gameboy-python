@@ -1,17 +1,19 @@
 # Documents
 
-Read in this order. Current results are in [validation.md](validation.md); start-here, timing,
+Read in this order. The gates, their commands and today's counts are in [status.md](status.md);
+the results' history is in [validation.md](validation.md); start-here, timing,
 cartridge and undocumented-behavior are the hardware reference gathered before the board was
 written (2026-10-05) and kept up as the board corrected them; handoff-brief is history.
 
 | Document | What it holds |
 | --- | --- |
+| [status.md](status.md) | Every gate (rung): its command, its count, the commit and date it was measured; the core pins; what is open |
 | [start-here.md](start-here.md) | The models as data and why DMG-CPU B; clocks; the memory map and which bus each range is on; I/O registers; interrupts, timer, joypad, serial; the PPU programming model, modes and output format; the APU; boot ROMs and the measured open replacements; a suggested module shape |
 | [timing.md](timing.md) | The M-cycle callback design and where in the M-cycle things land; the system counter and every timer quirk; when each IF bit rises; the PPU dot schedule and Mooneye's measured consequences; OAM DMA; the OAM corruption bug; the APU on the clock; CGB double speed |
 | [cartridge.md](cartridge.md) | Why MBCs live here; the connector and the proposed protocol; the header; MBC coverage measured over the local No-Intro sets; per-MBC registers and judges; save data |
 | [undocumented-behavior.md](undocumented-behavior.md) | Fifteen DMG quirks with their judges, the DMG revision table, contradictions C1–C10, open items |
 | [validation.md](validation.md) | Every oracle by tier with pins and provenance quotes; the result protocols; the die-level models (dmg-sim and GateBoy, set aside 2026-11-26); SameBoy and MAME measured as detectors; what is not available; local romsets |
-| [provenance.md](provenance.md) | "Author respect" (2026-11-26): what furrtek's lineage (dmg-schematics, gbdoc, dmg-sim, GateBoy) was used for, what backs each fact now, what needs new evidence |
+| [provenance.md](provenance.md) | "Author respect" (2026-11-26): what furrtek's lineage (dmg-schematics, gbdoc, dmg-sim, GateBoy) was used for, what backs each fact now, what needs new evidence; the Pan Docs page-by-page check (2026-12-02) |
 | [sgb.md](sgb.md) | The HLE Super Game Boy (`sgb.py`): structure, state, each command, the picture, what it was validated against, open items |
 | [mame-oracle.md](mame-oracle.md) | The verified MAME 0.285 recipe for `gameboy`, its output, six traps, and its measured score |
 | [handoff-brief.md](handoff-brief.md) | Historical (2026-10-05): the brief the board was built from: decisions, what the board needs from sm83-python, seven milestones with acceptance tests, constraints |
@@ -54,7 +56,8 @@ other, not out of any single document:
    MMM01 carts lie in their headers and are found by GBCTR's and Pan Docs'
    heuristics, which agree with MAME's software list.
 8. **SameSuite's APU tests are CGB tests**: only two pass on a DMG; the DMG
-   APU's judges are blargg `dmg_sound` and the die model.
+   APU's judges are blargg `dmg_sound` and the die model (the die model set aside
+   2026-11-26: blargg `dmg_sound` is the judge).
 9. **MAME's `PC` at a frame boundary is sometimes one past the instruction**
    (the SM83's fetch overlap), so test-result detection must look on both
    sides.

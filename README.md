@@ -8,10 +8,13 @@ This repository owns everything else: the system counter and timer, the picture 
 by dot, OAM and HDMA transfers, the serial port and joypad, the cartridge connector and the MBCs
 behind it, and the clock that ties them together.
 
-## Status (2026-11-12)
+## Status (2026-12-02, re-measured on the repinned cores)
 
-Judged against hardware captures, die models and other emulators
-([docs/validation.md](docs/validation.md) has every result, its oracle and its history):
+Judged against hardware-checked test ROMs, hardware captures and other emulators. The one die
+model left in the chain is Gekkio's VHDL, behind sm83-python's rung 5; msinger's dmg-sim is set
+aside ([docs/provenance.md](docs/provenance.md) "Author respect"). [docs/validation.md](docs/validation.md)
+has every result, its oracle and its history; [docs/status.md](docs/status.md) has every gate with
+its command, count and commit:
 
 | Judge | Result |
 | --- | --- |

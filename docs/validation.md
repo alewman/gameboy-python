@@ -71,7 +71,7 @@ need `--seconds 2` after the real boot ROM (about 1.4 s).
 | **MAME 0.285** `gameboy` | trace oracle for the CPU (`scripts/mame_trace.py`, [mame-oracle.md](mame-oracle.md)) | Mooneye acceptance **58/66** applicable: fails `ei_sequence`, `interrupts/ie_push`, `oam_dma/reg_read`, `ppu/lcdon_timing-GS`, `ppu/lcdon_write_timing-GS`, `ppu/stat_lyc_onoff`; no result in 3 s for `oam_dma/sources-GS`, `ppu/intr_2_mode0_timing_sprites`. blargg `mem_timing-2` passes, `dmg_sound` fails $0A, `oam_bug` fails $02 (no OAM bug). A detector only. |
 | Gambatte, mGBA, AGE (`c-sp/age`) | second detectors | not run here (GateBoy/LogicBoy was listed too; set aside 2026-11-26) |
 | Mealybug expected pictures, SameBoy-made blargg pictures | see above | — |
-| gbdev's **GBEmulatorShootout** (`38b926bd`, moved from daid) | the leaderboard at gbdev.io/GBEmulatorShootout: a test list with expected pictures | `scripts/shootout.py` scores the board as the leaderboard does: 230 of 258 (2026-11-08; SGB tests skipped); top there: docboy 258/261, Emulicious 254/261, SameBoy 253/264 |
+| gbdev's **GBEmulatorShootout** (`38b926bd`, moved from daid) | the leaderboard at gbdev.io/GBEmulatorShootout: a test list with expected pictures | `scripts/shootout.py` scores the board as the leaderboard does: **257 of 258** (re-run 2026-12-02 on the repinned cores, see "Repin and gates (2026-12-02)"; 230 on 2026-11-08; SGB tests skipped); top there: docboy 258/261, Emulicious 254/261, SameBoy 253/264 |
 
 SingleStepTests `sm83` belongs to the CPU core, not here; sm83-python's
 `docs/validation.md` covers it.
@@ -141,7 +141,8 @@ reads come a fitted number of dots after the pop. Every fitted constant is marke
 - **blargg `halt_bug`**: the screen matches the reference picture pixel for pixel (skip-boot and real
   boot ROM).
 - **GBMicrotest**: 478 of 513 pass (`scripts/gbmicrotest.py`; the passing set is held by
-  `tests/test_gbmicrotest.py`), SameBoy's count. 31 more report no result by protocol (screens,
+  `tests/test_gbmicrotest.py`), SameBoy's count. (Milestone 6's two protocol fixes made it 481,
+  the 481 lines of `tests/gbmicrotest_pass.txt` today: "Results: milestone 6" below.) 31 more report no result by protocol (screens,
   benches); 4 fail: `halt_op_dupe_delay` (expects DIV $55 after a HALT whose wake mine does not wait for: a halt-bug case I could not explain), `stat_write_glitch_l154_d`, `win0_b`, and `poweron_stat_006`
   passes only from the real boot ROM. The pieces that got here: the DMG STAT write glitch (seen as a
   read sees the mode), the line-start OAM pulse, LYC/HBlank/VBlank STAT interrupts that reach the
@@ -1107,3 +1108,19 @@ different reason: set aside for the author's wishes, provenance.md "Author respe
 Passages rewritten: GateBoy's source file names and gate-tag quote (this file's tier-4 table,
 undocumented-behavior.md C6: HYPOTHESIS), its build recipe (paths into the removed tree), and
 Gambatte's test-runner file (handoff-brief.md).
+
+## Repin and gates (2026-12-02)
+
+The cores moved to their pushed mains: sm83-python `1f312fa` -> `40c387f` (comments and
+citations only) and gb-apu-python `d4393c6` -> `98d785a` (the AGB row, the odd-T hold in
+`run()`). The DMG and CGB rows' sound streams hash identically under both pins (31 ROMs, every
+M-cycle's `digital()`, the samples, `capture_state()`: docs/status.md). Gates, on the repinned
+tree: `pytest` 1,110 passed (1 skipped, the frontend without pygame); smoke 0 regressions, 0
+gains; Gambatte DMG-08 1,695 and CGB-04c on `cgb-c` 2,892 from skip-boot, the pass lists' sets
+exactly (from the real boot ROMs 1,695 and 2,895: three `m2int_m3stat/nobg` ROMs pass only from
+the boot's phase, under the old pins too); Mealybug DMG 24, CGB D 20, CGB C 24 (held by pytest).
+
+**The Emulator Shootout: 257 of 258** (`scripts/shootout.py`; SGB tests skipped). Left: daid
+`speed_switch_timing_ly` (GBC). daid `ppu_scanline_bgp` (GBC), the other of the two named on
+2026-11-11, now passes; the change that moved it from 256 to 257 is not recorded in this file
+(the history before 2026-11-19 is one commit).
