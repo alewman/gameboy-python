@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A desktop window: play a cartridge with picture, sound, keyboard and gamepad.
 
     python -m gameboy_python play "Tetris (World) (Rev 1).zip"

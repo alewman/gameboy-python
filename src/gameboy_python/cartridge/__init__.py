@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Cartridges: the connector protocol, the header, and the memory bank controllers.
 
 This package imports nothing from the rest of the board (tests/test_boundaries.py).

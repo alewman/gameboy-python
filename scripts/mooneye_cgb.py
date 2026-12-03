@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run the Mooneye acceptance and misc ROMs that apply to a CPU CGB E on the CGB board.
 
     python scripts/mooneye_cgb.py [--boot skip|real] [--jobs 8] [NAME ...]

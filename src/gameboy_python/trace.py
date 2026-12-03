@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A JSON Lines trace of the board: sm83-python's record per boundary, with T-cycle times.
 
 Each line is ``{"t": <T-cycles at the start of the step>, "record": <sm83-python trace record>,

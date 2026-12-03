@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run Game Boy test ROMs headless on a locally built SameBoy and report each result.
 
 SameBoy is a detector here, not a judge (docs/validation.md): it is the most

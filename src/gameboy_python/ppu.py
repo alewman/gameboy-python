@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The PPU's timing, dot by dot: OAM scan, mode 3's length, LY, the STAT line, VBlank.
 
 One call to ``_dot`` per PPU dot (4 per M-cycle). Mode 3 is a **pixel stepper**: after the start-up

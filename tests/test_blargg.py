@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """blargg's CPU and timing tests on the board (hardware-verified tier).
 
 ``cpu_instrs`` (the eleven individual ROMs and the combined one), ``instr_timing`` and

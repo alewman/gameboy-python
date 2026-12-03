@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Gambatte's ``dmg08`` hardware tests: the board must keep passing what it passes today.
 
 ``tests/gambatte_dmg08_pass.txt`` (written from ``scripts/gambatte_dmg08.py --json``)

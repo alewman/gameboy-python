@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Count cartridge types (header byte $0147) across the local No-Intro Game Boy sets.
 
 Read-only: opens each zip, reads the first $150 bytes of each .gb/.gbc member,

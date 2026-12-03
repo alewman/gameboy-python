@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Tabulate a ``gambatte_dmg08.py --json`` result by test directory: board and SameBoy beside
 each other, only directories where either fails.  python scripts/gambatte_table.py RESULT.json"""
 

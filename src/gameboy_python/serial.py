@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Serial port with nothing attached (docs/start-here.md "Joypad and serial").
 
 SB shifts out MSB first with the internal clock at 8192 Hz. The clock is a toggle flip-flop that

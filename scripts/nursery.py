@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Give PyPy a small nursery before a script fans out over the cores.
 
 PyPy sizes its nursery (where new objects are made) from the processor's largest cache: 36 MB on

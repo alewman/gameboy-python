@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Mooneye acceptance tests applicable to the reference model (DMG-CPU B).
 
 Hardware-verified tier: each ROM's header names the consoles it was verified on; the ones that

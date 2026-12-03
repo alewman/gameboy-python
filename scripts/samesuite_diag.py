@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Show what a SameSuite ROM measured against what it expects (CGB E board).
 
     python scripts/samesuite_diag.py apu/channel_3/channel_3_delay [--frames 30] [--machine cgb]

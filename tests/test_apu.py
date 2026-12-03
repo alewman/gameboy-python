@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The APU on the board: blargg dmg_sound and cgb_sound, SameSuite's DMG DIV-APU tests and
 Gambatte's audio ROMs. The APU itself is gb-apu-python (pinned in pyproject.toml), which tests
 its own seams."""

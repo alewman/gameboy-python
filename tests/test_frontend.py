@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The frontend (frontend.py): its conversions without pygame, and a window driven headless
 (SDL's dummy drivers) through dmg-acid2, with a save written beside the image."""
 

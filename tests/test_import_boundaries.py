@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """cartridge/ must stay extractable, and the APU core (gb-apu-python) must stay a core: neither
 imports the board."""
 

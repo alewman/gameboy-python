@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Picture tests: the board's frame against reference pictures, pixel for pixel."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Cartridge boards: Mooneye emulator-only (MBC1, MBC1M, MBC2, MBC5), the MBC3 clock, MMM01."""
 
 from __future__ import annotations

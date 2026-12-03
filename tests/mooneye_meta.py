@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Which Mooneye acceptance ROMs apply to the reference model (DMG-CPU B).
 
 Every test's source carries a "Verified results" header naming the devices that pass:

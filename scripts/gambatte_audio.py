@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run Gambatte's ``_outaudio`` hardware tests that have a DMG-08 result and compare.
 
     python scripts/gambatte_audio.py [--skip-boot] [--write tests/gambatte_audio_pass.txt]

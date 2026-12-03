@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Run a Game Boy ROM: ``python -m gameboy_python ROM.gb``.
 
     python -m gameboy_python rom.gb --frames 60                  # run, print the serial text

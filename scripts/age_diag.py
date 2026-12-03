@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Show what an AGE test ROM measured against what it expects (CGB E board).
 
     python scripts/age_diag.py ly/ly-ncmE [--frames 40]

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """The quick gate: a curated slice of the slow suites, in minutes rather than hours.
 
     python scripts/smoke.py [--jobs N] [--set MODULE.NAME=VALUE ...] [--only pytest|dmg|cgb]

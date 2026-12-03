@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Write the PPU's 160x144 shade buffer as a PNG (no dependencies)."""
 
 from __future__ import annotations

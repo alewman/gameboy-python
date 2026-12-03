@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Readable, pure-Python Game Boy board built on sm83-python."""
 
 from gameboy_python.board import GameBoy

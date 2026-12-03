@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run the picture-judged CGB tests: cgb-acid-hell and Mealybug's CGB pictures (CPU CGB D).
 
     python scripts/cgb_pictures.py [--jobs 8] [--frames 260] [--revision cgb_d|cgb_c] [NAME ...]

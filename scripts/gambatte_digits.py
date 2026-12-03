@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Print the digits a Gambatte test ROM shows on the board (to compare with its name's ``out``).
 
 python scripts/gambatte_digits.py [--cgb] [--boot real|skip] ROM [ROM ...]

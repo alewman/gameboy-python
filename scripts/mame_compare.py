@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Compare the board's per-instruction registers with a MAME trace (scripts/mame_trace.py).
 
     python scripts/mame_compare.py TRACE.log ROM.gb --boot dmg_boot.bin [--start 0000]

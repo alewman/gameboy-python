@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The picture: OAM scan and mode 3 as a background fetcher, an object fetcher and two FIFOs.
 
 This machine only draws. STAT, the interrupts and the VRAM/OAM locks keep their timing from

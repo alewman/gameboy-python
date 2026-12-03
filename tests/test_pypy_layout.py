@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """PyPy keeps an instance's attributes in a fixed layout only up to 79: the 80th turns the
 instance into a dict and every ``self.x`` in the hot loops into a dict lookup. Each object of the
 board must have slots or stay under that."""

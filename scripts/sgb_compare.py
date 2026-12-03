@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Compare the HLE Super Game Boy's pictures (src/gameboy_python/sgb.py) with a judge's:
 snes-python running the real SGB BIOS (scripts/sgb_lle_run.py) or SameBoy's SGB
 (scripts/sgb_sameboy.py). Colours are compared at the SNES's 5 bits per channel.

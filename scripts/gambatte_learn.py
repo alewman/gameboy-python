@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Learn how Gambatte's test ROMs report, from the ROMs and their expected pictures alone.
 
     python scripts/gambatte_learn.py [--jobs J] [--stride N]

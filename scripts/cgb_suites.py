@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run SameSuite and the AGE test ROMs that apply to a CPU CGB E on the CGB board.
 
     python scripts/cgb_suites.py [same-suite|age] [--jobs 8] [--sameboy] [--json OUT] [NAME ...]

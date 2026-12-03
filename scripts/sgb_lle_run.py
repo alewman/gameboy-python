@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """The low-level Super Game Boy on snes-python (the real SGB BIOS on its SNES, gameboy-python as
 the Game Boy): save its 256 x 224 picture every N SNES frames, with the Game Boy's frame count
 at each, and every command packet the Game Boy sends. The judge for src/gameboy_python/sgb.py

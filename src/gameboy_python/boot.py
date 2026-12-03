@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Boot ROMs are bring-your-own, and the real one is the default (docs/start-here.md "Boot ROMs").
 
 Order: a configured path (``override`` or ``GAMEBOY_BOOT_ROM``, a raw image or a No-Intro

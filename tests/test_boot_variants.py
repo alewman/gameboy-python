@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The Mooneye set and blargg's serial tests, booted from a boot ROM (docs/handoff-brief.md).
 
 Milestone 1 required them to pass booted with the real DMG boot ROM *and* with dmg-sim's

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run a CGB test ROM on the CGB E board and compare its picture with a reference PNG.
 
     python scripts/cgb_picture.py ROM.gbc REFERENCE.png [--frames 60] [--boot real|skip] [--save out.png]

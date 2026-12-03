@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Boot the licensed No-Intro Game Boy dumps on the board and on SameBoy; compare the pictures.
 
     python scripts/compat_sweep.py [--model dmg|cgb] [--tier titles|all|failures] [--only FILE]

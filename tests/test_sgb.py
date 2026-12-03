@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The HLE Super Game Boy (sgb.py): synthetic packets through P1 writes and synthetic LCD lines
 through the PPU taps, no ROMs; then one game, where a No-Intro set is at $NO_INTRO_DIR."""
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run gbdev's GBEmulatorShootout test list on the board and score it as the leaderboard does.
 
     python scripts/shootout.py [--jobs N] [--only SUITE] [--json FILE] [--skip-boot]

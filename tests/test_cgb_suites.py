@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """SameSuite and AGE ROMs that pass on the CGB E board (milestone 7), cgb-acid2, Mealybug CGB D.
 
 ``tests/cgb_suites_pass.txt`` lists them (SameSuite 23 of 76, AGE 7 of 28 on 2026-10-10; the rest

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Gambatte's ``cgb04c`` hardware tests on the CPU CGB C row: keep passing what it passes today.
 
 ``tests/gambatte_cgb04c_pass.txt`` (written by ``scripts/gambatte_dmg08.py --cgb --machine cgb-c

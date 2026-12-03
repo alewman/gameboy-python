@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The Super Game Boy, high-level: what the SGB's SNES program does with a Game Boy's packets.
 
 A real Super Game Boy is a Game Boy on a SNES cartridge. The ICD2 chip between them hands the

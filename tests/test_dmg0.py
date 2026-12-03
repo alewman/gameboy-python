@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The DMG 0 revision: its boot ROM, and the one behaviour Mooneye says differs (milestone 6).
 
 Mooneye's three DMG 0 boot tests pass from the DMG0 boot ROM; ``ppu/stat_irq_blocking`` passes on

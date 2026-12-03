@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run every GBMicrotest ROM and report which pass ($FF82 = 1).
 
     python scripts/gbmicrotest.py [--write tests/gbmicrotest_pass.txt] [--jobs N]

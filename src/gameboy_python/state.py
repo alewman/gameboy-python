@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Immutable snapshots of the board, for debuggers, traces and tests.
 
 ``capture_board_state`` returns the CPU's own state (sm83-python's ``CPUState``) together with the

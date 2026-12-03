@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The system counter, DIV and the timer (docs/timing.md "The system counter").
 
 One 16-bit counter counts every T-cycle. DIV ($FF04) is its top byte; any write to DIV clears

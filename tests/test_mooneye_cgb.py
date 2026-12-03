@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Mooneye tests that apply to a CPU CGB E (milestone 7).
 
 A ROM applies when its ``pass:`` header names CGB or CGB ABCDE (tests/mooneye_meta.py). The

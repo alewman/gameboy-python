@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """SameBoy's Super Game Boy (its HLE SGB, model ``sgb-ntsc``) as a second detector for
 src/gameboy_python/sgb.py: run a game and save SameBoy's 256 x 224 picture (border included)
 every N frames, with SameBoy's colour correction off, so its colours are the SNES words

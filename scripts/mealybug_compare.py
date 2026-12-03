@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Score the board's pictures against Mealybug Tearoom's DMG-blob screenshots (pixel counts).
 
     python scripts/mealybug_compare.py [--frames 420] [--skip-boot] [--png-dir DIR]

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Run test ROMs and read their result protocols (docs/validation.md).
 
 * **Mooneye**: B, C, D, E, H, L = 3, 5, 8, 13, 21, 34 at ``LD B,B`` is a pass, all $42 a fail.

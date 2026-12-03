@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Memory bank controllers behind the connector protocol (docs/cartridge.md).
 
 ``read``/``write`` take the full 16-bit external-bus address and the board's T-cycle count; a
