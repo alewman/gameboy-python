@@ -51,10 +51,14 @@ CPU_TAG = ":maincpu"
 
 # A logerror action silently drops lines past 14 values (found on the Z80
 # boards); 15 here would be one too many, so A and F share a slot as AF.
+# MAME's trace command always writes its disassembly to the trace file: that goes to
+# /dev/null, so only the registers (the logerror action, into error.log) reach the
+# disk. The boot ROM is console firmware, run and observed, never disassembled or read
+# (Aubrey 2026-12-07); a game's disassembly is not kept either.
 TRACE_LUA = """\
 local dbg = manager.machine.debugger
 dbg.visible_cpu = manager.machine.devices["{cpu}"]
-dbg:command('trace cpu.trace,,noloop,{{logerror "%X %02X%02X %X %X %X %X %X %X %X %X %X %d %d\\\\n",\
+dbg:command('trace /dev/null,,noloop,{{logerror "%X %02X%02X %X %X %X %X %X %X %X %X %X %d %d\\\\n",\
 pc,a,f,b,c,d,e,h,l,sp,ie,if,totalcycles,beamy}}')
 dbg:command('wpset ff00,80,r,1,{{logerror "R %X %X %d\\\\n",wpaddr,wpdata,totalcycles; g}}')
 dbg:command('wpset ff00,80,w,1,{{logerror "W %X %X %d\\\\n",wpaddr,wpdata,totalcycles; g}}')

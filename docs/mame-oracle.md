@@ -41,11 +41,16 @@ again here):
 ```lua
 local dbg = manager.machine.debugger
 dbg.visible_cpu = manager.machine.devices[":maincpu"]
-dbg:command('trace cpu.trace,,noloop,{logerror "%X %02X%02X %X %X %X %X %X %X %X %X %X %d %d\\n",pc,a,f,b,c,d,e,h,l,sp,ie,if,totalcycles,beamy}')
+dbg:command('trace /dev/null,,noloop,{logerror "%X %02X%02X %X %X %X %X %X %X %X %X %X %d %d\\n",pc,a,f,b,c,d,e,h,l,sp,ie,if,totalcycles,beamy}')
 dbg:command('wpset ff00,80,r,1,{logerror "R %X %X %d\\n",wpaddr,wpdata,totalcycles; g}')
 dbg:command('wpset ff00,80,w,1,{logerror "W %X %X %d\\n",wpaddr,wpdata,totalcycles; g}')
 dbg:command("go")
 ```
+
+The trace file itself (MAME's disassembly of each instruction) goes to /dev/null since
+2026-12-07: the boot ROM is console firmware, run and observed, never disassembled or
+read. The earlier run's `cpu.trace` was moved out of the repository unopened
+(/data/backup/firmware-traces-2026-12-07/gameboy-python/).
 
 `error.log` lands in the **working directory**, not under `-homepath`
 (the script runs MAME with `cwd` set to the output directory). Measured:

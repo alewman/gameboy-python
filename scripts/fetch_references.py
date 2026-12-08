@@ -31,6 +31,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -38,7 +39,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = ROOT / "scripts" / "pinned_files.json"
 REPOS = ROOT / "scripts" / "pinned_repos.json"
 LIVE = {"live-document"}
-USER_AGENT = "Mozilla/5.0 (gameboy-python reference fetch)"
+# An honest, generic client name (no personal details); one request at a time, with a pause.
+USER_AGENT = "reference-fetch/1.0 (one-time pin of public documents)"
+PAUSE_SECONDS = 5
 # Where each archive is unpacked, relative to the archive's directory.
 UNPACK = {"game-boy-test-roms-v7.0.zip": "gbtr"}
 
@@ -48,6 +51,7 @@ def sha256(path: Path) -> str:
 
 
 def download(url: str) -> bytes:
+    time.sleep(PAUSE_SECONDS)
     # curl, as in famicom-python: some hosts refuse urllib whatever the User-Agent.
     result = subprocess.run(
         ["curl", "-sSfL", "--max-time", "300", "-A", USER_AGENT, url],
