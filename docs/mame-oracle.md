@@ -76,8 +76,10 @@ read. The earlier run's `cpu.trace` was moved out of the repository unopened
 1. **PC in a frame callback is not the instruction's address.** At the end of
    a frame, `cpu.state["PC"]` and `cpu.state["CURPC"]` were sometimes the
    address of the `JR -2` the test is parked on and sometimes one past it
-   (the SM83 overlaps the next opcode fetch). `mame_trace.py` therefore reads
-   `pc-2 … pc+1` and looks for `40 18 FE` (LD B,B; JR -2) at either offset.
+   (the SM83 overlaps the next opcode fetch). `mame_trace.py` therefore checks
+   `pc-2 … pc+1` for `40 18 FE` (LD B,B; JR -2) at either offset, inside MAME's
+   Lua, and writes only the 0/1 answer to `status.txt` (since 2026-12-07: no
+   opcode byte reaches the disk, a boot ROM being console firmware, never read).
    The trace line's `pc` *is* the instruction address (the `$0100`, `$0101`,
    `$0150` sequence at cartridge entry).
 2. **Without cartridge RAM, $A000 reads open bus $FF**, so the blargg text

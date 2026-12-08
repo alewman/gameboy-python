@@ -22,8 +22,11 @@ names MAME expects (``mame -listroms gameboy``), e.g. ``roms/gameboy/dmg_boot.bi
   access to $FF00-$FF7F and $FFFF, stamped with the *instruction's* start.
 
 A frame notifier writes ``status.txt`` once per emulated second with the two
-result protocols the suites use: the mooneye registers (B/C/D/E/H/L, and the
-opcodes at PC) and blargg's cartridge-RAM block at $A000.
+result protocols the suites use: the mooneye registers (B/C/D/E/H/L, and whether
+the CPU is parked on mooneye's end loop) and blargg's cartridge-RAM block at $A000.
+The end-loop check reads the bytes at PC inside MAME's Lua and writes only a 0/1
+flag: no opcode byte reaches the disk (a boot ROM is console firmware, never read;
+Aubrey 2026-12-07; until then the line carried the four bytes around PC).
 """
 
 from __future__ import annotations
@@ -79,9 +82,12 @@ status_sub = emu.add_machine_frame_notifier(function()
     local s = cpu.state
     -- When the frame ends, PC is sometimes the JR's own address and sometimes
     -- one past it (the SM83 overlaps the next opcode fetch; CURPC is no
-    -- better, checked 2026-10-05), so print pc-2 .. pc+1 and let the
-    -- reader look for LD B,B / JR -2 (40 18 FE) at either offset.
+    -- better, checked 2026-10-05), so look for LD B,B / JR -2 (40 18 FE) at
+    -- either offset here and write only the answer, never the bytes.
     local pc = s["PC"].value
+    local function b(a) return prog:read_u8(a & 0xFFFF) end
+    local parked = ((b(pc - 2) == 0x40 and b(pc - 1) == 0x18 and b(pc) == 0xFE)
+      or (b(pc - 1) == 0x40 and b(pc) == 0x18 and b(pc + 1) == 0xFE)) and 1 or 0
     local text = {{}}
     for a = 0xA004, 0xA1FF do
       local c = prog:read_u8(a)
@@ -89,8 +95,8 @@ status_sub = emu.add_machine_frame_notifier(function()
       text[#text + 1] = string.char(c)
     end
     log:write(string.format(
-      "frame %d pc %04X ops %02X %02X %02X %02X regs %02X %02X %02X %02X %02X %02X a000 %02X sig %02X %02X %02X text %s\\n",
-      frames, pc, prog:read_u8(pc - 2), prog:read_u8(pc - 1), prog:read_u8(pc), prog:read_u8(pc + 1),
+      "frame %d pc %04X endloop %d regs %02X %02X %02X %02X %02X %02X a000 %02X sig %02X %02X %02X text %s\\n",
+      frames, pc, parked,
       s["B"].value, s["C"].value, s["D"].value, s["E"].value, s["H"].value, s["L"].value,
       prog:read_u8(0xA000), prog:read_u8(0xA001), prog:read_u8(0xA002), prog:read_u8(0xA003),
       (table.concat(text):gsub("\\n", " / "))))
@@ -102,15 +108,14 @@ end)
 
 def verdict(line: str) -> str:
     fields = line.split()
-    ops = fields[5:9]
-    regs = fields[10:16]
-    if ["40", "18", "FE"] in (ops[:3], ops[1:]):
+    regs = fields[7:13]
+    if fields[5] == "1":  # parked on mooneye's end loop (LD B,B; JR -2), checked in MAME's Lua
         if regs == ["03", "05", "08", "0D", "15", "22"]:
             return "pass (mooneye)"
         if regs == ["42"] * 6:
             return "fail (mooneye)"
-    if fields[19:22] == ["DE", "B0", "61"] and fields[17] != "80":
-        return ("pass" if fields[17] == "00" else f"fail {fields[17]}") + " (blargg $A000)"
+    if fields[16:19] == ["DE", "B0", "61"] and fields[14] != "80":
+        return ("pass" if fields[14] == "00" else f"fail {fields[14]}") + " (blargg $A000)"
     return "no result yet"
 
 
@@ -126,8 +131,8 @@ def main() -> int:
     args = parser.parse_args()
     cart = args.cart.resolve()
     out = (args.out or ROOT / "tests" / "mame_traces" / f"{args.driver}-{cart.stem}").resolve()
-    if out.exists():
-        shutil.rmtree(out)
+    if out.exists():  # move the earlier run aside, never delete (house rule)
+        shutil.move(str(out), str(out.with_name(f"{out.name}.old-{time.strftime('%Y%m%d-%H%M%S')}")))
     out.mkdir(parents=True)
     shutil.copyfile(cart, out / cart.name)
     lua = "" if args.no_trace else TRACE_LUA.format(cpu=CPU_TAG)
