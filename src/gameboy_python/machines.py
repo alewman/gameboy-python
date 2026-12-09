@@ -91,7 +91,8 @@ MACHINES: dict[str, Machine] = {
     "dmg-c": _dmg("C"),
     "mgb": Machine("MGB", "mgb", "-", "MGB", boot_disable_value=0xFF),
     "sgb": Machine("SGB", "sgb", "-", "SGB"),
-    "sgb2": Machine("SGB2", "sgb2", "-", "SGB2"),
+    # the SGB2's boot ROM writes $FF to $FF50 as the MGB's does (Pan Docs Power_Up_Sequence.md)
+    "sgb2": Machine("SGB2", "sgb2", "-", "SGB2", boot_disable_value=0xFF),
     # CGB hardware: no OAM bug, no TAC-disable glitch, no STAT write glitch. Reference revision
     # CGB E (Aubrey 2026-10-05; SameSuite's APU suite passes in full only on E). Phase 2.
     "cgb": Machine(

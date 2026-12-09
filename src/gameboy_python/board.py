@@ -29,6 +29,8 @@ from gameboy_python.timer import Timer
 #: post-boot register values for DMG-CPU A/B/C (Pan Docs Power_Up_Sequence.md "CPU registers",
 #: confirmed by Mooneye boot_regs-dmgABC); F's Z is always set, H and C follow the header checksum
 POST_BOOT_DMG = {"a": 0x01, "b": 0x00, "c": 0x13, "d": 0x00, "e": 0xD8, "h": 0x01, "l": 0x4D}
+#: ... for an SGB or SGB2 (Pan Docs Power_Up_Sequence.md; A is the boot ROM's $FF50 value)
+POST_BOOT_SGB = {"a": 0x01, "b": 0x00, "c": 0x14, "d": 0x00, "e": 0x00, "h": 0xC0, "l": 0x60}
 #: ... and for a CGB (Pan Docs Power_Up_Sequence.md): a CGB game, and a DMG game in
 #: compatibility mode
 POST_BOOT_CGB = {"a": 0x11, "b": 0x00, "c": 0x00, "d": 0xFF, "e": 0x56, "h": 0x00, "l": 0x0D}
@@ -173,6 +175,9 @@ class GameBoy:
         if self.cgb:
             self._skip_boot_cgb()
             return
+        if self.machine.model in ("sgb", "sgb2"):
+            self._skip_boot_sgb()
+            return
         self.cpu.restore_state(CPUState(**POST_BOOT_DMG, f=f, sp=0xFFFE, pc=0x0100, if_=0x01))
         # DIV $AB; the low byte is the counter phase at handoff (TEST ROM: the only phase that
         # passes Mooneye boot_div-dmgABCmgb, verified on DMG ABC; OBSERVED: the real DMG boot ROM
@@ -190,6 +195,36 @@ class GameBoy:
         # quickboot, set aside: docs/provenance.md "Author respect")
         self.ppu.place(153, 396, 1)
         self.apu.skip_boot()
+        self.boot_mapped = False
+
+    def _skip_boot_sgb(self) -> None:
+        """The state the SGB and SGB2 boot ROMs leave at $0100 (2026-12-09).
+
+        Registers: Pan Docs Power_Up_Sequence.md (DOC): A $01 (SGB2 $FF, the value written to
+        $FF50, as ``boot_disable_value``), F $00, BC $0014, DE $0000, HL $C060. The rest is
+        OBSERVED by running the real SGB boot ROM on this board to $0100 over 66 SGB-enhanced
+        No-Intro games: P1's select bits $30 (both lines high after the last packet), BGP $FC and
+        LCDC $91 as the DMG's, and the hand-off time, which Pan Docs says depends on the header
+        (the packet routine sends a 1 bit a cycle faster than a 0): eight values a M-cycle apart,
+        1,955,900 to 1,955,928 T after power-on, DIV's counter and the PPU's dot moving together.
+        Skip-boot takes the commonest (14 of 66): counter $D844, line 153 dot 140 (the real time
+        is up to 4 T earlier or 24 T later for another header; boot from the real ROM to have it
+        exact). The sound registers read as the DMG's (Pan Docs's table gives the same values), but
+        no channel is on: the SGB boot ROM plays no chime, so NR52 reads $F0 at $0100 (OBSERVED
+        on the same runs; the DMG's $F1 failed Mooneye boot_hwio-S).
+        """
+        regs = dict(POST_BOOT_SGB, a=self.machine.boot_disable_value)
+        self.cpu.restore_state(CPUState(**regs, f=0x00, sp=0xFFFE, pc=0x0100, if_=0x01))
+        self.timer.counter = 0xD844
+        self.serial.sc = 0
+        self.dma.register = 0xFF
+        self.joypad.select = 0x30
+        self.ppu.bgp = 0xFC
+        self.ppu.write_lcdc(0x91)
+        self.ppu.stat_select = 0
+        self.ppu.place(153, 140, 1)
+        self.apu.skip_boot()
+        self.apu.ch1.enabled = False
         self.boot_mapped = False
 
     def _skip_boot_cgb(self) -> None:

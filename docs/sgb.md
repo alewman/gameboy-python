@@ -233,6 +233,17 @@ Red (900 frames) and Pokemon Yellow, Kirby's Dream Land 2, Link's Awakening DX, 
 Tetris DX (1,500) all load their borders from skip-boot; Donkey Kong and Mario's Picross did
 before and still do. The border then fades in as after the boot ROM ("The border fade").
 
+**The skip-boot hand-off on the `sgb`/`sgb2` rows** (2026-12-09, `board.py` `_skip_boot_sgb`,
+`POST_BOOT_SGB`): the registers, DIV, P1, the LCD's position and the sound state the SGB boot
+ROM leaves, OBSERVED from the real SGB/SGB2 boot ROMs on this board (66 SGB games: the hand-off
+at T 1,955,900-1,955,928 in 4-T steps, by header; the commonest value is taken). A is
+`boot_disable_value` ($01 SGB, $FF SGB2), F 0, BC $0014, DE $0000, HL $C060, SP $FFFE, DIV's
+counter $D844, P1 select $30, BGP $FC, LCDC $91, NR52 $F0 (channel 1 off: the SGB boot ROM
+plays no chime). `tests/test_mooneye_sgb.py` runs Mooneye's S tests on both rows from skip-boot
+and from the real boot ROMs: all pass from the boot ROMs; from skip-boot all but `boot_div-S`
+and `boot_div2-S` (expected failures: DIV's phase at the hand-off depends on the header, which
+the boot ROM sends as packets).
+
 ## Out of scope (not done, on purpose)
 
 - The BIOS's own artwork and data: the default border, the built-in palettes (1-A ... 4-H,

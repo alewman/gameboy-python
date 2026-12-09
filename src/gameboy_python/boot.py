@@ -39,6 +39,18 @@ LOCAL = {
         "Nintendo - Game Boy/[BIOS] Nintendo Game Boy Pocket Boot ROM (World).zip",
         "a8cb5f4f1f16f2573ed2ecd8daedb9c5d1dd2c30a481f9b179b5d725d95eafe2",
     ),
+    # The SGB-CPU's boot ROMs sit in No-Intro's SNES set as the cartridges' enhancement chips
+    # (2026-12-09)
+    "SGB": (
+        "Nintendo - Super Nintendo Entertainment System/"
+        "Super Game Boy SGB-CPU (World) (Enhancement Chip).zip",
+        "0e4ddff32fc9d1eeaae812a157dd246459b00c9e14f2f61751f661f32361e360",
+    ),
+    "SGB2": (
+        "Nintendo - Super Nintendo Entertainment System/"
+        "Super Game Boy 2 SGB2-CPU (Japan) (Enhancement Chip).zip",
+        "fd243c4fb27008986316ce3df29e9cfbcdc0cd52704970555a8bb76edbec3988",
+    ),
 }
 SAMEBOY_OPEN = (
     ROOT / "reference" / "src" / "SameBoy" / "build" / "bin" / "BootROMs" / "dmg_boot.bin"
