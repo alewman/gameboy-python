@@ -1,5 +1,9 @@
 # gameboy-python
 
+> **Lineage:** **gameboy-python** → gameboy-rust → gameboy-rust-fast → play-gb · cores:
+> sm83-python, gb-apu-python · fixes start here and flow down by merges ·
+> [family charter](https://github.com/alewman/emulator-lineage/blob/main/docs/charter.md)
+
 A readable, pure-Python emulator of Nintendo's **Game Boy** and **Game Boy Color**, written as
 a reference: every behaviour names its source, and correctness comes before speed. It is a
 board built on two cores: [sm83-python](https://github.com/alewman/sm83-python) runs the
