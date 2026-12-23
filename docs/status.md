@@ -16,6 +16,7 @@ a HuC3 is known, so these rest on documents.
 | --- | --- | --- |
 | Unit tests | `python -m pytest -q tests/test_huc.py` | 43 passed on CPython 3.14 and on PyPy 3.11 |
 | Seeded faults in the new rules | scratch script | 71 of 71 caught by `tests/test_huc.py` |
+| Every test | `python -m pytest -q`, PyPy 3.11, run in parts by file | 1,254 of 1,254 passed (1,211 before, and the 43 of `tests/test_huc.py`) |
 | Smoke | `python scripts/smoke.py` | pytest 212/212, Gambatte DMG 141/144, CGB 242/253; 0 regressions, 0 gains |
 | Which chip each image gets, before and after, 4,918 images of the six Game Boy sets | scratch script (at `b8e8370`; `228975f` does not touch the choice) | 22 change: 4 Mani (MBC1 to MMM01), 9 now HuC1, 9 now HuC3; 44 still refused |
 | The 35 runs that failed the sweep | scratch script on `compat_sweep.py`'s functions | 27 came up, 8 refused (chips not built); compatibility.md |
