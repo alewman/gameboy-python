@@ -83,7 +83,7 @@ Sample, Demo, Program):
 | MBC1M (multicart wiring, header says MBC1) | 8 | 0.3 | 99.4 | 3 |
 | HuC3 | 7 | 0.2 | 99.7 | built 2026-12-23 |
 | Pocket Camera | 3 | 0.1 | 99.8 | later |
-| MBC7 (tilt) | 3 | 0.1 | 99.9 | later |
+| MBC7 (tilt) | 3 | 0.1 | 99.9 | built 2026-12-23 |
 | MMM01 (menu header in the last 32 KiB) | 2 | 0.1 | 99.9 | built; corrected 2026-12-23 |
 | TAMA5, MBC6 | 1 each | | 100.0 | later |
 
@@ -134,7 +134,8 @@ MAME also lists unlicensed boards we do not count (`rom_sachen1/2`,
 | MBC5 | RAMG, ROMB low $2000, ROMB bit 8 $3000, RAMB $4000 (bit 3 = rumble) | Mooneye `emulator-only/mbc5/*` (8), "genuine MBC5 chip" | hardware-corrected |
 | HuC1, HuC3 | below | none checked on the chips is known | documents only |
 | MMM01 | `pandocs/MMM01.md` | none pinned; the menus of six cartridges and what they start | documents only |
-| MBC6, MBC7, TAMA5, Camera (not built) | `pandocs/*.md`; GBCTR chapters are stubs (5–9 lines each) | none pinned | |
+| MBC7 | below | none checked on the chip is known; docboy's 17 programs | documents only |
+| MBC6, TAMA5, Camera (not built) | `pandocs/*.md`; GBCTR chapters are stubs (5–9 lines each) | none pinned | |
 
 GBCTR's MBC1 chapter (327 lines) is the authority for MBC1 corner cases
 (zero-adjustment of BANK1, banks $20/$40/$60 reachable only through $0000 in
@@ -197,6 +198,37 @@ bit 0 in a scratch copy, all nine pass. They are a detector and are not in the t
 Both chips have `save_state()` and `load_state()` for every register, counter and the RAM. The board
 itself has no state file; a deep copy of it carries the chip (`tests/test_huc.py`).
 
+## MBC7
+
+`cartridge/mbc7.py` (2026-12-23): a tilt sensor and a serial EEPROM where other cartridges have RAM.
+The sources, for facts only: Pan Docs `MBC7.md`; Microchip's data sheet DS21712C (93LC46/56/66), read
+from the Wayback Machine; and the [forum thread](https://gbdev.gg8.se/forums/viewtopic.php?id=448)
+that Pan Docs cites, where endrift, Tauwasser, skaman and bbbbbr report what they found on real
+cartridges (THREAD: theirs, not measured by this project).
+
+| MBC7 | Evidence |
+| --- | --- |
+| $0A to $0000 and $40 to $4000 switch the registers on; address bits 4-7 choose one; $B000 reads $FF | DOC |
+| $2000: ROM bank, 7 bits | DOC |
+| $55 to $A000 erases the sample to $8000, $AA to $A010 takes one, and only after an erase | DOC |
+| lying flat reads $81D0, 1 g is about $70; X falls to the right, Y rises to the top | DOC; OBSERVED: Kirby rolls the way the tilt points, all four |
+| $A080: CS, CLK, DI and DO in bits 7, 6, 1 and 0; the inputs read back | DOC, THREAD |
+| the EEPROM's seven instructions, the 0 before a read, reads that run on, 4, 8 and 16 ms to program, off until EWEN | DOC (the data sheet) |
+| 128 words in the Kirbys, 256 in *Command Master* | THREAD (skaman opened one); here told by the ROM size, 8 or 16 Mbit, as he does |
+| ROM bank 0 stays 0; DO reads 1 when nothing drives it; clocks are lost while it programs; clocks between the last data bit and CS's fall do no harm; bits 2-5 of $A080 read 0; power-on state | HYPOTHESIS |
+
+**The tilt** is `tilt_x` and `tilt_y` on the cartridge, in counts of the sensor: 0 lies flat (the
+default), `GRAVITY` ($70) is 1 g, positive is right and up. A frontend may set them at any time;
+none here does yet.
+
+**Stand-ins:** a sample has no noise, however soon the CPU halts after it (DOC: it needs 1.2 ms of
+the cartridge's clock). The type byte $22 promises rumble; no document gives it a register, and
+nothing is there.
+
+No test program checked on the chip was found (searched 2026-12-23). docboy's suite (MIT,
+`e417e4e7`, 17 MBC7 programs, no hardware claimed) is a detector: 17 of 17 pass here. It is not in
+the tests.
+
 ## Save data
 
 Battery RAM (`+BATTERY` types; MBC2's internal RAM) and the MBC3 RTC are
@@ -205,6 +237,9 @@ the frontend writes `<rom>.sav`. For the RTC, use the de facto 48-byte
 trailer layout that SameBoy, BGB and mGBA share (SameBoy
 `Core/save_state.c`/`mbc.c`; UNVERIFIED which emulators agree byte for byte:
 check before promising compatibility).
+
+An MBC7 saves its EEPROM, 256 or 512 bytes: the words in order, each low byte first. No document
+gives an order, so another program's file may have the bytes of each word the other way round.
 
 A HuC1 saves its RAM alone. A HuC3 saves its RAM, then 140 bytes: the tag `HuC3`, 1, 0, 0, 0; the
 processor's 256 nybbles, two to a byte, the low one first; and the T-cycles into the running minute
