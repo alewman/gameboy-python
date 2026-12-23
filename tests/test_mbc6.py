@@ -305,11 +305,14 @@ def test_a_save_survives_a_restart():
     data = cart.save_ram()
     assert len(data) == 0x8000 + MBC6_TRAILER
     after = mbc6()
-    after.load_ram(data)
+    assert after.load_ram(data)
     assert after.ram == cart.ram and after.flash.protected
     assert (after.flash.data, after.flash.hidden) == (cart.flash.data, cart.flash.hidden)
-    after.load_ram(bytes(0x8000) + b"x" * MBC6_TRAILER)  # somebody else's trailer
+    # somebody else's trailer
+    assert not after.load_ram(bytes(0x8000) + b"x" * MBC6_TRAILER)
     assert not any(after.ram) and after.flash.hidden == cart.flash.hidden
+    assert after.load_ram(bytes(0x8000)) and not after.load_ram(bytes(0x7FFF))
+    assert not after.load_ram(data[:-1])
 
 
 def test_a_copy_of_the_board_carries_the_chip():

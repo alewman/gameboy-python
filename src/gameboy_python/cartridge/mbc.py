@@ -22,7 +22,11 @@ class Cartridge:
 
     def __init__(self, rom: bytes, header: Header) -> None:
         self.header = header
-        self.rom = bytes(rom) + bytes(max(0, 0x8000 - len(rom)))
+        rom = bytes(rom) + bytes(max(0, 0x8000 - len(rom)))
+        # A bank mask is a number of address lines, so a power of two: an image of another size
+        # (homebrew, or one trimmed) is filled up to the next with $FF, an erased chip's bytes.
+        # HYPOTHESIS; SameBoy reads the same (OBSERVED). Every licensed dump is a power of two.
+        self.rom = rom + b"\xff" * ((1 << (len(rom) - 1).bit_length()) - len(rom))
         self.ram = bytearray(header.ram_bytes)
 
     def read(self, address: int, t: int) -> int | None:
@@ -51,8 +55,12 @@ class Cartridge:
         """Battery-backed RAM to persist, or None."""
         return bytes(self.ram) if self.header.has_battery and self.ram else None
 
-    def load_ram(self, data: bytes) -> None:
+    def load_ram(self, data: bytes) -> bool:
+        """Take a save file's bytes, as many as there is RAM for. False when the file is not this
+        cartridge's save, too short, too long or with a part not understood: saving over it
+        would then lose something, so the host should keep it (``frontend.Console``)."""
         self.ram[: len(data)] = data[: len(self.ram)]
+        return len(data) == len(self.ram)
 
 
 class MBC1(Cartridge):
@@ -188,7 +196,10 @@ class MBC2(Cartridge):
         return bytes(self.ram) if self.header.has_battery else None
 
 
-RTC_TRAILER = 48
+#: the clock after the RAM in a save file (DOC: BGB's rtcsave page): five live registers and five
+#: latched ones, four bytes each, then the time of the save in eight bytes, or in four (old VBA)
+RTC_TRAILERS = (48, 44)
+CLOCK_BITS = (0x3F, 0x3F, 0x1F, 0xFF, 0xC1)  # the bits each clock register has
 
 
 class MBC3(Cartridge):
@@ -296,7 +307,8 @@ class MBC3(Cartridge):
         live = self.live
         if register == 0x08:
             live[0] = value & 0x3F
-            self.stamp = self.clock()  # a seconds write restarts the sub-second counter
+            self.stamp = self.clock()  # a seconds write restarts the sub-second counter,
+            self.frozen = 0.0  # a halted one's too (OBSERVED: SameBoy)
         elif register == 0x09:
             live[1] = value & 0x3F
         elif register == 0x0A:
@@ -360,19 +372,29 @@ class MBC3(Cartridge):
             data += int(self.clock()).to_bytes(8, "little")
         return data
 
-    def load_ram(self, data: bytes) -> None:
-        super().load_ram(data[: len(self.ram)])
-        if self.header.has_timer and len(data) >= len(self.ram) + RTC_TRAILER:
-            raw = data[len(self.ram) : len(self.ram) + RTC_TRAILER]
-            words = [int.from_bytes(raw[i : i + 4], "little") for i in range(0, 40, 4)]
-            self.live = [w & 0xFF for w in words[:5]]
-            self.latched = (words[5], words[6], words[7], words[8], words[9])
-            saved_at = int.from_bytes(raw[40:48], "little")
-            self.stamp = self.clock()
-            self.frozen = 0.0
-            if not self.halted:  # the battery kept it running while the console was off
-                self.stamp -= max(0, self.stamp - saved_at)
-                self._advance()
+    def load_ram(self, data: bytes) -> bool:
+        """RAM with or without a clock trailer of either length. The trailer is found by the
+        file's size, over this RAM's or over a multiple of 8 KiB, so that a file for another RAM
+        size gives its clock and never puts it into the RAM."""
+        size = len(data)
+        for length in RTC_TRAILERS if self.header.has_timer else ():
+            if size == len(self.ram) + length or size % 0x2000 == length:
+                self._load_clock(data[size - length :])
+                size -= length
+                break
+        return super().load_ram(data[:size])
+
+    def _load_clock(self, trailer: bytes) -> None:
+        words = [int.from_bytes(trailer[i : i + 4], "little") for i in range(0, 40, 4)]
+        self.live = [w & bits for w, bits in zip(words[:5], CLOCK_BITS, strict=True)]
+        s, m, h, d, c = (w & bits for w, bits in zip(words[5:], CLOCK_BITS, strict=True))
+        self.latched = (s, m, h, d, c)
+        saved_at = int.from_bytes(trailer[40:], "little")
+        self.stamp = self.clock()
+        self.frozen = 0.0
+        if not self.halted:  # the battery kept it running while the console was off
+            self.stamp -= max(0, self.stamp - saved_at)
+            self._advance()
 
 
 class MMM01(Cartridge):
@@ -386,7 +408,8 @@ class MMM01(Cartridge):
 
     def __init__(self, rom: bytes, header: Header) -> None:
         super().__init__(rom, header)
-        self.banks = max(2, len(self.rom) // 0x4000)
+        self.banks = len(self.rom) // 0x4000
+        self.menu = max(2, len(rom) // 0x4000) - 2  # the last 32 KiB of the image as given
         self.mapped = False
         self.ram_enabled = False
         self.ram_mask = 0  # RAM Bank Mask (2 bits)
@@ -406,7 +429,7 @@ class MMM01(Cartridge):
 
     def _rom_bank(self, upper: bool) -> int:
         if not self.mapped:
-            return (self.banks - 2 + (1 if upper else 0)) % self.banks
+            return self.menu + (1 if upper else 0)
         if self.multiplex:
             mid = self.ram_low if upper or self.mode else self.ram_low & self.ram_mask
         else:

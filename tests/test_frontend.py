@@ -33,6 +33,51 @@ def battery_copy(folder: Path) -> Path:
     return rom
 
 
+def clock_cartridge(folder: Path) -> Path:
+    """An MBC3 with a clock and 32 KiB of battery RAM that does nothing."""
+    image = bytearray(0x8000)
+    image[0x100:0x102] = b"\x18\xfe"
+    image[0x147], image[0x149] = 0x10, 0x03
+    rom = folder / "game.gb"
+    rom.write_bytes(image)
+    return rom
+
+
+def test_a_save_that_does_not_fit_is_kept(tmp_path: Path, capsys: pytest.CaptureFixture) -> None:
+    rom = clock_cartridge(tmp_path)
+    save = tmp_path / "game.sav"
+    first, second = b"\x11" * 0x2000, b"\x22" * 0x8000 + b"what is this"
+    for number, data in ((1, first), (2, second)):
+        save.write_bytes(data)
+        console = Console(rom, boot="skip")
+        assert bytes(console.cartridge.ram[:0x2000]) == data[:0x2000]
+        assert f"game.sav ({len(data)} bytes) is not a save of this" in capsys.readouterr().err
+        assert save.read_bytes() == data  # nothing is touched before the first save
+        console.save()
+        name = "game.sav.old" + ("2" if number == 2 else "")
+        assert (tmp_path / name).read_bytes() == data
+        assert f"is now {name}\n" in capsys.readouterr().err
+        console.save()
+    assert (tmp_path / "game.sav.old").read_bytes() == first
+    assert len(save.read_bytes()) == 0x8000 + 48
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        "game.gb", "game.sav", "game.sav.old", "game.sav.old2",
+    ]  # fmt: skip
+
+
+@pytest.mark.parametrize("extra", [0, 44, 48])
+def test_a_save_that_fits_is_written_over(
+    tmp_path: Path, capsys: pytest.CaptureFixture, extra: int
+) -> None:
+    rom = clock_cartridge(tmp_path)
+    (tmp_path / "game.sav").write_bytes(b"\x33" * 0x8000 + bytes(extra))
+    console = Console(rom, boot="skip")
+    console.save()
+    assert capsys.readouterr().err == ""
+    assert (tmp_path / "game.sav").read_bytes()[:0x8000] == b"\x33" * 0x8000
+    assert not (tmp_path / "game.sav.old").exists()
+
+
 def test_words_widen_five_bits_as_the_png_writer_does() -> None:
     assert WORDS[0] == 0xFF000000
     assert WORDS[0x7FFF] == 0xFFFFFFFF

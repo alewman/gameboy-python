@@ -256,16 +256,18 @@ class MBC6(Cartridge):
         lasting = bytes((flash.protected,)) + flash.hidden + flash.data
         return bytes(self.ram) + MBC6_TAG + lasting
 
-    def load_ram(self, data: bytes) -> None:
+    def load_ram(self, data: bytes) -> bool:
         """A save of this class, or bare RAM (the flash is then left as it is)."""
         size = len(self.ram)
-        super().load_ram(data[:size])
+        fits = super().load_ram(data[:size])
         trailer = data[size:]
         if len(trailer) == MBC6_TRAILER and trailer.startswith(MBC6_TAG):
             lasting = trailer[len(MBC6_TAG) :]
             self.flash.protected = bool(lasting[0])
             self.flash.hidden[:] = lasting[1 : 1 + HIDDEN_SIZE]
             self.flash.data[:] = lasting[1 + HIDDEN_SIZE :]
+            return fits
+        return fits and not trailer
 
     def _memories(self) -> tuple[bytearray, ...]:
         return self.ram, self.flash.block, self.flash.hidden, self.flash.data

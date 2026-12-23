@@ -341,9 +341,17 @@ def test_huc3_save_keeps_the_ram_the_clock_and_the_running_minute():
 def test_huc3_takes_a_save_of_bare_ram():
     cart = huc3()
     for trailer in (b"", b"\x22" * 17, b"\x22" * HUC3_TRAILER):  # or another emulator's trailer
-        cart.load_ram(b"\x11" * 0x8000 + trailer)
+        assert cart.load_ram(b"\x11" * 0x8000 + trailer) == (not trailer)
         assert cart.ram == b"\x11" * 0x8000
         assert (cart.memory, cart.phase) == (huc3().memory, 0)
+
+
+def test_huc3_knows_its_own_save_file():
+    cart = huc3()
+    data = cart.save_ram()
+    assert cart.load_ram(data)
+    for other in (data[1:], data + b"\0", data[:-1], data[:0x2000]):
+        assert not cart.load_ram(other)
 
 
 def test_huc3_clock_goes_on_over_a_new_power_on():

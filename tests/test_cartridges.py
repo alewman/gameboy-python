@@ -9,6 +9,7 @@ import pytest
 
 from gameboy_python import GameBoy, load_cartridge
 from gameboy_python.cartridge import MBC1, MBC3, MMM01
+from gameboy_python.cartridge.header import NINTENDO_LOGO_START as LOGO
 from gameboy_python.machines import CLOCK_HZ
 from gameboy_python.testrom import run_mooneye
 from tests.pngread import read_shades
@@ -141,10 +142,107 @@ def test_mbc3_save_has_the_48_byte_trailer():
     assert data is not None and len(data) == 0x8000 + 48
 
 
+@pytest.mark.parametrize("register, first", [(0x08, 0), (0x09, 1)], ids=["seconds", "minutes"])
+def test_mbc3_seconds_written_while_halted_start_a_whole_second(register, first):
+    """0.9 s into a second when halted: a write of the seconds alone forgets it."""
+    now = [100.0]
+    cart = mbc3(lambda: now[0])
+    cart.write(0x0000, 0x0A, 0)
+    now[0] += 0.9
+    for select, value, wait in ((0x0C, 0x40, 5), (register, 0, 5), (0x0C, 0x00, 0.2)):
+        cart.write(0x4000, select, 0)
+        cart.write(0xA000, value, 0)
+        now[0] += wait
+    assert read_clock(cart, 0x08, now) == first
+    now[0] += 0.75  # 0.95 s after the release
+    assert read_clock(cart, 0x08, now) == first
+    now[0] += 0.1
+    assert read_clock(cart, 0x08, now) == 1
+
+
+CLOCK = (1, 2, 3, 4, 0, 5, 6, 7, 8, 1)  # live, then latched
+
+
+def trailer(words=CLOCK, saved_at=100, length=48):
+    data = b"".join(w.to_bytes(4, "little") for w in words)
+    return data + saved_at.to_bytes(length - 40, "little")
+
+
+def clocks(cart):
+    """The latched registers, then the running ones."""
+    cart.write(0x0000, 0x0A, 0)
+    shown = []
+    for _ in range(2):
+        for register in range(0x08, 0x0D):
+            cart.write(0x4000, register, 0)
+            shown.append(cart.read(0xA000, 0))
+        cart.write(0x6000, 1, 0)
+    return shown
+
+
+@pytest.mark.parametrize("length", [48, 44])
+@pytest.mark.parametrize("ram", [0x8000, 0x2000, 0x10000], ids=["its RAM", "less", "more"])
+def test_mbc3_takes_the_clock_of_a_file_of_any_ram_size(ram, length):
+    cart = mbc3(lambda: 160.0)
+    fits = cart.load_ram(b"\x07" * ram + trailer(length=length))
+    assert fits == (ram == 0x8000)
+    assert cart.ram == b"\x07" * min(ram, 0x8000) + bytes(max(0, 0x8000 - ram))
+    assert clocks(cart) == [5, 6, 7, 8, 1, 1, 3, 3, 4, 0]  # and a minute on
+
+
+def test_mbc3_a_damaged_clock_has_only_the_bits_there_are():
+    cart = mbc3(lambda: 100.0)
+    assert cart.load_ram(bytes(0x8000) + trailer((0xFFFFFFFF,) * 10))
+    assert clocks(cart) == [0x3F, 0x3F, 0x1F, 0xFF, 0xC1] * 2
+
+
+def test_mbc3_files_that_are_not_its_save():
+    cart = mbc3(lambda: 100.0)
+    assert cart.load_ram(b"\x01" * 0x8000)  # bare RAM: nothing would be lost
+    for size in (0, 0x2000, 0x7FFF, 0x8001, 0x8000 + 47, 0x8000 + 49, 0x10000):
+        assert not cart.load_ram(b"\x02" * size)
+        assert len(cart.ram) == 0x8000
+    assert clocks(cart) == [0] * 10
+    rom = bytearray(0x8000)
+    rom[0x147], rom[0x149] = 0x13, 3  # no clock: a trailer means nothing to it
+    assert not load_cartridge(bytes(rom)).load_ram(bytes(0x8000) + trailer())
+
+
+@pytest.mark.parametrize("kind", [0x01, 0x05, 0x11, 0x19], ids=["MBC1", "MBC2", "MBC3", "MBC5"])
+@pytest.mark.parametrize("size", [3, 5, 6, 8, 2.5])
+def test_every_bank_of_an_odd_sized_image_is_reached(kind, size):
+    """The next power of two decides the mask; past the end is $FF, as SameBoy has it."""
+    rom = bytearray(int(size * 0x4000))
+    for at in range(0, len(rom), 0x4000):
+        rom[at] = at // 0x4000 + 1
+    rom[0x147] = kind
+    cart = load_cartridge(bytes(rom))
+    whole = 4 if size < 4 else 8
+    for bank in range(1, 16):
+        cart.write(0x2100, bank, 0)
+        assert cart.read(0x4000, 0) == (bank % whole + 1 if bank % whole < size else 0xFF)
+    assert cart.read(0x7FFF, 0) == (0 if size == 8 else 0xFF)
+
+
+def test_a_whole_image_is_left_as_it_is():
+    for banks in (2, 4, 8, 512):
+        rom = bytes(banks * 0x4000)
+        assert load_cartridge(rom).rom == rom
+
+
+def test_mmm01_the_menu_ends_the_image_whatever_its_size():
+    rom = bytearray(0x60000)  # 24 banks
+    menu = 0x60000 - 0x8000
+    rom[menu + 0x104 : menu + 0x114] = LOGO
+    rom[menu + 0x147], rom[menu], rom[menu + 0x4000] = 0x0B, 0x22, 0x33
+    cart = load_cartridge(bytes(rom))
+    assert (cart.read(0x0000, 0), cart.read(0x4000, 0)) == (0x22, 0x33)
+
+
 def test_mmm01_starts_on_the_menu_in_the_last_32k():
     rom = bytearray(0x80000)
     menu = 0x80000 - 0x8000
-    rom[menu + 0x104 : menu + 0x114] = bytes.fromhex("CEED6666CC0D000B03730083000C000D")
+    rom[menu + 0x104 : menu + 0x114] = LOGO
     rom[menu + 0x147] = 0x0B
     rom[0] = 0x11  # the first game's first byte
     rom[menu] = 0x22  # the menu's

@@ -280,15 +280,17 @@ class HuC3(Cartridge):
         packed = bytes(m[i] | m[i + 1] << 4 for i in range(0, 256, 2))
         return bytes(self.ram) + HUC3_TAG + packed + self.phase.to_bytes(4, "little")
 
-    def load_ram(self, data: bytes) -> None:
+    def load_ram(self, data: bytes) -> bool:
         """A save of this class, or bare RAM (the clock then starts from day 0)."""
         size = len(self.ram)
-        super().load_ram(data[:size])
-        trailer = data[size : size + HUC3_TRAILER]
+        fits = super().load_ram(data[:size])
+        trailer = data[size:]
         if len(trailer) == HUC3_TRAILER and trailer.startswith(HUC3_TAG):
             packed = trailer[len(HUC3_TAG) : -4]
             self.memory[:] = bytes(n for b in packed for n in (b & 0x0F, b >> 4))
             self.phase = int.from_bytes(trailer[-4:], "little") % MINUTE_T
+            return fits
+        return fits and not trailer
 
     def save_state(self) -> bytes:
         """The chip's registers and counters, the processor's memory, then the RAM."""

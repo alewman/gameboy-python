@@ -248,13 +248,14 @@ def test_a_save_survives_a_restart():
     data = cart.save_ram()
     assert cart.header.has_battery and len(data) == 32 + TAMA5_TRAILER
     after = tama5()
-    after.load_ram(data)
+    assert after.load_ram(data)
     assert run(after, 0x3F) == 0xAB and rtc_get(after, 2, 12) == 7 and after.clock.alarm_on
     assert time(after, SECOND - 6) == "97 04 10 3 21 37 59"  # the part of a second is kept
     assert time(after, SECOND - 5) == "97 04 10 3 21 38 00"
     after = tama5()
-    after.load_ram(bytes(32) + b"x" * TAMA5_TRAILER)  # somebody else's trailer
-    after.load_ram(data[:-1])  # cut short
+    assert not after.load_ram(bytes(32) + b"x" * TAMA5_TRAILER)  # somebody else's trailer
+    assert not after.load_ram(data[:-1])  # cut short
+    assert after.load_ram(data[:32]) and not after.load_ram(data[:31])
     assert time(after, 0) == "00 01 01 0 00 00 00"
     run(cart, 0x40)
     after.load_ram(cart.save_ram())

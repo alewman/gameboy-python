@@ -279,9 +279,9 @@ class TAMA5(Cartridge):
         phase = clock.phase.to_bytes(4, "little")
         return bytes(self.ram) + TAMA5_TAG + switches + clock.pages + phase
 
-    def load_ram(self, data: bytes) -> None:
+    def load_ram(self, data: bytes) -> bool:
         """A save of this class, or bare RAM (the clock is then left as it is)."""
-        super().load_ram(data[:RAM_SIZE])
+        fits = super().load_ram(data[:RAM_SIZE])
         trailer = data[RAM_SIZE:]
         if len(trailer) == TAMA5_TRAILER and trailer.startswith(TAMA5_TAG):
             clock, rest = self.clock, trailer[len(TAMA5_TAG) :]
@@ -289,6 +289,8 @@ class TAMA5(Cartridge):
             for i, value in enumerate(rest[1:-4]):
                 clock.pages[i] = value & WIRED[i // PAGE_SIZE][i % PAGE_SIZE]
             clock.phase = int.from_bytes(rest[-4:], "little") % SECOND_T
+            return fits
+        return fits and not trailer
 
     def save_state(self) -> bytes:
         """The registers, the clock's, its pages, then the RAM."""

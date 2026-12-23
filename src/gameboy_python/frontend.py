@@ -20,6 +20,9 @@ Saves: the cartridge's battery memory is read from ``NAME.sav`` beside the image
 written there on quit and power cycle (raw RAM; an MBC3's clock follows as the 48-byte trailer
 BGB, SameBoy and mGBA share; the clocks of a HuC3 and a TAMA5 and the flash of an MBC6 as this
 repository's own trailers: docs/cartridge.md).
+A file that is not this cartridge's save (of another size, or with something after the RAM that is
+not understood) is loaded as far as it fits and never written over: the first save renames it to
+``NAME.sav.old`` and says so.
 """
 
 from __future__ import annotations
@@ -127,6 +130,15 @@ def save_path(rom: Path) -> Path:
     return rom.with_suffix(".sav")
 
 
+def set_aside(path: Path) -> Path:
+    """Rename a file to the first free name of ``NAME.old``, ``NAME.old2``, ..."""
+    number, aside = 1, path.with_name(f"{path.name}.old")
+    while aside.exists():
+        number += 1
+        aside = path.with_name(f"{path.name}.old{number}")
+    return path.rename(aside)
+
+
 def machine_for(rom: bytes) -> str:
     """``megaduck`` for a Mega Duck image in ``DUCK_CARTS`` (a Duck image has no header to read),
     ``cgb`` for a cartridge that asks for a Game Boy Color, else ``dmg``."""
@@ -172,6 +184,7 @@ class Console:
 
     def __init__(self, rom: Path, machine: str = "auto", boot: str = "auto") -> None:
         self.rom = rom
+        self.keep_save = False  # the save file did not fit: never write over it
         image = read_rom(rom)
         self.machine = MACHINES[machine_for(image) if machine == "auto" else machine]
         self.cgb = self.machine.cgb_hardware
@@ -191,7 +204,14 @@ class Console:
             self.cartridge = load_cartridge(image)
             save = save_path(rom)
             if save.exists():
-                self.cartridge.load_ram(save.read_bytes())
+                data = save.read_bytes()
+                self.keep_save = not self.cartridge.load_ram(data)
+                if self.keep_save:
+                    print(
+                        f"{save.name} ({len(data)} bytes) is not a save of this cartridge as this"
+                        " program knows them; what fits was loaded, and the file will be kept",
+                        file=sys.stderr,
+                    )
             self.gb = GameBoy(self.cartridge, self.machine, boot_rom=boot_rom)
         self.gb.apu.capture = True
         self.sample_rate = self.gb.apu.sample_rate
@@ -218,8 +238,14 @@ class Console:
     def save(self) -> None:
         self.cartridge.tick_to(self.gb.t)  # a clock that counts cycles catches up first
         data = self.cartridge.save_ram()
-        if data is not None:
-            save_path(self.rom).write_bytes(data)
+        if data is None:
+            return
+        save = save_path(self.rom)
+        if self.keep_save:
+            aside = set_aside(save)
+            print(f"the {save.name} that did not fit is now {aside.name}", file=sys.stderr)
+            self.keep_save = False
+        save.write_bytes(data)
 
     def screenshot(self, path: Path) -> None:
         (write_rgb_png if self.cgb else write_png)(path, self.gb.ppu.frame)
