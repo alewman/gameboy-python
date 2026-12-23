@@ -21,7 +21,7 @@ from gameboy_python import ppu as ppu_module
 from gameboy_python.cartridge import Cartridge
 from gameboy_python.dma import EXTERNAL, INTERNAL, VIDEO, OamDma, bus_of
 from gameboy_python.joypad import Joypad
-from gameboy_python.machines import DMG_B, Machine
+from gameboy_python.machines import DMG_B, DOTS_PER_FRAME, Machine
 from gameboy_python.ppu import PPU
 from gameboy_python.serial import Serial
 from gameboy_python.timer import Timer
@@ -942,7 +942,8 @@ class GameBoy:
         elif low == 0x52:
             self.hdma_src = (self.hdma_src & 0xFF00) | (value & 0xF0)
         elif low == 0x53:
-            self.hdma_dst = (self.hdma_dst & 0x00F0) | ((value & 0x1F) << 8)
+            # bits 7-5 choose no address, but the counter keeps them (``_hdma_run``)
+            self.hdma_dst = (self.hdma_dst & 0x00F0) | (value << 8)
         else:
             self.hdma_dst = (self.hdma_dst & 0xFF00) | (value & 0xF0)
 
@@ -950,7 +951,11 @@ class GameBoy:
         """$FF55: bit 7 chooses HBlank (1) or general (0); bits 6-0 are the length in 16-byte blocks
         minus one. Clearing bit 7 while an HBlank transfer runs stops it. An HBlank transfer
         armed in mode 0 runs its first block at once, also with the LCD off, where no further
-        HBlank comes (SameSuite ``hdma_lcd_off``, ``gdma_addr_mask``)."""
+        HBlank comes (SameSuite ``hdma_lcd_off``, ``gdma_addr_mask``).
+
+        A write that stops a transfer sets the length all the same, and $FF55 then reads the
+        value written with bit 7 set (OBSERVED: SameBoy). Pan Docs says it reads the blocks that
+        remained; no test program we have decides (docs/undocumented-behavior.md)."""
         self.hdma_blocks = (value & 0x7F) + 1
         if not value & 0x80 and self.hdma_hblank:
             self.hdma_hblank = False
@@ -978,7 +983,12 @@ class GameBoy:
         """Run the armed transfer's current block with the CPU stopped: 16 bytes at one byte per
         2 dots (SameBoy ``GB_hdma_run``: one M-cycle of start-up, 8 M-cycles a block at single
         speed, 16 at double). A general-purpose transfer runs every block back to back; an HBlank
-        one a block per HBlank."""
+        one a block per HBlank.
+
+        The destination counts in 16 bits: past $9FFF it goes on at $8000, past $FFFF the
+        transfer ends with blocks left (TEST ROM: Gambatte dma_dst_wrap_1 and _2, $DFF0 and
+        $FFF0; Pan Docs: "if the destination address overflows, the transfer stops"). $FF55 then
+        reads what was left with bit 7 set (OBSERVED: SameBoy)."""
         dma_dots = 4 if self.double_speed else 2  # units a byte takes: 4 make an M-cycle
         self.hdma_due = False
         self._hdma_wait(HDMA_START_DS if self.double_speed else HDMA_START)
@@ -990,8 +1000,9 @@ class GameBoy:
                 self.hdma_src = (self.hdma_src + 1) & 0xFFFF
                 self.hdma_dst = (self.hdma_dst + 1) & 0xFFFF
             self.hdma_blocks -= 1
-            if not self.hdma_blocks:
+            if not self.hdma_blocks or not self.hdma_dst:  # done, or past $FFFF
                 self.hdma_hblank = False
+                break
             if self.hdma_hblank:
                 break
         if not self.double_speed:
@@ -1017,13 +1028,13 @@ class GameBoy:
         board's own registers are in ``state.capture_board_state``."""
         return self.cpu.capture_state()
 
-    def run_frames(self, frames: int, max_steps: int = 50_000_000) -> None:
-        """Run until the PPU has completed ``frames`` more VBlanks."""
-        target = self.ppu.frames + frames
-        steps = 0
-        while self.ppu.frames < target and steps < max_steps:
-            self.cpu.step()
-            steps += 1
+    def run_frames(self, frames: int) -> None:
+        """Run ``frames`` frames. Each ends when the PPU completes a picture (VBlank); with the
+        LCD off none comes, and a frame is then DOTS_PER_FRAME T-cycles of time."""
+        for _ in range(frames):
+            before, end = self.ppu.frames, self.t + DOTS_PER_FRAME
+            while self.ppu.frames == before and self.t < end:
+                self.cpu.step()
 
 
 __all__ = ["EXTERNAL", "INTERNAL", "VIDEO", "GameBoy"]

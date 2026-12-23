@@ -9,6 +9,7 @@ pytest tests/test_pictures.py::test_mealybug_dmg_blob
 pytest tests/test_blargg.py::test_cpu_instrs_individual[02-interrupts]
 pytest tests/test_blargg.py::test_timing_serial
 pytest tests/test_blargg.py::test_oam_bug
+pytest tests/test_board.py
 pytest tests/test_camera.py
 pytest tests/test_huc.py
 pytest tests/test_mbc6.py
@@ -169,6 +170,8 @@ cgb display_startstate/irq_dmg08_cgb04c_outE1.gbc
 cgb display_startstate/stat_scx5_2_cgb04c_out84.gbc
 cgb div/start_inc_1_cgb04c_out1E.gbc
 cgb div/start_stop2_inc_2_cgb04c_out01.gbc
+cgb dma/dma_dst_wrap_1_cgb04c_out1.gbc
+cgb dma/dma_dst_wrap_2_cgb04c_out0.gbc
 cgb dma/gdma_cycles_2xshort_ds_1_cgb04c_out3.gbc
 cgb dma/gdma_cycles_long_scx2_2_cgb04c_out0.gbc
 cgb dma/gdma_cycles_short_2_cgb04c_out0.gbc
