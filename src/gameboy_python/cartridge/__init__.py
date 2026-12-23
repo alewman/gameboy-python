@@ -13,6 +13,7 @@ from typing import Protocol
 from gameboy_python.cartridge.header import Header, parse_header
 from gameboy_python.cartridge.huc import HuC1, HuC3
 from gameboy_python.cartridge.mbc import MBC1, MBC2, MBC3, MBC5, MMM01, Cartridge
+from gameboy_python.cartridge.mbc6 import MBC6
 from gameboy_python.cartridge.mbc7 import MBC7
 from gameboy_python.cartridge.megaduck import DUCK_CARTS, load_megaduck_cartridge
 
@@ -67,6 +68,8 @@ def load_cartridge(rom: bytes, clock: Callable[[], float] | None = None) -> Cart
         return MBC3(rom, header, clock)
     if header.board == "mbc5":
         return MBC5(rom, header)
+    if header.board == "mbc6":
+        return MBC6(rom, header)
     if header.board == "mbc7":
         return MBC7(rom, header)
     if header.board == "huc1" and header.checksum_ok:
@@ -84,6 +87,7 @@ __all__ = [
     "MBC2",
     "MBC3",
     "MBC5",
+    "MBC6",
     "MBC7",
     "MMM01",
     "Cartridge",

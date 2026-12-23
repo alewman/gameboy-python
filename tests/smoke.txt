@@ -10,6 +10,7 @@ pytest tests/test_blargg.py::test_cpu_instrs_individual[02-interrupts]
 pytest tests/test_blargg.py::test_timing_serial
 pytest tests/test_blargg.py::test_oam_bug
 pytest tests/test_huc.py
+pytest tests/test_mbc6.py
 pytest tests/test_mbc7.py
 pytest tests/test_mooneye.py
 pytest tests/test_mooneye_cgb.py::test_acceptance_from_skip_boot

@@ -85,7 +85,7 @@ Sample, Demo, Program):
 | Pocket Camera | 3 | 0.1 | 99.8 | later |
 | MBC7 (tilt) | 3 | 0.1 | 99.9 | built 2026-12-23 |
 | MMM01 (menu header in the last 32 KiB) | 2 | 0.1 | 99.9 | built; corrected 2026-12-23 |
-| TAMA5, MBC6 | 1 each | | 100.0 | later |
+| TAMA5, MBC6 | 1 each | | 100.0 | TAMA5 later, MBC6 built 2026-12-23 |
 
 Header $0143 over the same set: 1,636 DMG-only, 514 CGB-enhanced, 914
 CGB-only; 689 carry the SGB flag. So **the five boards of phase 1 run 98.9 %
@@ -135,7 +135,8 @@ MAME also lists unlicensed boards we do not count (`rom_sachen1/2`,
 | HuC1, HuC3 | below | none checked on the chips is known | documents only |
 | MMM01 | `pandocs/MMM01.md` | none pinned; the menus of six cartridges and what they start | documents only |
 | MBC7 | below | none checked on the chip is known; docboy's 17 programs | documents only |
-| MBC6, TAMA5, Camera (not built) | `pandocs/*.md`; GBCTR chapters are stubs (5–9 lines each) | none pinned | |
+| MBC6 | below | none checked on the chip is known | documents only |
+| TAMA5, Camera (not built) | `pandocs/*.md`; GBCTR chapters are stubs (5–9 lines each) | none pinned | |
 
 GBCTR's MBC1 chapter (327 lines) is the authority for MBC1 corner cases
 (zero-adjustment of BANK1, banks $20/$40/$60 reachable only through $0000 in
@@ -229,6 +230,27 @@ No test program checked on the chip was found (searched 2026-12-23). docboy's su
 `e417e4e7`, 17 MBC7 programs, no hardware claimed) is a detector: 17 of 17 pass here. It is not in
 the tests.
 
+## MBC6
+
+`cartridge/mbc6.py` (2026-12-23), for one game, *Net de Get - Minigame @ 100*, which downloads small
+games through the Mobile Adapter into a flash chip. Two sources, facts only: Pan Docs `MBC6.md`, and
+the [forum thread](https://gbdev.gg8.se/forums/viewtopic.php?id=544) it cites (THREAD: endrift's
+readings of one cartridge, 2018-2020). No test program for the chip was found.
+
+| MBC6 | Evidence |
+| --- | --- |
+| two 8 KiB windows ($4000, $6000) on ROM or flash, two 4 KiB windows ($A000, $B000) on RAM, and the registers that move them | DOC |
+| the flash's commands: identity, erase a sector, the chip or the hidden 256 bytes, program 128 bytes, protect sector 0; what each lock covers; status bit 7 | DOC |
+| a ROM bank with bit 7 set reads $FF | THREAD ("seems to unmap ROM") |
+| only bit 3 of $2800 and $3800 picks the flash, so the $C6 the game writes there means ROM | HYPOTHESIS (THREAD: the $C6 is seen and not explained) |
+| status bit 1 while sector 0 is protected; what a refused operation, a broken sequence or a disabled flash gives; power-on banks 2 and 3 | HYPOTHESIS |
+
+The two sources differ twice: THREAD gives a sector as 4 KiB and has $1000 guard writes to $0C00.
+Pan Docs, written later and in more detail, has 128 KiB and no such guard; it was followed.
+
+**Stand-ins:** erasing and programming take no time and never time out. There is no Mobile Adapter,
+so the game can download nothing.
+
 ## Save data
 
 Battery RAM (`+BATTERY` types; MBC2's internal RAM) and the MBC3 RTC are
@@ -240,6 +262,10 @@ check before promising compatibility).
 
 An MBC7 saves its EEPROM, 256 or 512 bytes: the words in order, each low byte first. No document
 gives an order, so another program's file may have the bytes of each word the other way round.
+
+An MBC6 saves its RAM alone until something is in its flash; then the tag `MBC6`, 1, 0, 0, 0, a byte
+for sector 0's protection, the 256 hidden bytes and the 1 MiB of flash follow. This repository's own
+layout.
 
 A HuC1 saves its RAM alone. A HuC3 saves its RAM, then 140 bytes: the tag `HuC3`, 1, 0, 0, 0; the
 processor's 256 nybbles, two to a byte, the low one first; and the T-cycles into the running minute
