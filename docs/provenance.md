@@ -156,3 +156,22 @@ laptops are not built.
 Youkal3, Zwenergy, Inside Gadgets, Kuddel and ManCloud and cites MAME and MiSTer; none of the
 furrtek lineage (megaduck-python's check, 2026-11-26). No fact in the row comes from a source in
 the lineage. No Pan Docs fact was added for the row.
+
+## Note, 2026-12-22 (documentation pass, at `f8289fc`)
+
+Nothing above was changed; this records what has moved since.
+
+- "Pan Docs, page by page" says the NR43 freeze "is reported to gb-apu-python for its own
+  provenance". Until 2026-12-22 gb-apu-python's `docs/provenance.md` held no record of it; on
+  that day a note "Author respect" was added there (branch `docs-2026-12-22`), restating the
+  finding with its status, needs new evidence. The line in gb-apu-python's `_noise_period`
+  still carries no evidence tag (a source change, reported, not made).
+- The carry-down named under "Gates" is complete in gameboy-rust; the Rust tier's reference is
+  now this repository at `b298d24` (gameboy-rust `5ad80b3`, 2026-12-09).
+- The README was rewritten on 2026-12-22. Its sentence on dmg-sim, dmg-schematics, gbdoc and
+  GateBoy is carried over in "Licence and credits", and "What works, and what does not" says
+  what is undecided since they were set aside (facts 5 and 9 above). No document of this pass
+  cites a set-aside source as evidence.
+- Paths that begin `/data/backup/` above, and in validation.md's "Die-level models", name a
+  folder on the machine the work was done on, outside this repository. They were left as
+  written: this pass does not edit the text of an author-respect record.
