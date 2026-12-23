@@ -16,6 +16,7 @@ from gameboy_python.cartridge.mbc import MBC1, MBC2, MBC3, MBC5, MMM01, Cartridg
 from gameboy_python.cartridge.mbc6 import MBC6
 from gameboy_python.cartridge.mbc7 import MBC7
 from gameboy_python.cartridge.megaduck import DUCK_CARTS, load_megaduck_cartridge
+from gameboy_python.cartridge.tama5 import TAMA5
 
 
 class CartridgeConnector(Protocol):
@@ -72,6 +73,8 @@ def load_cartridge(rom: bytes, clock: Callable[[], float] | None = None) -> Cart
         return MBC6(rom, header)
     if header.board == "mbc7":
         return MBC7(rom, header)
+    if header.board == "tama5":
+        return TAMA5(rom, header)
     if header.board == "huc1" and header.checksum_ok:
         return HuC1(rom, header)
     if header.board == "huc3" and header.checksum_ok:
@@ -90,6 +93,7 @@ __all__ = [
     "MBC6",
     "MBC7",
     "MMM01",
+    "TAMA5",
     "Cartridge",
     "CartridgeConnector",
     "Header",

@@ -85,7 +85,7 @@ Sample, Demo, Program):
 | Pocket Camera | 3 | 0.1 | 99.8 | later |
 | MBC7 (tilt) | 3 | 0.1 | 99.9 | built 2026-12-23 |
 | MMM01 (menu header in the last 32 KiB) | 2 | 0.1 | 99.9 | built; corrected 2026-12-23 |
-| TAMA5, MBC6 | 1 each | | 100.0 | TAMA5 later, MBC6 built 2026-12-23 |
+| TAMA5, MBC6 | 1 each | | 100.0 | built 2026-12-23 |
 
 Header $0143 over the same set: 1,636 DMG-only, 514 CGB-enhanced, 914
 CGB-only; 689 carry the SGB flag. So **the five boards of phase 1 run 98.9 %
@@ -136,7 +136,8 @@ MAME also lists unlicensed boards we do not count (`rom_sachen1/2`,
 | MMM01 | `pandocs/MMM01.md` | none pinned; the menus of six cartridges and what they start | documents only |
 | MBC7 | below | none checked on the chip is known; docboy's 17 programs | documents only |
 | MBC6 | below | none checked on the chip is known | documents only |
-| TAMA5, Camera (not built) | `pandocs/*.md`; GBCTR chapters are stubs (5–9 lines each) | none pinned | |
+| TAMA5 | below | none is known | other people's readings only |
+| Camera (not built) | `pandocs/*.md`; GBCTR chapters are stubs (5–9 lines each) | none pinned | |
 
 GBCTR's MBC1 chapter (327 lines) is the authority for MBC1 corner cases
 (zero-adjustment of BANK1, banks $20/$40/$60 reachable only through $0000 in
@@ -251,6 +252,27 @@ Pan Docs, written later and in more detail, has 128 KiB and no such guard; it wa
 **Stand-ins:** erasing and programming take no time and never time out. There is no Mobile Adapter,
 so the game can download nothing.
 
+## TAMA5
+
+`cartridge/tama5.py` (2026-12-23), for one game, *Game de Hakken!! Tamagotchi - Osutchi to Mesutchi*.
+The TAMA5 is the chip on the connector; behind it a small processor (TAMA6, its program not read
+here) keeps 32 bytes of RAM, a Toshiba TC8521AM clock and a buzzer. Pan Docs has no page. The one
+source is a [forum thread](https://gbdev.gg8.se/forums/viewtopic.php?id=469), for facts only
+(THREAD: readings of real cartridges by endrift, skaman, CasualPokePlayer and Lesserkuma, 2017-2022,
+which its authors call unfinished). This is the least certain board here.
+
+| TAMA5 | Evidence |
+| --- | --- |
+| $A001 picks a register, $A000 is its nybble; $A must be picked first; ROM bank in $0-$1, data in $4-$5, command $6-$7, data out $C-$D | THREAD |
+| commands $00-$1F write the RAM, $20-$3F read it | THREAD (one early line has it the other way round; the later posts and the addresses agree with this) |
+| $40-$6F: stop, start, set and read minutes and hours, alarm on and off; $70-$7F come back; $80-$BF reach the clock's registers | THREAD |
+| which bits of the clock's four pages exist; what follows a minute digit no clock shows; 12-hour mode; the leap counter | THREAD |
+| seconds step as minutes do; the calendar; what 0:00 looks like in 12-hour mode; power-on state; registers and commands nobody describes | HYPOTHESIS |
+
+**Stand-ins:** a command takes no time, so the chip always says ready; the processor's own copy of
+hours and minutes, which a real one goes on giving after a direct write to the clock, is not there;
+no buzzer; an alarm does nothing; no time passes while the console is off.
+
 ## Save data
 
 Battery RAM (`+BATTERY` types; MBC2's internal RAM) and the MBC3 RTC are
@@ -266,6 +288,10 @@ gives an order, so another program's file may have the bytes of each word the ot
 An MBC6 saves its RAM alone until something is in its flash; then the tag `MBC6`, 1, 0, 0, 0, a byte
 for sector 0's protection, the 256 hidden bytes and the 1 MiB of flash follow. This repository's own
 layout.
+
+A TAMA5 saves its 32 bytes of RAM, then 65: the tag `TAMA5`, 1, 0, 0; a byte with the clock's two
+switches; its 52 nybbles, a byte each; and the T-cycles into the running second (four bytes, low
+first). This repository's own layout too.
 
 A HuC1 saves its RAM alone. A HuC3 saves its RAM, then 140 bytes: the tag `HuC3`, 1, 0, 0, 0; the
 processor's 256 nybbles, two to a byte, the low one first; and the T-cycles into the running minute

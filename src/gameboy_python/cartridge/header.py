@@ -31,6 +31,7 @@ CARTRIDGE_TYPES: dict[int, tuple[str, bool, bool, bool, bool]] = {
     0x1E: ("mbc5", True, True, False, True),
     0x20: ("mbc6", True, True, False, False),
     0x22: ("mbc7", True, True, False, True),
+    0xFD: ("tama5", True, True, True, False),
     0xFE: ("huc3", True, True, True, False),
     0xFF: ("huc1", True, True, False, False),
 }
