@@ -62,6 +62,11 @@ def test_a_frame_with_the_lcd_on_ends_at_its_vblank():
         gb.run_frames(count)
         assert gb.ppu.frames == frames + count and gb.ppu.read_ly() in (0x90, 0x8F)
         assert abs(gb.t - start - count * FRAME) < 32
+    vblank = gb.t
+    while gb.t < vblank + 30000:
+        gb.step()
+    gb.run_frames(1)  # from the middle of a picture: to its VBlank, not a whole frame on
+    assert abs(gb.t - vblank - FRAME) < 32
 
 
 # -- VRAM DMA ------------------------------------------------------------------------

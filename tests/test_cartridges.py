@@ -190,6 +190,16 @@ def test_mbc3_takes_the_clock_of_a_file_of_any_ram_size(ram, length):
     assert clocks(cart) == [5, 6, 7, 8, 1, 1, 3, 3, 4, 0]  # and a minute on
 
 
+@pytest.mark.parametrize("length", [48, 44])
+def test_mbc3_with_2_kib_knows_its_own_save(length):
+    rom = bytearray(0x8000)
+    rom[0x147], rom[0x149] = 0x10, 1
+    cart = load_cartridge(bytes(rom))
+    assert cart.load_ram(b"\x07" * 0x800 + trailer(length=length))
+    assert cart.ram == b"\x07" * 0x800
+    assert clocks(cart)[:5] == [5, 6, 7, 8, 1]
+
+
 def test_mbc3_a_damaged_clock_has_only_the_bits_there_are():
     cart = mbc3(lambda: 100.0)
     assert cart.load_ram(bytes(0x8000) + trailer((0xFFFFFFFF,) * 10))
