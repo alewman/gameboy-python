@@ -14,6 +14,7 @@ written (2026-10-05) and kept up as the board corrected them; handoff-brief is h
 | [cartridge.md](cartridge.md) | Why MBCs live here; the connector and the proposed protocol; the header; MBC coverage measured over the local No-Intro sets; per-MBC registers and judges; save data |
 | [undocumented-behavior.md](undocumented-behavior.md) | Fifteen DMG quirks with their judges, the DMG revision table, contradictions C1–C10, open items |
 | [validation.md](validation.md) | Every oracle by tier with pins and provenance quotes; the result protocols; the die-level models (dmg-sim and GateBoy, set aside 2026-11-26); SameBoy and MAME measured as detectors; what is not available; local romsets |
+| [compatibility.md](compatibility.md) | The library sweep of 2026-12-22: what every licensed dump boots to with nothing pressed, the comparison with SameBoy, the causes; [compatibility.tsv](compatibility.tsv) has one row a run |
 | [provenance.md](provenance.md) | "Author respect" (2026-11-26): what furrtek's lineage (dmg-schematics, gbdoc, dmg-sim, GateBoy) was used for, what backs each fact now, what needs new evidence; the Pan Docs page-by-page check (2026-12-02) |
 | [sgb.md](sgb.md) | The HLE Super Game Boy (`sgb.py`): structure, state, each command, the picture, what it was validated against, open items |
 | [megaduck.md](megaduck.md) | The Mega Duck row (2026-12-02): its shape, each fact with its evidence, how it was judged (the 25 titles, MAME lockstep, seeded faults), what is open |

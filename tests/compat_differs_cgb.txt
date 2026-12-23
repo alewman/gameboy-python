@@ -1,37 +1,45 @@
-# scripts/compat_sweep.py --model cgb --tier titles at 9d1e640: {'skipped': 1308, 'same': 791, 'near': 282, 'differs': 45, 'unsupported': 12}
-# --tier failures at efdde44 (line-0 mode 2 in double speed; LCD-off blinks judged on the next picture): 13 no longer differ, 32 still do
-# --tier titles --stride 4 at 36e14e1 + CGB revision rows: no new differences; Macross 7 added (9799 px, the same at 36e14e1)
-# dump, pixels at best at the worst of frames 600, 960, 1500, board
-Aqualife (Japan) (SGB Enhanced) (GB Compatible).zip	903 px	mbc5
-Baby Felix - Halloween (Europe) (En,Fr,De,Es,It,Nl).zip	2388 px	mbc5
-Bakukyuu Renpatsu!! Super B-Daman - Gekitan! Rising Valkyrie!! (Japan) (SGB Enhanced) (GB Compatible).zip	20208 px	mbc5
-Dino Breeder 3 - Gaia Fukkatsu (Japan) (SGB Enhanced) (GB Compatible).zip	1009 px	mbc5
-Dragon Quest Monsters 2 - Maruta no Fushigi na Kagi - Iru no Bouken (Japan) (SGB Enhanced) (GB Compatible).zip	353 px	mbc5
-Dragon Quest Monsters 2 - Maruta no Fushigi na Kagi - Ruka no Tabidachi (Japan) (Rev 1) (SGB Enhanced) (GB Compatible).zip	353 px	mbc5
-Dragon Warrior Monsters 2 - Cobi's Journey (USA) (SGB Enhanced) (GB Compatible).zip	348 px	mbc5
-Dragon Warrior Monsters 2 - Tara's Adventure (USA) (SGB Enhanced) (GB Compatible).zip	348 px	mbc5
-Golf Ou - The King of Golf (Japan) (SGB Enhanced) (GB Compatible).zip	49 px	mbc5
-Hamster Paradise 2 (Japan) (Rev 1).zip	56 px	mbc5
-Honkaku Shougi - Shougi Ou (Japan) (SGB Enhanced) (GB Compatible).zip	1038 px	mbc5
-J.League Excite Stage GB (Japan).zip	106 px	mbc5
-Jack no Daibouken - Daimaou no Gyakushuu (Japan) (SGB Enhanced) (GB Compatible).zip	827 px	mbc5
-Jisedai Begoma Battle Beyblade (Japan).zip	128 px	mbc5
-Katou Hifumi Kudan - Shougi Kyoushitsu (Japan) (SGB Enhanced) (GB Compatible).zip	932 px	mbc5
-LEGO Alpha Team (USA).zip	21546 px	mbc5
-Lodoss-tou Senki - Eiyuu Kishiden GB (Japan) (SGB Enhanced) (GB Compatible).zip	149 px	mbc5
-Macross 7 - Ginga no Heart o Furuwasero!! (Japan).zip	9799 px	mbc5
-Micro Maniacs (Europe).zip	576 px	mbc5
-Mizuki Shigeru no Shin Youkaiden (Japan).zip	1961 px	mbc5
-Moorhuhn 2 - Die Jagd geht weiter (Germany).zip	80 px	mbc5
-Nakayoshi Pet Series 3 - Kawaii Koinu (Japan).zip	15841 px	mbc5
-Nakayoshi Pet Series 4 - Kawaii Koneko (Japan).zip	832 px	mbc5
-Nakayoshi Pet Series 5 - Kawaii Hamster 2 (Japan).zip	15464 px	mbc5
-Pokemon de Panepon (Japan).zip	138 px	mbc5
-Pro Darts (USA).zip	32 px	mbc5
-Quest - Brian's Journey (USA) (GB Compatible).zip	434 px	mbc5
-Spawn (USA).zip	2 px	mbc5
-Supreme Snowboarding (Europe) (En,Fr,De).zip	8 px	mbc5
-Totsugeki! Papparatai (Japan) (SGB Enhanced) (GB Compatible).zip	4374 px	mbc5
-Tyrannosaurus Tex (World) (Piko Interactive).zip	7 px	mbc5
-Uchuujin Tanaka Tarou de - RPG Tsukuru GB 2 (Japan).zip	2083 px	mbc5
-Warlocked (USA).zip	516 px	mbc5
+# the 2026-12-22 library sweep, CGB row, every dump: {'differs': 42, 'near': 403, 'same': 971, 'unsupported': 12}
+# (gameboy-rust-fast 6e77644, whose reference is gameboy-python 3d1d93e; docs/compatibility.md)
+# dump, pixels at best at the worst of frames 600, 960, 1500, board, cause (docs/compatibility.md)
+Aqualife (Japan) (SGB Enhanced) (GB Compatible).zip	1419 px	mbc5	ram
+Baby Felix - Halloween (Europe) (En,Fr,De,Es,It,Nl).zip	2388 px	mbc5	steady
+Bakukyuu Renpatsu!! Super B-Daman - Gekitan! Rising Valkyrie!! (Japan) (SGB Enhanced) (GB Compatible).zip	20208 px	mbc5	ram
+Dino Breeder 3 - Gaia Fukkatsu (Japan) (SGB Enhanced) (GB Compatible).zip	1009 px	mbc5	phase
+Dragon Quest Monsters 2 - Maruta no Fushigi na Kagi - Iru no Bouken (Japan) (SGB Enhanced) (GB Compatible).zip	353 px	mbc5	line
+Dragon Quest Monsters 2 - Maruta no Fushigi na Kagi - Ruka no Tabidachi (Japan) (Rev 1) (SGB Enhanced) (GB Compatible).zip	353 px	mbc5	line
+Dragon Quest Monsters 2 - Maruta no Fushigi na Kagi - Ruka no Tabidachi (Japan) (SGB Enhanced) (GB Compatible).zip	353 px	mbc5	line
+Dragon Warrior Monsters 2 - Cobi's Journey (USA) (SGB Enhanced) (GB Compatible).zip	348 px	mbc5	line
+Dragon Warrior Monsters 2 - Tara's Adventure (USA) (SGB Enhanced) (GB Compatible).zip	348 px	mbc5	line
+Golf Ou - The King of Golf (Japan) (SGB Enhanced) (GB Compatible).zip	22 px	mbc5	ram
+Hamster Paradise 2 (Japan).zip	134 px	mbc5	line
+Hamster Paradise 2 (Japan) (Rev 1).zip	1 px	mbc5	line
+Honkaku Shougi - Shougi Ou (Japan) (SGB Enhanced) (GB Compatible).zip	1024 px	mbc5	ram
+J.League Excite Stage GB (Japan).zip	106 px	mbc5	ram
+Jack no Daibouken - Daimaou no Gyakushuu (Japan) (SGB Enhanced) (GB Compatible).zip	827 px	mbc5	ram
+Jisedai Begoma Battle Beyblade (Japan).zip	128 px	mbc5	line
+Katou Hifumi Kudan - Shougi Kyoushitsu (Japan) (SGB Enhanced) (GB Compatible).zip	896 px	mbc5	ram
+LEGO Alpha Team (USA).zip	21405 px	mbc5	steady
+Lodoss-tou Senki - Eiyuu Kishiden GB (Japan) (SGB Enhanced) (GB Compatible).zip	149 px	mbc5	line
+Love Hina Party (Japan).zip	83 px	mbc5	line
+Love Hina Pocket (Japan).zip	105 px	mbc5	ram
+Macross 7 - Ginga no Heart o Furuwasero!! (Japan).zip	9799 px	mbc5	clock
+Majokko Mari-chan no Kisekae Monogatari (Japan) (SGB Enhanced) (GB Compatible).zip	15023 px	mbc5	ram
+Micro Maniacs (Europe).zip	576 px	mbc5	phase
+Mizuki Shigeru no Shin Youkaiden (Japan).zip	1961 px	mbc5	ram
+Moorhuhn 2 - Die Jagd geht weiter (Germany).zip	80 px	mbc5	ram
+Nakayoshi Pet Series 3 - Kawaii Koinu (Japan).zip	1406 px	mbc5	phase
+Nakayoshi Pet Series 4 - Kawaii Koneko (Japan).zip	20385 px	mbc5	phase
+Nakayoshi Pet Series 5 - Kawaii Hamster 2 (Japan).zip	18607 px	mbc5	phase
+Other Life - Azure Dreams GB (Japan) (SGB Enhanced) (GB Compatible).zip	154 px	mbc5	ram
+Pokemon de Panepon (Japan).zip	138 px	mbc5	ram
+Pokemon Puzzle Challenge (Europe) (En,Fr,De,Es,It).zip	505 px	mbc5	ram
+Pokemon Puzzle Challenge (USA, Australia).zip	138 px	mbc5	ram
+Pro Darts (USA).zip	32 px	mbc5	steady
+Quest - Brian's Journey (USA) (GB Compatible).zip	434 px	mbc5	ram
+Spawn (USA).zip	8 px	mbc5	phase
+Supreme Snowboarding (Europe) (En,Fr,De).zip	8 px	mbc5	phase
+Tanimura Hitoshi Ryuu Pachinko Kouryaku Daisakusen - Don Quijote ga Iku (Japan) (SGB Enhanced) (GB Compatible).zip	5327 px	mbc5	ram
+Tarzan (USA, Europe).zip	1720 px	mbc5	clock
+Tyrannosaurus Tex (World) (Piko Interactive).zip	7 px	mbc5	line
+Uchuujin Tanaka Tarou de - RPG Tsukuru GB 2 (Japan).zip	2083 px	mbc5	phase
+Warlocked (USA).zip	516 px	mbc5	phase

@@ -21,12 +21,14 @@ what the board is and how to run it is in the [README](../README.md).
   commit instead. The Mega Duck row (`b7bca77`) is still not in gameboy-rust.
 - **Local only on 2026-12-22**: `f8289fc` (the fetch script makes fetched files readable);
   `origin/main` is at `e02157e`.
-- **The last game sweep** is November 2026 (the two `tests/compat_differs*.txt` headers and
-  validation.md): original Game Boy titles at `401ac36`, 1,281 same, 349 near, 67 different,
+- **The library sweep of 2026-12-22** is in [compatibility.md](compatibility.md) (run on the Rust
+  tier, 3,578 runs): 3,528 came up, 31 need a chip that is not built, 4 Mani multicarts start the
+  wrong program, 15 stop as they do in SameBoy. The two `tests/compat_differs*.txt` lists are its.
+- **The game sweep before it** is November 2026 (validation.md): original Game Boy titles at `401ac36`, 1,281 same, 349 near, 67 different,
   18 unsupported, 1 error, 722 skipped; Color titles at `9d1e640`, 791 same, 282 near, 45
   different, 12 unsupported, 1,308 skipped; 32 of the 45 still different at `efdde44`
   (2026-11-12). Those commits are from before the history reset of 2026-11-19 and cannot be
-  checked out. No sweep has been run since.
+  checked out from the public history.
 - **Branches**: `main`; `author-respect` (merged, kept); `docs-2026-12-22` (this pass).
 - There is no continuous integration in this repository.
 
