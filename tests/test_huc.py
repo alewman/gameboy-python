@@ -27,7 +27,7 @@ def image(kind: int, banks: int = 64, ram: int = 3) -> bytearray:
     """A ROM whose every bank starts with its own number, with a good header."""
     rom = bytearray(banks * 0x4000)
     for bank in range(banks):
-        rom[bank * 0x4000] = bank
+        rom[bank * 0x4000] = bank & 0xFF
     put_header(rom, 0, kind, ram)
     return rom
 
@@ -425,6 +425,73 @@ def test_mani_menu_of_type_11_is_an_mmm01():
     cart = load_cartridge(bytes(mani()))
     assert isinstance(cart, MMM01) and cart.header.board == "mmm01"
     assert (cart.read(0x0000, 0), cart.read(0x4000, 0)) == (30, 31)  # the menu
+
+
+def pair(cart: MMM01) -> tuple[int | None, int | None]:
+    return cart.read(0x0000, 0), cart.read(0x4000, 0)
+
+
+@pytest.mark.parametrize("game", range(4))
+def test_an_mmm01_maps_the_chosen_game(game):
+    """A Mani menu's own four writes, for 128 KiB games: the third game is $68, $30, $70, $40."""
+    cart = load_cartridge(bytes(mani()))
+    first = game * 8
+    for address, value in ((0x2000, 0x60 | first), (0x6000, 0x30), (0x4000, 0x70)):
+        cart.write(address, value, 0)
+        assert pair(cart) == (30, 31)  # the menu until the last write
+    cart.write(0x0000, 0x40, 0)
+    assert pair(cart) == (first, first + 1)
+    for bank in range(32):
+        cart.write(0x2000, bank, 0)  # the game cannot leave its 128 KiB
+        assert pair(cart) == (first, first + (bank % 8 or 1))
+    cart.write(0x6000, 0x3E, 0)  # nor change the mask any more
+    cart.write(0x2000, 0x1F, 0)
+    assert pair(cart) == (first, first + 7)
+
+
+@pytest.mark.parametrize("mask, kept", [(0x00, 0), (0x20, 0x10), (0x3C, 0x1E), (0x3E, 0x1E)])
+def test_mmm01_rom_mask_sits_in_bits_1_to_5(mask, kept):
+    cart = load_cartridge(bytes(mani()))
+    cart.write(0x2000, 0x1F, 0)
+    cart.write(0x6000, mask, 0)
+    cart.write(0x0000, 0x40, 0)
+    assert pair(cart) == (kept, 31)
+
+
+def mmm01_with_ram() -> MMM01:
+    rom = image(0x01, banks=512, ram=0)
+    put_header(rom, len(rom) - 0x8000, 0x0D, 4)
+    return load_cartridge(bytes(rom))
+
+
+def test_mmm01_ram_banks_under_a_mask():
+    cart = mmm01_with_ram()
+    cart.ram[:] = bytes(bank for bank in range(16) for _ in range(0x2000))
+    cart.write(0x4000, 0x0E, 0)  # RAM high 3, low 2
+    cart.write(0x0000, 0x2A, 0)  # bit 1 of the low part is the game's
+    cart.write(0x0000, 0x6A, 0)
+    cart.write(0x4000, 0x01, 0)
+    assert cart.read(0xA000, 0) == 14  # mode 0: the game's bank 0
+    cart.write(0x6000, 1, 0)
+    assert cart.read(0xA000, 0) == 15
+    cart.write(0x4000, 0x00, 0)
+    assert cart.read(0xA000, 0) == 14
+
+
+def test_mmm01_multiplex_trades_the_ram_bank_for_rom():
+    cart = mmm01_with_ram()
+    cart.ram[:] = bytes(bank for bank in range(16) for _ in range(0x2000))
+    cart.write(0x2000, 0x60, 0)  # ROM mid 3
+    cart.write(0x6000, 0x40, 0)
+    cart.write(0x4000, 0x12, 0)  # ROM high 1, RAM low 2
+    cart.write(0x0000, 0x2A, 0)
+    cart.write(0x0000, 0x6A, 0)
+    cart.write(0x4000, 0x01, 0)
+    cart.write(0x2000, 0x05, 0)
+    assert pair(cart) == (0xC0, 0xE5)  # 1:10:00000 and 1:11:00101
+    cart.write(0x6000, 1, 0)
+    assert pair(cart) == (0xE0, 0xE5)
+    assert cart.read(0xA000, 0) == 3
 
 
 def test_type_11_in_the_last_bank_is_an_mmm01_only_beside_an_mbc1():

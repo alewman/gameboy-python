@@ -377,6 +377,7 @@ class MMM01(Cartridge):
     Starts "unmapped": the last 32 KiB of the ROM (the menu) sits at $0000-$7FFF. The menu writes
     the game-select bits and the masks, then sets the Mapping Enable bit, after which the chip acts
     as an MBC1 over the selected game and ignores the extra bits. Multiplex wiring is included.
+    A set mask bit locks that bit of the bank register: it belongs to the choice of game.
     """
 
     def __init__(self, rom: bytes, header: Header) -> None:
@@ -403,20 +404,18 @@ class MMM01(Cartridge):
         if not self.mapped:
             return (self.banks - 2 + (1 if upper else 0)) % self.banks
         if self.multiplex:
-            mid = self.ram_low if upper or self.mode else self.ram_low & ~self.ram_mask & 3
-            if not upper and not self.mode:
-                mid = self.ram_low & ~self.ram_mask & 3
-            low = self._bank_low() if upper else (self.rom_low & ~self.rom_mask_bits & 0x1F)
+            mid = self.ram_low if upper or self.mode else self.ram_low & self.ram_mask
         else:
             mid = self.rom_mid
-            low = self._bank_low() if upper else (self.rom_low & ~self.rom_mask_bits & 0x1F)
+        # $0000-$3FFF keeps only the masked bits, the ones that choose the game: its bank 0
+        low = self._bank_low() if upper else self.rom_low & self.rom_mask_bits
         return ((self.rom_high << 7) | (mid << 5) | low) % self.banks
 
     def _ram_offset(self, address: int) -> int:
         if self.multiplex:
             bank = (self.ram_high << 2) | self.rom_mid
         else:
-            low = self.ram_low if self.mode else self.ram_low & ~self.ram_mask & 3
+            low = self.ram_low if self.mode else self.ram_low & self.ram_mask
             bank = (self.ram_high << 2) | low
         return ((bank << 13) | (address & 0x1FFF)) % len(self.ram)
 
@@ -453,7 +452,7 @@ class MMM01(Cartridge):
             if not self.mode_lock or not self.mapped:
                 self.mode = value & 1
             if not self.mapped:
-                self.rom_mask_bits = value & 0x3E
+                self.rom_mask_bits = value >> 1 & 0x1E  # bits 1-5; bit 1 is ignored
                 self.multiplex = bool(value & 0x40)
         elif 0xA000 <= address < 0xC000 and self.ram_enabled and self.ram:
             self.ram[self._ram_offset(address)] = value
