@@ -68,8 +68,8 @@ other, not out of any single document:
 
 The four parts below were the README's "Status", "Machines", "Install and play" and
 "References and tests" sections as they stood at `f8289fc`, moved here whole when the README
-was shortened; only the link targets were changed to work from this folder. The current counts
-are in [status.md](status.md).
+was shortened; only the link targets were changed to work from this folder, and one person's
+name was replaced by "the owner". The current counts are in [status.md](status.md).
 
 ### Status (2026-12-02, re-measured on the repinned cores)
 
@@ -136,8 +136,8 @@ Mooneye suite, GBCTR, RGBDS, pinned by SHA-256) and `scripts/pinned_repos.json` 
 full commit SHAs: Pan Docs, GBCTR, the test suites, SameBoy, docboy). msinger's dmg-sim, dmg-schematics and gbdoc
 and GateBoy were used until 2026-11-26 and are set aside for furrtek's wishes, their lineage's root
 author ([provenance.md](provenance.md) "Author respect"). Closed-box and unlicensed emulator source
-(Gambatte's emulator, GateBoy, giibiiadvance, mooneye-gb) is not fetched (Aubrey, 2026-11-24;
-provenance.md). It needs `git` and `curl`.
+(Gambatte's emulator, GateBoy, giibiiadvance, mooneye-gb) is not fetched (the owner's rule of
+2026-11-24; provenance.md). It needs `git` and `curl`.
 
     python scripts/fetch_references.py            # everything missing
     python scripts/fetch_references.py --verify   # check what is present

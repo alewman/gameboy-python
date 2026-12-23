@@ -172,6 +172,6 @@ Nothing above was changed; this records what has moved since.
   GateBoy is carried over in "Licence and credits", and "What works, and what does not" says
   what is undecided since they were set aside (facts 5 and 9 above). No document of this pass
   cites a set-aside source as evidence.
-- Paths that begin `/data/backup/` above, and in validation.md's "Die-level models", name a
-  folder on the machine the work was done on, outside this repository. They were left as
-  written: this pass does not edit the text of an author-respect record.
+- The backup-folder paths above, and in validation.md's "Die-level models", name a folder on
+  the machine the work was done on, outside this repository. They were left as written: this
+  pass does not edit the text of an author-respect record.
