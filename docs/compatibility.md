@@ -63,7 +63,7 @@ and Nakayoshi Cooking Series 1. In seven runs a second random start of SameBoy s
 The last sweep was November 2026 (Game Boy at `401ac36`, Color at `9d1e640`), three pictures and one dump
 a title. 2,810 of its answers have a new one beside them; 2,684 did not change.
 
-**No regression was found.** Every game that looks worse than in November does so because the comparison changed (a white
+**No regression was found**, and one small change is not settled (below). Every other game that looks worse than in November does so because the comparison changed (a white
 checkpoint is judged on the next picture) or because SameBoy's RAM did, not because the board's pictures did.
 
 | Change | Runs | Why |
