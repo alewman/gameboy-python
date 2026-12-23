@@ -5,6 +5,31 @@ Every gate (rung) of this board: the command, its count, and the commit and date
 (methodology, "Documents"). The history behind each number is in [validation.md](validation.md);
 what the board is and how to run it is in the [README](../README.md).
 
+## Checked 2026-12-22 (documentation pass, at `f8289fc`)
+
+- **Collected, not run**: `python -m pytest --collect-only -q` finds 1,211 tests at `f8289fc`
+  (CPython 3.14.4, test programs fetched), the count of the full run of 2026-12-09 at `b298d24`
+  below. The full run was not repeated (it is long, and the machine is shared).
+  `git diff b298d24 f8289fc -- src tests scripts` is one line of `scripts/fetch_references.py`.
+- **Run today**, in a clean virtual environment with the cores installed from GitHub at their
+  pins, without a boot ROM: the README's example (dmg-acid2, 60 frames, 17 s on CPython 3.14),
+  `python -m gameboy_python ROM --frames 60 --png`, blargg `cpu_instrs` 01 with `--protocol
+  blargg-serial` ("Passed") and Mooneye `instr/daa` with `--protocol mooneye` (PASS).
+- **The Rust tier's reference** is `b298d24` since 2026-12-09 (gameboy-rust `5ad80b3`). The
+  bullet that stood here, "Next pin for the Rust tiers: `adb82c5`, once tagged
+  `gameboy-rust-pin-5`", is overtaken: no such tag was made, and gameboy-rust names the
+  commit instead. The Mega Duck row (`b7bca77`) is still not in gameboy-rust.
+- **Local only on 2026-12-22**: `f8289fc` (the fetch script makes fetched files readable);
+  `origin/main` is at `e02157e`.
+- **The last game sweep** is November 2026 (the two `tests/compat_differs*.txt` headers and
+  validation.md): original Game Boy titles at `401ac36`, 1,281 same, 349 near, 67 different,
+  18 unsupported, 1 error, 722 skipped; Color titles at `9d1e640`, 791 same, 282 near, 45
+  different, 12 unsupported, 1,308 skipped; 32 of the 45 still different at `efdde44`
+  (2026-11-12). Those commits are from before the history reset of 2026-11-19 and cannot be
+  checked out. No sweep has been run since.
+- **Branches**: `main`; `author-respect` (merged, kept); `docs-2026-12-22` (this pass).
+- There is no continuous integration in this repository.
+
 ## Where things stand (2026-12-02)
 
 - **Cores pinned** (`pyproject.toml`): sm83-python `40c387f`, gb-apu-python `98d785a`, the
@@ -15,9 +40,9 @@ what the board is and how to run it is in the [README](../README.md).
   other evidence, 2 needing new evidence (provenance.md "Author respect"). The Pan Docs page-by-page
   check is done (2026-12-02): no fact rests only on the lineage.
 - **Mega Duck row** (`megaduck`, `b7bca77`, provisional): below, "The Mega Duck row". Not yet
-  carried to the Rust tiers; the Rust pin below predates it.
-- **Next pin for the Rust tiers**: `adb82c5`, once Aubrey tags it
-  (`git -C /data/emu/gameboy-python tag gameboy-rust-pin-5 adb82c5`).
+  carried to the Rust tiers.
+- (The "next pin for the Rust tiers" bullet of 2026-12-02 is overtaken: see "Checked
+  2026-12-22" above.)
 
 ## The gates
 
@@ -28,7 +53,7 @@ through `NO_INTRO_DIR`, and the cores installed at their pins.
 | Rung | Command | Count | Measured |
 | --- | --- | --- | --- |
 | The suites against the pass lists (Mooneye, blargg, acid2s, SameSuite, AGE, GBMicrotest 481, Mealybug DMG 24/24, CGB D 20/20 held of 21, CGB C 24/24 held of 27, every 40th Gambatte ROM, SGB, cartridges) | `python -m pytest -q` | 1,110 passed, 1 skipped (the frontend test, without pygame) | `adb82c5`, 2026-12-02 |
-| The suites after the SGB skip-boot hand-off (`_skip_boot_sgb`, the `sgb2` row's `boot_disable_value` $FF, `tests/test_mooneye_sgb.py`: Mooneye's S tests on both rows from skip-boot and from the real boot ROMs; docs/sgb.md) | `python -m pytest -q` | **1,211 passed** (pygame now installed: the frontend test runs), 0 failed; the new file 12 passed and 4 expected failures (`boot_div-S`, `boot_div2-S` from skip-boot on both rows) | 2026-12-09 (this commit) |
+| The suites after the SGB skip-boot hand-off (`_skip_boot_sgb`, the `sgb2` row's `boot_disable_value` $FF, `tests/test_mooneye_sgb.py`: Mooneye's S tests on both rows from skip-boot and from the real boot ROMs; docs/sgb.md) | `python -m pytest -q` | **1,211 passed** (pygame now installed: the frontend test runs), 0 failed; the new file 12 passed and 4 expected failures (`boot_div-S`, `boot_div2-S` from skip-boot on both rows) | `b298d24`, 2026-12-09 |
 | Smoke, between edits | `python scripts/smoke.py` (`tests/smoke.txt`) | pytest 169/169, Gambatte DMG 141/144, CGB 242/253 (as listed); 0 regressions, 0 gains | `adb82c5`, 2026-12-02 |
 | Gambatte's hardware verdicts, DMG-08 | `python scripts/gambatte_dmg08.py --skip-boot` (the pass list's start) | 1,695 of 1,784, the set of `tests/gambatte_dmg08_pass.txt` exactly; from the real boot ROM (no `--skip-boot`) the same 1,695 | `adb82c5`, 2026-12-02 |
 | Gambatte's hardware verdicts, CGB-04c on `cgb-c` | `python scripts/gambatte_dmg08.py --cgb --machine cgb-c --skip-boot` | 2,892 of 3,221, the set of `tests/gambatte_cgb04c_pass.txt` exactly; from the real boot ROM 2,895: the same set and three `m2int_m3stat/nobg` ROMs (`m2int_nobg_m3stat_1`, `_2`, `m2int_nobg_scx7_m3stat_1`) that pass only from the boot's phase, under the old pins too | `adb82c5`, 2026-12-02 |
