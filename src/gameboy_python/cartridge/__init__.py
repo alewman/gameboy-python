@@ -7,9 +7,11 @@ This package imports nothing from the rest of the board (tests/test_boundaries.p
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import replace
 from typing import Protocol
 
 from gameboy_python.cartridge.header import Header, parse_header
+from gameboy_python.cartridge.huc import HuC1, HuC3
 from gameboy_python.cartridge.mbc import MBC1, MBC2, MBC3, MBC5, MMM01, Cartridge
 from gameboy_python.cartridge.megaduck import DUCK_CARTS, load_megaduck_cartridge
 
@@ -37,13 +39,22 @@ def load_cartridge(rom: bytes, clock: Callable[[], float] | None = None) -> Cart
     (docs/cartridge.md "Measured coverage"): an 8 Mbit MBC1 image with the logo again at $40104 is
     a multicart (MBC1M wiring), and a ROM whose last 32 KiB hold a header with the logo and an MMM01
     type byte is an MMM01 compilation (its first game's header says something else). ``clock`` is
-    the MBC3 timer's time source (wall time by default).
+    the MBC3 timer's time source (wall time by default); a HuC3 counts the board's cycles.
+
+    Mani's 4 in 1 cartridges name an MBC3 ($11) in the menu's header and are MMM01s all the same
+    (Pan Docs M161.md: every one but the first). They are taken as such when the menu's header is
+    whole and the first game's header says MBC1: a real MBC3 names itself in both.
+
+    A HuC1 or HuC3 must have a good header checksum: their type bytes, $FF and $FE, are also what
+    an image without a header (Sachen's multicarts, Pro Action Replay) shows by chance.
     """
     header = parse_header(rom)
     if len(rom) >= 0x8000 and _has_logo_at(rom, len(rom) - 0x8000 + 0x104):
         menu = parse_header(rom[-0x8000:])
         if menu.board == "mmm01":
             return MMM01(rom, menu)
+        if menu.cartridge_type == 0x11 and menu.checksum_ok and header.board == "mbc1":
+            return MMM01(rom, replace(menu, board="mmm01"))
     if header.board == "rom":
         return Cartridge(rom, header)
     if header.board == "mbc1":
@@ -55,6 +66,10 @@ def load_cartridge(rom: bytes, clock: Callable[[], float] | None = None) -> Cart
         return MBC3(rom, header, clock)
     if header.board == "mbc5":
         return MBC5(rom, header)
+    if header.board == "huc1" and header.checksum_ok:
+        return HuC1(rom, header)
+    if header.board == "huc3" and header.checksum_ok:
+        return HuC3(rom, header)
     raise NotImplementedError(
         f"cartridge board {header.board!r} (type ${header.cartridge_type:02X})"
     )
@@ -70,6 +85,8 @@ __all__ = [
     "Cartridge",
     "CartridgeConnector",
     "Header",
+    "HuC1",
+    "HuC3",
     "load_cartridge",
     "load_megaduck_cartridge",
     "parse_header",

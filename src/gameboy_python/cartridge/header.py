@@ -29,6 +29,8 @@ CARTRIDGE_TYPES: dict[int, tuple[str, bool, bool, bool, bool]] = {
     0x1C: ("mbc5", False, False, False, True),
     0x1D: ("mbc5", True, False, False, True),
     0x1E: ("mbc5", True, True, False, True),
+    0xFE: ("huc3", True, True, True, False),
+    0xFF: ("huc1", True, True, False, False),
 }
 
 #: header byte $0149 -> cartridge RAM bytes (Pan Docs)

@@ -18,7 +18,7 @@ the skip-boot state.
 
 Saves: the cartridge's battery memory is read from ``NAME.sav`` beside the image at power-on and
 written there on quit and power cycle (raw RAM; an MBC3's clock follows as the 48-byte trailer
-BGB, SameBoy and mGBA share: docs/cartridge.md).
+BGB, SameBoy and mGBA share, a HuC3's as this repository's own trailer: docs/cartridge.md).
 """
 
 from __future__ import annotations
@@ -215,6 +215,7 @@ class Console:
             joypad.set_pressed(name, name in pressed)
 
     def save(self) -> None:
+        self.cartridge.tick_to(self.gb.t)  # a clock that counts cycles catches up first
         data = self.cartridge.save_ram()
         if data is not None:
             save_path(self.rom).write_bytes(data)

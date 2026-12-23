@@ -7,8 +7,8 @@
     python -m gameboy_python rom.gb --trace out.jsonl --steps 100000
     python -m gameboy_python play rom.gb                         # a window: gameboy_python.frontend
 
-``--boot`` is ``skip`` (the default), ``real`` (your No-Intro boot ROM, read in place),
-or a path to a raw or zipped image. ``--png FILE`` saves the
+The ROM is a raw image or a zip holding one. ``--boot`` is ``skip`` (the default), ``real`` (your
+No-Intro boot ROM, read in place), or a path to a raw or zipped image. ``--png FILE`` saves the
 last completed frame (grey shades, 160x144); ``--wav FILE`` saves the sound.
 """
 
@@ -16,10 +16,12 @@ from __future__ import annotations
 
 import argparse
 import sys
+import zipfile
 from pathlib import Path
 
 from gameboy_python import GameBoy, load_cartridge
 from gameboy_python.boot import find_boot_rom, read_image
+from gameboy_python.frontend import read_rom
 from gameboy_python.image import write_png
 from gameboy_python.testrom import run_blargg_ram, run_blargg_serial, run_mooneye
 from gameboy_python.trace import write_trace
@@ -72,7 +74,11 @@ def main(argv: list[str] | None = None) -> int:
     image, label = boot_image(args.boot)
     if image is None and args.boot not in ("skip", "real"):
         parser.error(f"no boot image for {args.boot!r}")
-    gb = GameBoy(load_cartridge(args.rom.read_bytes()), boot_rom=image)
+    try:
+        rom = read_rom(args.rom)
+    except (OSError, zipfile.BadZipFile, IndexError) as error:  # IndexError: an empty zip
+        parser.error(f"no image in {args.rom}: {error}")
+    gb = GameBoy(load_cartridge(rom), boot_rom=image)
     gb.apu.capture = args.wav is not None
     print(f"[{gb.cartridge.header.title!r}, {gb.cartridge.header.board}; {label}]", file=sys.stderr)
     if args.trace:
