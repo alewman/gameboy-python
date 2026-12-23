@@ -1,5 +1,6 @@
 # the 2026-12-22 library sweep, CGB row, every dump: {'differs': 42, 'near': 403, 'same': 971, 'unsupported': 12}
-# (gameboy-rust-fast 6e77644, whose reference is gameboy-python 3d1d93e; docs/compatibility.md)
+# with the 2026-12-23 rerun of the HuC1, HuC3 and Mani dumps: {'differs': 42, 'near': 410, 'same': 972, 'unsupported': 4}
+# (gameboy-rust-fast 6e77644, not public, whose reference is gameboy-python 3d1d93e; docs/compatibility.md)
 # dump, pixels at best at the worst of frames 600, 960, 1500, board, cause (docs/compatibility.md)
 Aqualife (Japan) (SGB Enhanced) (GB Compatible).zip	1419 px	mbc5	ram
 Baby Felix - Halloween (Europe) (En,Fr,De,Es,It,Nl).zip	2388 px	mbc5	steady

@@ -40,8 +40,8 @@ in their state files (a new format number there). Their reference is still `b298
   bullet that stood here, "Next pin for the Rust tiers: `adb82c5`, once tagged
   `gameboy-rust-pin-5`", is overtaken: no such tag was made, and gameboy-rust names the
   commit instead. The Mega Duck row (`b7bca77`) is still not in gameboy-rust.
-- **Local only on 2026-12-22**: `f8289fc` (the fetch script makes fetched files readable);
-  `origin/main` is at `e02157e`.
+- **Since `e02157e`**: `f8289fc` (the fetch script makes fetched files readable) and this
+  documentation pass.
 - **The library sweep of 2026-12-22** is in [compatibility.md](compatibility.md) (run on the Rust
   tier, 3,578 runs): 3,528 came up, 31 need a chip that is not built, 4 Mani multicarts start the
   wrong program, 15 stop as they do in SameBoy. The two `tests/compat_differs*.txt` lists are its.
@@ -83,7 +83,7 @@ through `NO_INTRO_DIR`, and the cores installed at their pins.
 | Gambatte's hardware verdicts, CGB-04c on `cgb-c` | `python scripts/gambatte_dmg08.py --cgb --machine cgb-c --skip-boot` | 2,892 of 3,221, the set of `tests/gambatte_cgb04c_pass.txt` exactly; from the real boot ROM 2,895: the same set and three `m2int_m3stat/nobg` ROMs (`m2int_nobg_m3stat_1`, `_2`, `m2int_nobg_scx7_m3stat_1`) that pass only from the boot's phase, under the old pins too | `adb82c5`, 2026-12-02 |
 | GB Emulator Shootout | `python scripts/shootout.py` | 257 of 258 (left: daid `speed_switch_timing_ly`, GBC; SGB tests skipped) | `adb82c5`, 2026-12-02 |
 | The sound core's streams, old pin against new | scratch script, see below | 31 of 31 ROMs identical | `adb82c5`, 2026-12-02 |
-| Licensed No-Intro dumps against SameBoy | `python scripts/compat_sweep.py` | not run (no compat sweep in this pass); differences triaged in `tests/compat_differs*.txt` | last: validation.md |
+| Licensed No-Intro dumps against SameBoy | `python scripts/compat_sweep.py` | not run on this tier; the sweep of 2026-12-22 ran on the fast Rust fork: 3,555 of 3,578 runs came up ([compatibility.md](compatibility.md)); differences in `tests/compat_differs*.txt` | on this tier, last: validation.md |
 
 Mealybug's three counts are held by `tests/test_pictures.py` and `tests/test_cgb_suites.py`
 (the CGB D picture left out and the three CGB C ones are named there). GBMicrotest's 481 are

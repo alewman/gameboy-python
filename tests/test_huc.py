@@ -17,10 +17,9 @@ import pytest
 from gameboy_python import GameBoy, load_cartridge
 from gameboy_python.__main__ import main
 from gameboy_python.cartridge import MBC1, MBC3, MMM01, HuC1, HuC3
+from gameboy_python.cartridge.header import NINTENDO_LOGO_START as LOGO
 from gameboy_python.cartridge.huc import CLOCK_RANGE, HUC3_TRAILER, MINUTE_T
 from gameboy_python.frontend import Console
-
-LOGO = bytes.fromhex("CEED6666CC0D000B03730083000C000D")
 
 
 def image(kind: int, banks: int = 64, ram: int = 3) -> bytearray:

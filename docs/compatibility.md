@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Compatibility: the Game Boy and Game Boy Color library, boot to 60 seconds
 
-**Board:** gameboy-rust-fast `6e77644`, whose proofs reach back to this repository at `3d1d93e`; no
-later commit here changes what a Game Boy or a Game Boy Color does. **Date:** run 2026-12-22 (US
-Pacific), judged 2026-12-23. **Runs:** 3,578, one for each licensed No-Intro dump on each machine row
-it is for: 2,150 on the Game Boy (`dmg-b`) and 1,428 on the Game Boy Color (`cgb`). A cartridge made
+**Board:** gameboy-rust-fast `6e77644`, the family's fast fork of gameboy-rust (not public, so a
+reader cannot check that commit out). Its proofs reach back to this repository at `3d1d93e`, its
+own reference, which is older than gameboy-rust's (`b298d24`); no later commit here changes what a
+Game Boy or a Game Boy Color does. **Date:** run 2026-12-22, judged 2026-12-23. **Runs:** 3,578,
+one for each licensed No-Intro dump on each machine row it is for: 2,150 on the Game Boy (`dmg-b`) and 1,428 on the Game Boy Color (`cgb`). A cartridge made
 for both is run on both. **Each run:** the real boot ROM, 3,600 frames of 70,224 cycles from power-on,
 nothing pressed, no save, every RAM byte 0; pictures at frames 600, 960, 1,500, 2,400 and 3,600.
 
@@ -117,7 +118,7 @@ equal or near in a later rerun, and differ again now: with equal RAM all three a
 First the groups that do not come up, then the pictures that differ from SameBoy's. The rerun column is this
 board at `fea49a4`.
 
-| Group | Runs | Dumps | Signature (MEASURED) | Examples | Rerun | Next experiment |
+| Group | Runs | Dumps | Signature (what the runs showed; OBSERVED where SameBoy is compared) | Examples | Rerun | Next experiment |
 | --- | ---: | ---: | --- | --- | --- | --- |
 | mapper-MBC7 | 3 | 3 | type $22 | Kirby Tilt 'n' Tumble, Korokoro Kirby, Command Master | not rerun | `MBC7.md`; needs a tilt input |
 | mapper-camera | 3 | 3 | type $FC | Game Boy Camera, Pocket Camera | not rerun | `Gameboy_Camera.md`; needs a picture source |
@@ -131,7 +132,7 @@ board at `fea49a4`.
 
 **clock.** SameBoy's frame count falls behind its own clock when a game switches the LCD off, and the
 board's checkpoints are fixed in time. In Samurai Shodown the two are 96.9 frames apart by frame 960
-(MEASURED, SameBoy's cycles counted). On the time axis its pictures are equal within 3.3 frames.
+(OBSERVED, SameBoy's cycles counted). On the time axis its pictures are equal within 3.3 frames.
 Of the nine, looked at every ninth frame from 300 to 1,650, Tarzan keeps 4 pictures of 151 without an equal one,
 Sanrio Carnival 2 and Monopoly (USA) 1.
 

@@ -98,10 +98,13 @@ leaves. Battery saves are kept in `NAME.sav` beside the game.
 
 Counts: the suites are held by `python -m pytest`, 1,211 tests, last run in full at `b298d24`
 on 2026-12-09 (PyPy 3.11; one line of a fetch script has changed since); the Gambatte, Mealybug
-and Shootout counts were measured at `adb82c5` on 2026-12-02. The last game comparison was in
-November 2026 (before the history was reset on 2026-11-19, so its commits cannot be checked
-out): of 1,716 original titles run, 1,281 identical, 349 near, 67 different, 18 unsupported and
-1 error; of 1,130 Color titles, 45 different, 32 of them still after triage on 2026-11-12.
+and Shootout counts were measured at `adb82c5` on 2026-12-02. The last game comparison is the
+library sweep of 2026-12-22, run on the family's fast Rust fork of this board (not public): of
+3,578 runs, one for each licensed dump on each machine it is for, 3,555 come up with nothing
+pressed and 8 need a cartridge chip that is not built; against SameBoy 2,567 are the same, 903
+near, and 45 still differ once both start with equal RAM
+([docs/compatibility.md](docs/compatibility.md)). The last comparison run on this Python board
+itself was in November 2026 ([docs/status.md](docs/status.md)).
 Faults put in on purpose are recorded here for the Mega Duck row only (4 of 4 caught);
 gameboy-rust runs them over the whole board.
 [docs/status.md](docs/status.md) has every command, count, commit and date.
