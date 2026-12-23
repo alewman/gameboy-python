@@ -5,6 +5,26 @@ Every gate (rung) of this board: the command, its count, and the commit and date
 (methodology, "Documents"). The history behind each number is in [validation.md](validation.md);
 what the board is and how to run it is in the [README](../README.md).
 
+## HuC1, HuC3 and Mani's menus (2026-12-23, at `228975f`)
+
+Built: the HuC1 and the HuC3 (`cartridge/huc.py`), Mani's 4 in 1 menus as MMM01s, the MMM01's masks
+corrected, and `python -m gameboy_python GAME.zip` reads the image in the zip. The rules, their
+evidence and the stand-ins are in [cartridge.md](cartridge.md). No test program checked on a HuC1 or
+a HuC3 is known, so these rest on documents.
+
+| Check | Command | Count |
+| --- | --- | --- |
+| Unit tests | `python -m pytest -q tests/test_huc.py` | 43 passed on CPython 3.14 and on PyPy 3.11 |
+| Seeded faults in the new rules | scratch script | 71 of 71 caught by `tests/test_huc.py` |
+| Smoke | `python scripts/smoke.py` | pytest 212/212, Gambatte DMG 141/144, CGB 242/253; 0 regressions, 0 gains |
+| Which chip each image gets, before and after, 4,918 images of the six Game Boy sets | scratch script (at `b8e8370`; `228975f` does not touch the choice) | 22 change: 4 Mani (MBC1 to MMM01), 9 now HuC1, 9 now HuC3; 44 still refused |
+| The 35 runs that failed the sweep | scratch script on `compat_sweep.py`'s functions | 27 came up, 8 refused (chips not built); compatibility.md |
+| 41 runs of 40 other cartridges (ROM only, MBC1, MBC1M, MBC2, MBC3, MBC5) and 2 MMM01s, with keys, 900 frames | scratch script | the 41 identical in every picture, the RAM and the time; the 2 MMM01s differ by the correction |
+
+**Owed by the Rust tiers:** both chips, Mani's rule, the header checksum asked of a HuC1 or HuC3,
+the MMM01 correction, `tick_to` before a save, the HuC3's 140 bytes after the RAM, and the new chips
+in their state files (a new format number there). Their reference is still `b298d24`.
+
 ## Checked 2026-12-22 (documentation pass, at `f8289fc`)
 
 - **Collected, not run**: `python -m pytest --collect-only -q` finds 1,211 tests at `f8289fc`
@@ -24,6 +44,7 @@ what the board is and how to run it is in the [README](../README.md).
 - **The library sweep of 2026-12-22** is in [compatibility.md](compatibility.md) (run on the Rust
   tier, 3,578 runs): 3,528 came up, 31 need a chip that is not built, 4 Mani multicarts start the
   wrong program, 15 stop as they do in SameBoy. The two `tests/compat_differs*.txt` lists are its.
+  Since the section above: 3,555 came up, 8 need a chip that is not built.
 - **The game sweep before it** is November 2026 (validation.md): original Game Boy titles at `401ac36`, 1,281 same, 349 near, 67 different,
   18 unsupported, 1 error, 722 skipped; Color titles at `9d1e640`, 791 same, 282 near, 45
   different, 12 unsupported, 1,308 skipped; 32 of the 45 still different at `efdde44`

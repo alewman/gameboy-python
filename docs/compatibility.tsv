@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# One row a run (a dump on one machine row): the 2026-12-22 sweep. The columns are explained in compatibility.md.
+# One row a run (a dump on one machine row): the 2026-12-22 sweep, with the huc1, huc3 and mmm01-menu rows rerun on 2026-12-23. The columns are explained in compatibility.md.
 dump	set	row	board	class	cause	by	sameboy	pixels	last_change	lit_600_3600
 007 - The World Is Not Enough (USA, Europe)	GBC	CGB	mbc5	moving	-	rule	same	0	3594	12517,12779,4205,698,8559
 10-Pin Bowling (Europe)	GBC	CGB	mbc5	moving	-	rule	same	0	3594	4291,16558,12900,12900,12900
@@ -496,7 +496,7 @@ Choro Q - Hyper Customable GB (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc
 Choro Q - Hyper Customable GB (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc5	moving	-	eye	near	0	2755	3204,10537,12293,10044,4788
 Chou Mashin Eiyuu Den Wataru - Mazekko Monster (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	same	0	3592	2976,9770,9770,9770,9609
 Chou Mashin Eiyuu Den Wataru - Mazekko Monster 2 (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	same	0	3405	910,2978,6963,7829,910
-Chousoku Spinner (Japan) (SGB Enhanced)	GB	DMG	-	not run	mapper-HuC1	rule	-	-	-	-
+Chousoku Spinner (Japan) (SGB Enhanced)	GB	DMG	huc1	moving	-	eye	same	0	3593	6057,12865,12865,12865,13062
 Chuck Rock (USA, Europe)	GB	DMG	mbc1	still	-	eye	same	0	1100	4355,2616,12310,12310,12310
 Classic Bubble Bobble (Europe) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	moving	-	eye	same	0	3588	10404,10429,10404,10404,10404
 Classic Bubble Bobble (Europe) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc5	moving	-	rule	same	0	3591	3971,10001,9976,10001,9976
@@ -563,9 +563,9 @@ Dai-2-ji Super Robot Taisen G (Japan) (SGB Enhanced)	GB	DMG	mbc1	still	-	eye	sam
 Daikaijuu Monogatari - Poyon no Dungeon Room (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	moving	-	rule	same	0	3556	18271,18271,18271,18271,18271
 Daikaijuu Monogatari - Poyon no Dungeon Room (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc5	moving	-	rule	same	0	3579	13833,14047,14039,14018,14066
 Daikaijuu Monogatari - Poyon no Dungeon Room 2 (Japan)	GBC	CGB	mbc5	moving	-	rule	same	0	3565	12191,14853,13792,14293,14293
-Daikaijuu Monogatari - The Miracle of the Zone (Japan) (SGB Enhanced)	GB	DMG	-	not run	mapper-HuC1	rule	-	-	-	-
-Daikaijuu Monogatari - The Miracle of the Zone II (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	-	not run	mapper-HuC1	rule	-	-	-	-
-Daikaijuu Monogatari - The Miracle of the Zone II (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	-	not run	mapper-HuC1	rule	-	-	-	-
+Daikaijuu Monogatari - The Miracle of the Zone (Japan) (SGB Enhanced)	GB	DMG	huc1	moving	-	eye	near	0	3589	732,6260,6424,6424,6260
+Daikaijuu Monogatari - The Miracle of the Zone II (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	huc1	moving	-	eye	near	0	3599	728,5722,5769,5769,5790
+Daikaijuu Monogatari - The Miracle of the Zone II (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	huc1	moving	-	eye	same	0	3570	0,4507,5777,5722,5769
 Daikatana GB (Japan) (NP)	GBC	CGB	mbc5	still	-	eye	same	0	757	15827,13282,13282,13282,13282
 Daiku no Gen-san - Ghost Building Company (Japan)	GB	DMG	mbc1	moving	-	rule	same	0	3600	15547,15449,13663,14313,15646
 Daiku no Gen-san - Kachikachi no Tonkachi ga Kachi (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	moving	-	eye	near	0	3595	3219,16247,15982,16031,15978
@@ -979,7 +979,7 @@ GB Karan Koron Gakuen - Hanafuda Mahjong (Japan)	GBC	CGB	mbc5	moving	-	eye	same	
 GB Pachi-Slot Hisshouhou! Jr. (Japan)	GB	DMG	mbc1	moving	-	rule	near	0	3608	3707,3504,13686,13632,16179
 GB-Memory Multi Menu (Japan) (SGB Enhanced, GB Compatible) (NP)	GBC	CGB	mbc5	moving	-	rule	near	0	3599	8794,8814,8658,8834,8812
 GB-Memory Multi Menu (Japan) (SGB Enhanced, GB Compatible) (NP)	GBC	DMG	mbc5	moving	-	rule	same	0	3599	4745,4683,4700,4784,4695
-GBKiss Mini Games (Japan)	GB	DMG	-	not run	mapper-HuC1	rule	-	-	-	-
+GBKiss Mini Games (Japan)	GB	DMG	huc1	moving	-	eye	same	0	3594	0,3965,3965,3965,3983
 Gear Works (USA, Europe)	GB	DMG	mbc1	moving	-	rule	same	0	3435	5121,13104,10735,12049,13059
 Gegege no Kitarou - Youkai Souzoushu Arawaru! (Japan) (SGB Enhanced)	GB	DMG	mbc2	moving	-	rule	same	0	3587	10454,10454,10454,10454,6635
 Geheimnis der Happy Hippo-Insel, Das (Germany)	GBC	CGB	mbc5	moving	-	rule	same	0	3600	2346,3623,5202,20592,20774
@@ -1717,10 +1717,10 @@ Makai Toushi Sa-Ga (Japan) (Rev 1)	GB	DMG	mbc2	still	-	eye	same	0	643	1183,2106,
 Makai Toushi Sa-Ga (World) (Ja) (Rev 1) (Collection of SaGa)	GB	DMG	mbc2	still	-	eye	same	0	643	1183,2106,2106,2106,2106
 Makaimura Gaiden - The Demon Darkness (Japan)	GB	DMG	mbc1	moving	-	rule	same	0	3514	768,6329,6329,6329,6329
 Malibu Beach Volleyball (USA)	GB	DMG	mbc1	moving	-	rule	same	0	3477	5821,5821,5821,3420,5821
-Mani 4 in 1 - Bubble Bobble + Elevator Action + Chase H.Q. + Sagaia (China) (En)	GB	DMG	mbc1	wrong program	mmm01-type-11	eye	differs	7641	3588	5279,5503,5279,5503,5503
-Mani 4 in 1 - Genki Bakuhatsu Gambaruger + Zettai Muteki Raijin-Oh + Zoids Densetsu + Miracle Adventure of Esparks - Ushinawareta Seiseki Perivron (China) (Ja)	GB	DMG	mbc1	wrong program	mmm01-type-11	eye	differs	6199	387	4257,4257,4257,4257,4257
-Mani 4 in 1 - R-Type II + Saigo no Nindou + Ganso!! Yancha Maru + Shisenshou - Match-Mania (China) (Ja)	GB	DMG	mbc1	wrong program	mmm01-type-11	eye	differs	8056	3600	3276,5989,5989,2324,2285
-Mani 4 in 1 - Takahashi Meijin no Bouken-jima II + GB Genjin + Bomber Boy + Milon no Meikyuu Kumikyoku (China) (Ja)	GB	DMG	mbc1	wrong program	mmm01-type-11	eye	differs	8258	3583	6530,6343,6134,6343,6343
+Mani 4 in 1 - Bubble Bobble + Elevator Action + Chase H.Q. + Sagaia (China) (En)	GB	DMG	mmm01	still	-	eye	same	0	458	3393,3393,3393,3393,3393
+Mani 4 in 1 - Genki Bakuhatsu Gambaruger + Zettai Muteki Raijin-Oh + Zoids Densetsu + Miracle Adventure of Esparks - Ushinawareta Seiseki Perivron (China) (Ja)	GB	DMG	mmm01	still	-	eye	same	0	458	3216,3216,3216,3216,3216
+Mani 4 in 1 - R-Type II + Saigo no Nindou + Ganso!! Yancha Maru + Shisenshou - Match-Mania (China) (Ja)	GB	DMG	mmm01	still	-	eye	same	0	458	3067,3067,3067,3067,3067
+Mani 4 in 1 - Takahashi Meijin no Bouken-jima II + GB Genjin + Bomber Boy + Milon no Meikyuu Kumikyoku (China) (Ja)	GB	DMG	mmm01	still	-	eye	same	0	459	3201,3201,3201,3201,3201
 Mani 4 in 1 - Tetris + Alleyway + Yakuman + Tennis (China) (Ja)	GB	DMG	mbc3	still	-	eye	same	0	458	3031,3031,3031,3031,3031
 Marble Madness (USA, Europe)	GBC	CGB	mbc5	moving	-	rule	same	0	3600	4421,3692,14262,7027,3626
 Marble Madness (USA, Europe)	GB	DMG	mbc1	still	-	eye	same	0	350	3274,3274,3274,3274,3274
@@ -2053,7 +2053,7 @@ NBA Live 96 (USA, Europe) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	same	0	3600	2
 NBA Pro 99 (Europe) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	moving	-	rule	near	0	3580	2525,4968,902,13268,13496
 NBA Pro 99 (Europe) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc5	moving	-	rule	near	0	3581	2525,5561,553,8514,8775
 NBA Show Time - NBA on NBC (USA)	GBC	CGB	mbc5	moving	-	rule	same	0	3600	2968,0,3087,3087,15579
-Nectaris GB (Japan) (SGB Enhanced)	GB	DMG	-	not run	mapper-HuC1	rule	-	-	-	-
+Nectaris GB (Japan) (SGB Enhanced)	GB	DMG	huc1	still	-	eye	same	0	438	12196,12196,12196,12196,12196
 Nekketsu Kouha Kunio-kun - Bangai Rantou Hen (Japan)	GB	DMG	mbc1	moving	-	rule	same	0	3102	2391,6849,6849,6849,1796
 Nekketsu Koukou Dodgeball-bu - Kyouteki! Dodge Soldier no Maki (Japan)	GB	DMG	mbc1	still	-	eye	same	0	617	4313,3720,3720,3720,3720
 Nekketsu Koukou Soccer-bu - World Cup Hen (Japan)	GB	DMG	mbc1	still	-	eye	same	0	353	2414,2414,2414,2414,2414
@@ -2273,7 +2273,7 @@ Pocket Bass Fishing (Japan)	GB	DMG	mbc1	still	-	eye	same	0	347	10261,10261,10261
 Pocket Battle (Japan)	GB	DMG	mbc1	moving	-	eye	same	0	3494	10435,10435,10463,1809,1809
 Pocket Billiards - Funk the 9 Ball (Japan)	GBC	CGB	mbc5	moving	-	rule	near	0	3600	3452,9479,9489,9447,9268
 Pocket Bomberman (Europe) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	same	0	3598	107,163,7252,10258,10661
-Pocket Bomberman (Japan) (SGB Enhanced)	GB	DMG	-	not run	mapper-HuC1	rule	-	-	-	-
+Pocket Bomberman (Japan) (SGB Enhanced)	GB	DMG	huc1	moving	-	eye	same	0	3597	151,400,7424,10292,10589
 Pocket Bomberman (USA, Europe) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	moving	-	rule	same	0	3598	107,163,12832,10302,12684
 Pocket Bomberman (USA, Europe) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc5	moving	-	rule	same	0	3595	10,163,7148,7161,10508
 Pocket Bowling (Japan) (En) (GB Compatible)	GBC	CGB	mbc5	moving	-	rule	same	0	2916	6170,6170,6170,6170,6170
@@ -2293,8 +2293,8 @@ Pocket Cooking (Japan)	GBC	CGB	mbc5	moving	-	rule	same	0	3599	2474,0,7537,5700,1
 Pocket Densha (Japan) (SGB Enhanced)	GB	DMG	mbc1	still	-	eye	same	0	887	3729,8140,8140,8140,8140
 Pocket Densha 2 (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	moving	-	rule	same	0	3350	5851,11299,7342,3848,3725
 Pocket Densha 2 (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc5	moving	-	rule	same	0	3001	3725,3225,7342,3225,7342
-Pocket Family GB (Japan) (SGB Enhanced)	GB	DMG	-	not run	mapper-HuC3	rule	-	-	-	-
-Pocket Family GB 2 (Japan)	GBC	CGB	-	not run	mapper-HuC3	rule	-	-	-	-
+Pocket Family GB (Japan) (SGB Enhanced)	GB	DMG	huc3	moving	-	eye	near	0	3600	8861,9196,10068,7320,7308
+Pocket Family GB 2 (Japan)	GBC	CGB	huc3	moving	-	eye	same	0	3582	14654,14654,14409,9816,14808
 Pocket GI Stable (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	still	-	eye	near	0	767	2463,1788,1788,1788,1788
 Pocket GI Stable (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc5	still	-	eye	same	0	868	0,1788,1788,1788,1788
 Pocket Golf (Japan)	GB	DMG	mbc1	still	-	eye	same	0	347	11747,11747,11747,11747,11747
@@ -2390,8 +2390,8 @@ Pokemon - Versione Oro (Italy) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc3	movin
 Pokemon - Versione Rossa (Italy) (SGB Enhanced)	GB	DMG	mbc5	moving	-	rule	near	0	3551	10240,11923,0,5113,6459
 Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced)	GB	CGB	mbc5	moving	-	rule	same	0	3482	10717,10339,10950,9938,9938
 Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced)	GB	DMG	mbc5	moving	-	rule	near	0	3583	10240,10240,10027,9938,9938
-Pokemon Card GB (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	-	not run	mapper-HuC1	rule	-	-	-	-
-Pokemon Card GB (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	-	not run	mapper-HuC1	rule	-	-	-	-
+Pokemon Card GB (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	huc1	moving	-	eye	near	0	3578	6869,14181,14420,14452,14176
+Pokemon Card GB (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	huc1	moving	-	eye	near	0	3600	1373,1373,12468,12494,1373
 Pokemon Card GB 2 - GR Dan Sanjou! (Japan)	GBC	CGB	mbc5	moving	-	rule	same	0	3566	1248,7206,874,6459,6079
 Pokemon de Panepon (Japan)	GBC	CGB	mbc5	moving	ram	rule	differs, same with equal RAM	138	3600	14190,15778,19267,19472,19267
 Pokemon Pinball (Europe) (En,Fr,De,Es,It) (Rumble Version) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	still	-	eye	same	0	222	677,677,677,677,677
@@ -2642,17 +2642,17 @@ RoboCop 2 (Japan)	GB	DMG	mbc1	moving	-	rule	near	0	3599	5794,5794,8439,8881,8405
 RoboCop 2 (USA, Europe)	GB	DMG	mbc1	moving	-	rule	near	0	3599	5878,5878,8439,8881,8405
 RoboCop Versus The Terminator (Europe)	GB	DMG	mbc1	still	-	eye	same	0	347	8639,8639,8639,8639,8639
 RoboCop Versus The Terminator (USA)	GB	DMG	mbc1	still	-	eye	same	0	347	8639,8639,8639,8639,8639
-Robopon - Sun Version (USA) (SGB Enhanced) (GB Compatible)	GBC	CGB	-	not run	mapper-HuC3	rule	-	-	-	-
-Robopon - Sun Version (USA) (SGB Enhanced) (GB Compatible)	GBC	DMG	-	not run	mapper-HuC3	rule	-	-	-	-
-Robot Poncots - Comic Bom Bom Special Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	-	not run	mapper-HuC3	rule	-	-	-	-
-Robot Poncots - Comic Bom Bom Special Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	-	not run	mapper-HuC3	rule	-	-	-	-
-Robot Poncots - Moon Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	-	not run	mapper-HuC3	rule	-	-	-	-
-Robot Poncots - Moon Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	-	not run	mapper-HuC3	rule	-	-	-	-
-Robot Poncots - Star Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	-	not run	mapper-HuC3	rule	-	-	-	-
-Robot Poncots - Star Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	-	not run	mapper-HuC3	rule	-	-	-	-
-Robot Poncots - Sun Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	-	not run	mapper-HuC3	rule	-	-	-	-
-Robot Poncots - Sun Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	-	not run	mapper-HuC3	rule	-	-	-	-
-Robot Ponkots - Sun Version - Comic Bom Bom Special Version (Japan) (SGB Enhanced)	GB	DMG	-	not run	mapper-HuC1	rule	-	-	-	-
+Robopon - Sun Version (USA) (SGB Enhanced) (GB Compatible)	GBC	CGB	huc3	moving	-	eye	near	0	3569	3401,12851,14048,5585,4830
+Robopon - Sun Version (USA) (SGB Enhanced) (GB Compatible)	GBC	DMG	huc3	moving	-	eye	near	0	3585	3672,0,11615,4940,4830
+Robot Poncots - Comic Bom Bom Special Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	huc3	moving	-	eye	near	0	3580	5764,4896,0,6319,6443
+Robot Poncots - Comic Bom Bom Special Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	huc3	moving	-	eye	same	0	3600	3672,6028,6386,6319,6443
+Robot Poncots - Moon Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	huc3	moving	-	eye	near	0	3582	5764,4896,0,6453,6859
+Robot Poncots - Moon Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	huc3	moving	-	eye	same	0	3600	3672,6028,6104,6453,6859
+Robot Poncots - Star Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	huc3	moving	-	eye	near	0	3508	12538,11408,5872,6395,5373
+Robot Poncots - Star Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	huc3	moving	-	eye	near	0	3584	3672,11416,0,5359,5398
+Robot Poncots - Sun Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	huc3	moving	-	eye	near	0	3578	12980,11408,6139,6818,5473
+Robot Poncots - Sun Version (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	huc3	moving	-	eye	near	0	3588	3672,11416,629,5633,6240
+Robot Ponkots - Sun Version - Comic Bom Bom Special Version (Japan) (SGB Enhanced)	GB	DMG	huc1	moving	-	eye	near	0	3590	11416,11623,5404,6963,6683
 Robot Wars - Metal Mayhem (Europe) (En,Fr,De,It,Nl,Sv)	GBC	CGB	mbc5	moving	-	rule	near	0	3601	3520,8662,8663,8644,8665
 Rock'n! Monster!! (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	near	0	3600	0,3990,3990,2282,84
 Rocket Power - Gettin' Air (USA, Europe)	GBC	CGB	mbc5	moving	-	rule	same	0	3589	2029,3398,15518,15518,15518
@@ -3000,7 +3000,7 @@ Stuart Little - The Journey Home (USA, Europe)	GBC	CGB	mbc5	moving	-	rule	same	0
 Sumo Fighter (USA)	GB	DMG	mbc1	still	-	eye	same	0	597	7127,7127,7127,7127,7127
 Sumou Fighter - Toukaidou Basho (Japan)	GB	DMG	mbc1	still	-	eye	same	0	597	6970,6970,6970,6970,6970
 Sunsoft Grand Prix (Europe)	GB	DMG	mbc1	still	-	eye	same	0	351	6101,6101,6101,6101,6101
-Super B-Daman - Fighting Phoenix (Japan) (SGB Enhanced)	GB	DMG	-	not run	mapper-HuC1	rule	-	-	-	-
+Super B-Daman - Fighting Phoenix (Japan) (SGB Enhanced)	GB	DMG	huc1	moving	-	eye	same	0	3586	0,7988,7988,7988,7988
 Super Battletank (Europe)	GB	DMG	mbc1	moving	-	rule	same	0	3123	2553,1303,10748,1303,2553
 Super Battletank (USA)	GB	DMG	mbc1	moving	-	rule	same	0	3114	1988,1303,11458,1303,1988
 Super Bikkuriman - Densetsu no Sekiban (Japan)	GB	DMG	mbc1	moving	-	eye	near	0	3598	774,2164,14978,1824,3168

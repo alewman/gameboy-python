@@ -1124,3 +1124,19 @@ the boot's phase, under the old pins too); Mealybug DMG 24, CGB D 20, CGB C 24 (
 `speed_switch_timing_ly` (GBC). daid `ppu_scanline_bgp` (GBC), the other of the two named on
 2026-11-11, now passes; the change that moved it from 256 to 257 is not recorded in this file
 (the history before 2026-11-19 is one commit).
+
+## HuC1, HuC3 and the MMM01 correction (2026-12-23)
+
+- **HuC1 and HuC3** are built from documents and other people's readings of real cartridges
+  ([cartridge.md](cartridge.md), rule by rule). Nothing here was measured on a cartridge by this
+  project, and no test program that was checked on one was found.
+- **docboy's test suite** (MIT, `e417e4e7`, `source/dmg/mbc/huc3/`) is a detector. As built, its nine
+  programs carry the type byte $54 (`$0254` in the source; the reason is not known), so the board
+  refuses them. Set to $FE, two pass and six never end; the ninth (`huc3_tick`) was not run that
+  way. Those seven wait for the semaphore to read exactly $01, where both sources give bit 7 as 1.
+  With that comparison masked to bit 0, nine of nine pass. No line of it is in this repository.
+- **SameBoy** (`c458e7c`, closed box) shows the same or a near picture for all 27 runs that now
+  start, with nothing pressed. Nothing was tuned to it.
+- **MMM01**: the milestone 5 class had passed on its menus alone. Choosing a game on a Mani 4 in 1
+  crashed; the menus' logged register writes, read by Pan Docs `MMM01.md`, showed two misreadings
+  in the class (the mask's bit positions, and which half of the bits the lower bank keeps).

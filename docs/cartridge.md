@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # The cartridge: connector, header, MBCs, coverage
 
 ## Why the MBCs live in this repository
@@ -78,12 +79,12 @@ Sample, Demo, Program):
 | ROM only | 92 | 3.0 | 94.0 | 1 |
 | MBC2 | 91 | 3.0 | 97.0 | 1 |
 | MBC3 (47 with RTC) | 58 | 1.9 | 98.9 | 1 (RTC: 3) |
-| HuC1 | 9 | 0.3 | 99.2 | later |
+| HuC1 | 9 | 0.3 | 99.2 | built 2026-12-23 |
 | MBC1M (multicart wiring, header says MBC1) | 8 | 0.3 | 99.4 | 3 |
-| HuC3 | 7 | 0.2 | 99.7 | later |
+| HuC3 | 7 | 0.2 | 99.7 | built 2026-12-23 |
 | Pocket Camera | 3 | 0.1 | 99.8 | later |
 | MBC7 (tilt) | 3 | 0.1 | 99.9 | later |
-| MMM01 (menu header in the last 32 KiB) | 2 | 0.1 | 99.9 | later |
+| MMM01 (menu header in the last 32 KiB) | 2 | 0.1 | 99.9 | built; corrected 2026-12-23 |
 | TAMA5, MBC6 | 1 each | | 100.0 | later |
 
 Header $0143 over the same set: 1,636 DMG-only, 514 CGB-enhanced, 914
@@ -100,6 +101,17 @@ Collection*, *Mortal Kombat & Mortal Kombat II* ×2, *Super Chinese Land
 that No-Intro files as licensed). A first, looser MMM01 test (type byte in
 the last bank only) produced 30 false positives (*Balloon Kid*, *Operation C*
 …): the logo check is required.
+
+**Mani's 4 in 1 cartridges** (2026-12-23) name an MBC3 (type $11) in the menu's header, and four of
+the five are MMM01s; one of them is the *Mani 4 in 1* counted as MBC1M above. DOC: Pan Docs
+`M161.md`, "All later Mani 4 in 1 cartridges use the MMM01 mapper". `load_cartridge` takes $11 in the
+last 32 KiB as an MMM01 when that header has the logo and a good checksum and the first game's header
+names an MBC1. Over the 4,918 images of the six Game Boy sets (Aftermarket, Private, Unl and the rest
+included) exactly those four change their chip by this rule. The fifth (Tetris, Alleyway, Yakuman,
+Tennis; header $10) has the M161, which is not built: it runs as an MBC3.
+
+**$FE and $FF by chance.** Five Sachen multicarts and *Pro Action Replay* have no Nintendo header and
+show $FF at $0147. A HuC1 or HuC3 therefore needs a good header checksum; those six stay refused.
 
 Not detectable from the header at all: **MBC30** (the 64 KiB-RAM MBC3 of the
 Japanese *Pocket Monsters Crystal*, `pandocs/MBC3.md`, `gb-ctr/chapter/cartridges/mbc30.typ`)
@@ -120,12 +132,70 @@ MAME also lists unlicensed boards we do not count (`rom_sachen1/2`,
 | MBC2 | one register file selected by A8; built-in 512 × 4-bit RAM, upper nibble undefined | Mooneye `emulator-only/mbc2/*` (7), "genuine MBC2A chip" | hardware-corrected |
 | MBC3 | RAMG, ROMB (7 bits), RAMB/RTC select, latch $6000 | rtc3test (expected pictures in the c-sp bundle; no hardware claim found in its README or `tests.md`), MBC3-Tester ("untested on real hardware", c-sp) | detector until the pictures' origin is known |
 | MBC5 | RAMG, ROMB low $2000, ROMB bit 8 $3000, RAMB $4000 (bit 3 = rumble) | Mooneye `emulator-only/mbc5/*` (8), "genuine MBC5 chip" | hardware-corrected |
-| HuC1, HuC3, MMM01, MBC6, MBC7, TAMA5, Camera | `pandocs/*.md`; GBCTR chapters are stubs (5–9 lines each) | none pinned | documents only |
+| HuC1, HuC3 | below | none checked on the chips is known | documents only |
+| MMM01 | `pandocs/MMM01.md` | none pinned; the menus of six cartridges and what they start | documents only |
+| MBC6, MBC7, TAMA5, Camera (not built) | `pandocs/*.md`; GBCTR chapters are stubs (5–9 lines each) | none pinned | |
 
 GBCTR's MBC1 chapter (327 lines) is the authority for MBC1 corner cases
 (zero-adjustment of BANK1, banks $20/$40/$60 reachable only through $0000 in
 mode 1, RAM banking in mode 0); Pan Docs `MBC1.md` agrees and is easier to
 read.
+
+**MMM01, corrected 2026-12-23.** The menus always showed, but no chosen game could start: the ROM
+Bank Mask was read from register bits 1-5 without moving it down to bits 0-4, and $0000-$3FFF (and
+the RAM bank in mode 0) kept the unmasked bits where Pan Docs keeps the masked ones ("bitwise and of
+ROM Bank Low & ROM Bank Mask"). Now DOC. The Mani menus' own writes agree: $30 for 128 KiB games.
+
+## HuC1 and HuC3
+
+Hudson's two chips, in `cartridge/huc.py` (2026-12-23). Two sources, both facts only:
+
+- Pan Docs `HuC1.md` (after [jrra's page](https://jrra.zone/blog/huc1.html), 2015) and `HuC3.md`;
+- the [forum thread](https://gbdev.gg8.se/forums/viewtopic.php?id=744) that `HuC3.md` cites, where
+  endrift, CasualPokePlayer, sfiera and cuavas report what they read out of real HuC3 cartridges
+  (2020-2024). THREAD below: measured by them, not by this project, and on few cartridges.
+
+**No test program checked on either chip was found** (searched 2026-12-23). The only one for HuC3 is
+docboy's test suite (MIT, `e417e4e7`, nine programs; none for HuC1), which claims no hardware. As
+written seven of the nine wait for the semaphore to read exactly $01, which both sources rule out
+(bit 7 is not connected and reads 1), so they never end here. With that one comparison masked to
+bit 0 in a scratch copy, all nine pass. They are a detector and are not in the tests.
+
+| HuC1 | Evidence |
+| --- | --- |
+| $0000: $0E shows the infrared register at $A000-$BFFF, any other value the RAM, which cannot be switched off or protected | DOC |
+| $2000: ROM bank, 6 bits; $4000: RAM bank, 2 bits; $6000: nothing | DOC ("at least" 6 and 2 bits; the largest dumps are 64 and 4 banks) |
+| infrared: a read is $C0 (no light) or $C1; bit 0 of a write is the transmitter | DOC |
+| ROM bank 0 stays 0 at $4000; power-on is RAM mode, ROM bank 1, RAM bank 0 | HYPOTHESIS |
+
+| HuC3 | Evidence |
+| --- | --- |
+| $0000, low four bits: $0 the RAM read only, $A the RAM, $B command, $C response, $D semaphore, $E infrared; the rest reads $FF | DOC, THREAD |
+| $2000: ROM bank, 7 bits, 0 allowed; $4000: RAM bank, 2 bits; $6000: nothing | DOC |
+| which bits $B, $C, $D and $E share; bit 7 reads 1 | THREAD |
+| commands 1, 3, 4, 5 and 6; $62 answers 1 | DOC, THREAD |
+| commands 0 and 2 (1 and 3 without the step), 7 (nothing) | THREAD |
+| $60 copies $10-$15 to $00-$05; $61 copies them back, moves the event time at $58-$5D by as much | DOC, THREAD |
+| $61 works only with 1 at $06 and 0 at $07, and clears $06 | THREAD; OBSERVED: Robopon and both Pocket Family games write just those before it |
+| $08-$1F are read only, $07 has one bit | THREAD |
+| $6E twice starts the tone in $26-$27, if $27 is not 0, and clears $00-$06 | DOC, THREAD |
+| the running minute goes on when the clock is set; bit 3 of $5A is not part of the event time; power-on state; another extended command between two $6E breaks the pair | HYPOTHESIS |
+
+**Stand-ins**, where a real cartridge does something else and this one does not:
+
+- **Time.** The clock counts the board's T-cycles (one minute is 251,658,240), so a run repeats
+  exactly. It does not count while the console is off. The real one has a battery and a crystal.
+- **Speed.** A command takes no time and the semaphore is always ready. On a cartridge it takes a
+  short time that varies, and a long one while a tone plays (THREAD).
+- **Sound.** The tones come from a sounder in the cartridge, not through the console. `tone` and
+  `tones` record what was asked for; nothing is heard.
+- **Alarms.** One that comes due does nothing. On a cartridge it rings while the console is off, or
+  with 1 at $07 (THREAD).
+- **Infrared**, both chips: nothing is on the other side. `light` can be set by a test.
+- $0A-$0F and $16-$1D, the processor's own notes on alarms and tones (THREAD), read 0.
+
+Both chips have `save_state()` and `load_state()` for every register, counter and the RAM. The board
+itself has no state file; a deep copy of it carries the chip (`tests/test_huc.py`).
 
 ## Save data
 
@@ -135,3 +205,9 @@ the frontend writes `<rom>.sav`. For the RTC, use the de facto 48-byte
 trailer layout that SameBoy, BGB and mGBA share (SameBoy
 `Core/save_state.c`/`mbc.c`; UNVERIFIED which emulators agree byte for byte:
 check before promising compatibility).
+
+A HuC1 saves its RAM alone. A HuC3 saves its RAM, then 140 bytes: the tag `HuC3`, 1, 0, 0, 0; the
+processor's 256 nybbles, two to a byte, the low one first; and the T-cycles into the running minute
+(four bytes, low first). That layout is this repository's own. Bare RAM, or another emulator's
+trailer, loads as RAM with the clock at day 0. The frontend calls `tick_to` before it saves, so the
+clock is saved as of that moment.

@@ -8,55 +8,89 @@ it is for: 2,150 on the Game Boy (`dmg-b`) and 1,428 on the Game Boy Color (`cgb
 for both is run on both. **Each run:** the real boot ROM, 3,600 frames of 70,224 cycles from power-on,
 nothing pressed, no save, every RAM byte 0; pictures at frames 600, 960, 1,500, 2,400 and 3,600.
 
+**Changed since:** 27 of the runs were done again on 2026-12-23, on this repository's own board at
+`b8e8370`, after the HuC1, the HuC3 and Mani's menus were added. The counts below include them; the
+section "Built since the sweep" lists them.
+
 Not in the set: Unl, Proto, Beta, Demo, Sample, Aftermarket, Pirate and Program dumps.
 
 ## What this shows, and what it does not
 
-- It shows what a cartridge **boots to with nothing pressed**. No game was played. One counted as
+- It shows what a cartridge **boots to with nothing pressed**. No game was played, but for the few
+  under "Built since the sweep". One counted as
   "came up" may still fail in play, or sound wrong: sound was not judged.
 - Pictures at 600, 960 and 1,500 were compared with SameBoy (`c458e7c`, run as a closed box). It is a
   detector, not a judge: a difference does not say which of the two is right, and "same" is not
   "as the console does it". The pictures at 2,400 and 3,600 were compared with nothing.
-- The Rust tier ran the sweep. Eight games were run on this board too and gave the same five pictures.
+- The Rust tier ran the sweep (it does not have the new chips yet). Eight games were run on this board
+  too and gave the same five pictures.
 
 ## Summary
 
 | At 60 s | Game Boy | Game Boy Color | All |
 | --- | ---: | ---: | ---: |
-| moving (the picture changed after frame 2,400) | 1,479 | 1,019 | 2,498 |
-| still title, menu, language choice or notice | 634 | 396 | 1,030 |
-| **came up** | **2,113** | **1,415** | **3,528** |
-| not run: the cartridge's chip is not built | 19 | 12 | 31 |
+| moving (the picture changed after frame 2,400) | 1,493 | 1,027 | 2,520 |
+| still title, menu, language choice or notice | 639 | 396 | 1,035 |
+| **came up** | **2,132** | **1,423** | **3,555** |
+| not run: the cartridge's chip is not built | 4 | 4 | 8 |
 | the game's own "Game Boy Color only" page | 12 | 0 | 12 |
-| another program than the cartridge's menu | 4 | 0 | 4 |
 | the boot ROM refuses the cartridge | 1 | 1 | 2 |
 | garbled (a Color game on a Game Boy) | 1 | 0 | 1 |
-| **not up** | **37** | **13** | **50** |
+| **not up** | **18** | **5** | **23** |
 | **runs** | **2,150** | **1,428** | **3,578** |
 
 No run ended in an error, a locked CPU or a blank screen from start to end. The 15 runs in the
-"Color only", "refuses" and "garbled" lines show in SameBoy too, so 35 runs (28 dumps) are left that
-the board fails: 31 with a chip it lacks and four it starts wrongly.
+"Color only", "refuses" and "garbled" lines show in SameBoy too, so 8 runs (8 dumps) are left that
+the board fails, each with a chip it lacks. On 2026-12-22 they were 35 (28 dumps): 3,528 came up.
 
-Against SameBoy, frames 600, 960 and 1,500, 3,547 runs:
+Against SameBoy, frames 600, 960 and 1,500, 3,570 runs:
 
 | Result | Game Boy | Game Boy Color | All |
 | --- | ---: | ---: | ---: |
-| same: equal at all three | 1,583 | 971 | 2,554 |
-| near: equal to a SameBoy picture within 30 frames | 486 | 403 | 889 |
+| same: equal at all three | 1,595 | 972 | 2,567 |
+| near: equal to a SameBoy picture within 30 frames | 493 | 410 | 903 |
 | differs at first; same or near once both start with equal RAM | 38 | 17 | 55 |
-| differs still | 24 | 25 | 49 |
+| differs still | 20 | 25 | 45 |
 
 SameBoy fills its RAM at random at power-on; this board starts from zeros. Every run that differed was
 therefore repeated: SameBoy four more times, SameBoy with its RAM zeroed, and the board with its RAM
 filled with $FF and with random bytes. For all 55 the board's own picture moves with the fill too.
 
 "Near" is mostly the frame count, not the board. SameBoy ends a frame at each vertical blank, the board
-every 70,224 cycles, so an LCD-off spell parts the two. With SameBoy's cycles counted, 737 of the 889 have
-an equal picture within one frame's time at all three checkpoints. The 40 with a gap over 2.5 frames
+every 70,224 cycles, so an LCD-off spell parts the two. With SameBoy's cycles counted, 737 of the
+sweep's 889 have an equal picture within one frame's time at all three checkpoints. The 40 with a gap over 2.5 frames
 at a checkpoint that was not white were run again with equal RAM: 34 came within one frame. Six stay open: Dragon Quest
 Monsters - Terry no Wonderland on the Game Boy (3 dumps, 18 frames at 600), NBA in the Zone 2000 (2)
 and Nakayoshi Cooking Series 1. In seven runs a second random start of SameBoy showed no equal picture.
+
+## Built since the sweep (2026-12-23)
+
+On 2026-12-22 the board failed 35 runs of 28 dumps. All 35 were run again on this board as the sweep
+ran them (real boot ROM, 3,600 frames, nothing pressed), and looked at by eye:
+
+| Chip | Runs | Dumps | Came up | Against SameBoy |
+| --- | ---: | ---: | ---: | --- |
+| HuC1 (type $FF) | 11 | 9 | 11 | 6 same, 5 near |
+| HuC3 (type $FE) | 12 | 7 | 12 | 3 same, 9 near |
+| MMM01 with Mani's menu (type $11) | 4 | 4 | 4 | 4 same |
+| MBC7, camera, TAMA5, MBC6 | 8 | 8 | 0, still refused | |
+
+What the chips do, from which documents, and what is only a stand-in: [cartridge.md](cartridge.md).
+
+Scripted key presses took these further (OBSERVED, judged by eye, compared with nothing):
+
+- HuC1: *Pocket Bomberman* (Japan) and *Nectaris GB*, into a stage and a battle map. In *Pocket
+  Bomberman*'s GB KISS menu, receiving a file waits for light that never comes; B ends it with the
+  game's own "communication failed" page.
+- HuC3: *Robopon - Sun Version*: its clock set to 13:40 and seen to go on, a new game, a save in the
+  game, and after a restart from the save file "Continue", the same room and the clock at 13:43.
+  *Pocket Family GB 2*: a new game up to choosing the first family.
+- Mani 4 in 1: all 16 games of the four cartridges start from the menu and answer to the keys. With the board's
+  MMM01 as it was before 2026-12-23 the menus showed, but the chosen game crashed (8 of 8 tried).
+  The first game of *Momotarou Collection 2*, also an MMM01, starts too.
+
+43 other runs (41 on other chips) were compared before and after, with keys pressed, picture by
+picture: the 41 are identical; the two MMM01 cartridges differ, by the correction.
 
 ## Since the last sweep
 
@@ -85,9 +119,6 @@ board at `fea49a4`.
 
 | Group | Runs | Dumps | Signature (MEASURED) | Examples | Rerun | Next experiment |
 | --- | ---: | ---: | --- | --- | --- | --- |
-| mapper-HuC3 | 12 | 7 | type $FE, no such chip here | Robopon Sun, Robot Poncots Star, Moon and Sun, Pocket Family GB | not rerun | build it from Pan Docs `HuC3.md`; its clock and infrared can answer "nothing there" at first |
-| mapper-HuC1 | 11 | 9 | type $FF, no such chip here | Pokemon Card GB, Nectaris GB, Pocket Bomberman, Daikaijuu Monogatari | 1 of 1 the same | build it from Pan Docs `HuC1.md`: ROM and RAM banks, and an infrared port that sees no light |
-| mmm01-type-11 | 4 | 4 | the last 32 KiB hold the menu's header with type $11; `load_cartridge` asks for $0B-$0D there, so the cart runs as an MBC1 and starts a game in place of the menu | Mani 4 in 1 (R-Type II ...), and the Bubble Bobble, Genki Bakuhatsu and Takahashi Meijin ones | 1 of 1 the same | take $11 there as an MMM01. Tried outside the repository: with the board's own `MMM01` class **4 of 4** show the menu, equal to SameBoy's picture at frame 600 |
 | mapper-MBC7 | 3 | 3 | type $22 | Kirby Tilt 'n' Tumble, Korokoro Kirby, Command Master | not rerun | `MBC7.md`; needs a tilt input |
 | mapper-camera | 3 | 3 | type $FC | Game Boy Camera, Pocket Camera | not rerun | `Gameboy_Camera.md`; needs a picture source |
 | mapper-TAMA5 | 1 | 1 | type $FD | Game de Hakken!! Tamagotchi | not rerun | |
@@ -115,7 +146,8 @@ Notes that are HYPOTHESIS, all of them:
 - Pro Darts: a write to video RAM that one side refuses.
 
 Mani 4 in 1 (Tetris, Alleyway, Yakuman, Tennis) shows its menu and counts as up, but it is run as an MBC3
-from its header's $10. Pan Docs gives it a chip of its own, the M161, so choosing a game may fail. Not tried.
+from its header's $10. Pan Docs gives it a chip of its own, the M161, so choosing a game may fail. Not
+tried. The other four Mani cartridges are MMM01s and start as such since 2026-12-23.
 
 ### To see one again
 
@@ -129,6 +161,8 @@ dumps that differed are in `tests/compat_differs.txt` and `tests/compat_differs_
 A "ram" game may come out as same: SameBoy's RAM is new each time.
 
 ## How the runs were sorted, and how well
+
+This is the sweep of 2026-12-22 as it was run; the 27 runs of 2026-12-23 were all judged by eye.
 
 | The rule said | Runs checked by eye | Agreed | Otherwise |
 | --- | ---: | ---: | --- |
@@ -152,35 +186,6 @@ comparison); `last_change` (the last frame whose picture was new); `lit_600_3600
 commonest colour at each of the five checkpoints, of 23,040).
 
 ## The runs that did not come up
-
-### HuC3 (12 runs, 7 dumps)
-
-- Pocket Family GB (Japan) (SGB Enhanced): Game Boy
-- Pocket Family GB 2 (Japan): Color
-- Robopon - Sun Version (USA) (SGB Enhanced) (GB Compatible): Color and Game Boy
-- Robot Poncots - Comic Bom Bom Special Version (Japan) (SGB Enhanced) (GB Compatible): Color and Game Boy
-- Robot Poncots - Moon Version (Japan) (SGB Enhanced) (GB Compatible): Color and Game Boy
-- Robot Poncots - Star Version (Japan) (SGB Enhanced) (GB Compatible): Color and Game Boy
-- Robot Poncots - Sun Version (Japan) (SGB Enhanced) (GB Compatible): Color and Game Boy
-
-### HuC1 (11 runs, 9 dumps)
-
-- Chousoku Spinner (Japan) (SGB Enhanced): Game Boy
-- Daikaijuu Monogatari - The Miracle of the Zone (Japan) (SGB Enhanced): Game Boy
-- Daikaijuu Monogatari - The Miracle of the Zone II (Japan) (SGB Enhanced) (GB Compatible): Color and Game Boy
-- GBKiss Mini Games (Japan): Game Boy
-- Nectaris GB (Japan) (SGB Enhanced): Game Boy
-- Pocket Bomberman (Japan) (SGB Enhanced): Game Boy
-- Pokemon Card GB (Japan) (SGB Enhanced) (GB Compatible): Color and Game Boy
-- Robot Ponkots - Sun Version - Comic Bom Bom Special Version (Japan) (SGB Enhanced): Game Boy
-- Super B-Daman - Fighting Phoenix (Japan) (SGB Enhanced): Game Boy
-
-### Mani 4 in 1: another program than the menu (4 runs, 4 dumps)
-
-- Mani 4 in 1 - Bubble Bobble + Elevator Action + Chase H.Q. + Sagaia (China) (En): Game Boy
-- Mani 4 in 1 - Genki Bakuhatsu Gambaruger + Zettai Muteki Raijin-Oh + Zoids Densetsu + Miracle Adventure of Esparks - Ushinawareta Seiseki Perivron (China) (Ja): Game Boy
-- Mani 4 in 1 - R-Type II + Saigo no Nindou + Ganso!! Yancha Maru + Shisenshou - Match-Mania (China) (Ja): Game Boy
-- Mani 4 in 1 - Takahashi Meijin no Bouken-jima II + GB Genjin + Bomber Boy + Milon no Meikyuu Kumikyoku (China) (Ja): Game Boy
 
 ### MBC7 (3 runs, 3 dumps)
 

@@ -6,6 +6,15 @@ sources removed (2026-11-24)" and the licence notes beside each source in its ta
 family's verdict per source is emulator-lineage `docs/sources.md`. This file holds what is kept
 apart from them.
 
+## HuC1, HuC3 and Mani's MMM01 (2026-12-23)
+
+- **Used, facts only:** Pan Docs `HuC1.md`, `HuC3.md`, `MMM01.md`, `M161.md` (CC0; the edit history
+  names nobody from the lineage below); the two pages they cite, jrra.zone `/blog/huc1.html` and the
+  gbdev forum's thread 744 (no licence stated: read for what the chips do, nothing copied). Two code
+  listings in the thread were cut out before reading.
+- **Run, not copied:** docboy's test suite (MIT, `e417e4e7`), its nine HuC3 programs, built in a
+  scratch folder; SameBoy as a closed box, for pictures. No emulator's source was opened.
+
 ## Author respect (2026-11-26)
 
 This is respect, not law. furrtek objects to AI use of his work, and the family sets his work

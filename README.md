@@ -25,14 +25,15 @@ quicker and still below real time. To play, use the Rust version,
 **Works.** The original Game Boy in four chip revisions (DMG-CPU 0, A, B, C; B is the
 reference), the Pocket (MGB), the Super Game Boy's handheld half (SGB, SGB2) and the Game Boy
 Color in two revisions (E, the reference, and C). Cartridge types ROM-only, MBC1 and its
-multicarts, MBC2, MBC3 with its clock, MBC30, MBC5 (with rumble) and MMM01; the five commonest
-of these alone are 98.9 % of the licensed dumps counted in [docs/cartridge.md](docs/cartridge.md).
-Sound, battery saves, a window with keyboard and gamepad. The Welback Mega Duck (1993), a Game
-Boy relative, as a provisional extra row.
+multicarts, MBC2, MBC3 with its clock, MBC30, MBC5 (with rumble), and from documents alone MMM01,
+HuC1 and HuC3; the five commonest of these are 98.9 % of the licensed dumps counted in
+[docs/cartridge.md](docs/cartridge.md). Sound, battery saves, a window with keyboard and
+gamepad. The Welback Mega Duck (1993), a Game Boy relative, as a provisional extra row.
 
-**Not here.** The rarer cartridge types (HuC1, HuC3, the Pocket Camera, MBC6, MBC7, TAMA5), a
-second console on the link cable, the printer, a working infrared port, and the Game Boy
-Advance's Game Boy mode. No boot ROM, game or other Nintendo material is included.
+**Not here.** The rarer cartridge types (the Pocket Camera, MBC6, MBC7, TAMA5, M161), the HuC3's
+tones and alarms, a second console on the link cable, the printer, an infrared port with anything
+on the other side, and the Game Boy Advance's Game Boy mode. No boot ROM, game or other Nintendo
+material is included.
 
 **Not known.** No measurement here was taken from a console by this project; the judges are
 other people's test programs and another emulator. Nothing models the chip below the level of

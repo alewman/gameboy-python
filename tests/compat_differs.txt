@@ -1,4 +1,5 @@
 # the 2026-12-22 library sweep, DMG row, every dump: {'differs': 62, 'near': 486, 'same': 1583, 'unsupported': 19}
+# with the 2026-12-23 rerun of the HuC1, HuC3 and Mani dumps: {'differs': 58, 'near': 493, 'same': 1595, 'unsupported': 4}
 # (gameboy-rust-fast 6e77644, whose reference is gameboy-python 3d1d93e; docs/compatibility.md)
 # dump, pixels at best at the worst of frames 600, 960, 1500, board, cause (docs/compatibility.md)
 Alien Olympics (Europe).zip	197 px	mbc1	ram
@@ -30,10 +31,6 @@ Legend of Zelda, The - Link's Awakening DX (Germany) (SGB Enhanced) (GB Compatib
 Legend of Zelda, The - Link's Awakening DX (USA, Europe) (Rev 1) (SGB Enhanced) (GB Compatible).zip	317 px	mbc5	phase
 Legend of Zelda, The - Link's Awakening DX (USA, Europe) (Rev 2) (SGB Enhanced) (GB Compatible).zip	317 px	mbc5	phase
 Legend of Zelda, The - Link's Awakening DX (USA, Europe) (SGB Enhanced) (GB Compatible).zip	317 px	mbc5	phase
-Mani 4 in 1 - Bubble Bobble + Elevator Action + Chase H.Q. + Sagaia (China) (En).zip	7641 px	mbc1	mmm01-type-11
-Mani 4 in 1 - Genki Bakuhatsu Gambaruger + Zettai Muteki Raijin-Oh + Zoids Densetsu + Miracle Adventure of Esparks - Ushinawareta Seiseki Perivron (China) (Ja).zip	6199 px	mbc1	mmm01-type-11
-Mani 4 in 1 - R-Type II + Saigo no Nindou + Ganso!! Yancha Maru + Shisenshou - Match-Mania (China) (Ja).zip	8056 px	mbc1	mmm01-type-11
-Mani 4 in 1 - Takahashi Meijin no Bouken-jima II + GB Genjin + Bomber Boy + Milon no Meikyuu Kumikyoku (China) (Ja).zip	8258 px	mbc1	mmm01-type-11
 Monopoly (Japan).zip	128 px	mbc1	clock
 Monopoly (USA).zip	235 px	mbc1	clock
 Nettou Samurai Spirits (Japan) (Rev 1) (SGB Enhanced).zip	1094 px	mbc1	clock
