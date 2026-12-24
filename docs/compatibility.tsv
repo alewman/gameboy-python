@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# One row a run (a dump on one machine row): the 2026-12-22 sweep, with the huc1, huc3 and mmm01-menu rows rerun on 2026-12-23. The columns are explained in compatibility.md.
+# One row a run (a dump on one machine row): the 2026-12-22 sweep, with the huc1, huc3, mmm01-menu, mbc6, mbc7 and tama5 rows rerun on 2026-12-23. The columns are explained in compatibility.md.
 dump	set	row	board	class	cause	by	sameboy	pixels	last_change	lit_600_3600
 007 - The World Is Not Enough (USA, Europe)	GBC	CGB	mbc5	moving	-	rule	same	0	3594	12517,12779,4205,698,8559
 10-Pin Bowling (Europe)	GBC	CGB	mbc5	moving	-	rule	same	0	3594	4291,16558,12900,12900,12900
@@ -508,7 +508,7 @@ Collection Pocket (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	same	0	3598	8
 College Slam (USA)	GB	DMG	mbc1	moving	-	rule	near	0	3600	3923,2916,943,7229,13285
 Columns GB - Tezuka Osamu Characters (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	moving	-	rule	same	0	3597	3008,3402,3447,3269,3008
 Columns GB - Tezuka Osamu Characters (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc5	moving	-	eye	near	0	3600	1492,4120,3453,3344,3532
-Command Master (Japan)	GBC	CGB	-	not run	mapper-MBC7	rule	-	-	-	-
+Command Master (Japan)	GBC	CGB	mbc7	still	-	eye	same	0	225	14082,14082,14082,14082,14082
 Commander Keen (USA, Europe)	GBC	CGB	mbc5	moving	-	rule	same	0	3585	7744,6386,16249,16249,16249
 Conker's Pocket Tales (USA, Europe) (En,Fr,De) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	moving	-	rule	near	0	3600	2717,5871,5871,5871,5871
 Conker's Pocket Tales (USA, Europe) (En,Fr,De) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc5	moving	-	rule	near	0	3596	5622,5881,5622,5917,5622
@@ -952,7 +952,7 @@ Game Boy Wars Turbo - Famitsu Version (Japan) (SGB Enhanced)	GB	DMG	mbc1	still	-
 Game Conveni 21 (Japan) (GB Compatible)	GBC	CGB	mbc5	moving	-	rule	same	0	3599	5519,5757,5519,5519,5519
 Game Conveni 21 (Japan) (GB Compatible)	GBC	DMG	mbc5	moving	-	rule	same	0	3598	2837,5757,5519,5519,5519
 Game de Hakken!! Tamagotchi (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	near	0	3601	918,3178,9769,9715,70
-Game de Hakken!! Tamagotchi - Osutchi to Mesutchi (Japan) (SGB Enhanced)	GB	DMG	-	not run	mapper-TAMA5	rule	-	-	-	-
+Game de Hakken!! Tamagotchi - Osutchi to Mesutchi (Japan) (SGB Enhanced)	GB	DMG	tama5	moving	sameboy-blank	eye	differs	20551	3597	11822,7095,10077,9614,8901
 Game de Hakken!! Tamagotchi 2 (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	same	0	3590	6500,6865,6871,7042,2324
 Game of Harmony, The (USA)	GB	DMG	rom	moving	-	rule	same	0	3598	2444,1503,8241,6634,5850
 Gamera - Daikaijuu Kuuchuu Kessen (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	same	0	3585	5868,5868,5868,5868,5868
@@ -1458,7 +1458,7 @@ Kinniku Banzuke GB 2 - Mezase! Muscle Champion (Japan) (SGB Enhanced) (GB Compat
 Kinniku Banzuke GB 2 - Mezase! Muscle Champion (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc5	moving	-	rule	same	0	3573	0,1428,7808,1032,6572
 Kinniku Banzuke GB 3 - Shinseiki Survival Retsuden! (Japan)	GBC	CGB	mbc5	moving	-	eye	same	0	3600	12407,0,0,341,5401
 Kinnikuman - The Dream Match (Japan)	GB	DMG	mbc1	moving	-	rule	same	0	3579	6908,6908,6908,6908,9189
-Kirby - Tilt 'n' Tumble (USA)	GBC	CGB	-	not run	mapper-MBC7	rule	-	-	-	-
+Kirby - Tilt 'n' Tumble (USA)	GBC	CGB	mbc7	still	-	eye	same	0	245	14163,14163,14163,14163,14163
 Kirby no Block Ball (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	same	0	3599	9444,10120,10121,10139,10106
 Kirby no Kirakira Kids (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	same	0	3558	12484,8806,8843,9265,9825
 Kirby no Pinball (Japan)	GB	DMG	mbc2	moving	-	rule	same	0	3599	6480,7807,7142,8106,10932
@@ -1516,7 +1516,7 @@ Konchuu Hakase 2 (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	moving	-	ey
 Konchuu Hakase 2 (Japan) (SGB Enhanced) (GB Compatible)	GBC	DMG	mbc5	moving	-	rule	near	0	3598	1659,11453,11417,11417,11413
 Konchuu Hakase 3 (Japan)	GBC	CGB	mbc5	moving	-	rule	same	0	3600	14880,16696,8007,8576,9748
 Koro Dice (Japan) (En)	GB	DMG	rom	still	-	eye	same	0	351	5379,5379,5379,5379,5379
-Korokoro Kirby (Japan)	GBC	CGB	-	not run	mapper-MBC7	rule	-	-	-	-
+Korokoro Kirby (Japan)	GBC	CGB	mbc7	still	-	eye	same	0	233	14532,14532,14532,14532,14532
 Koto Battle - Tengai no Moribito (Japan)	GBC	CGB	mbc5	moving	-	rule	near	0	3600	12725,12647,12045,10369,900
 Koukiatsu Boy (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	same	0	3598	0,9167,201,9415,9778
 Koushien Pocket (Japan) (SGB Enhanced) (GB Compatible)	GBC	CGB	mbc5	moving	-	rule	same	0	3583	12471,12471,11789,12471,11789
@@ -2064,7 +2064,7 @@ Nemesis (Japan) (En)	GB	DMG	mbc1	moving	-	rule	same	0	3600	1704,13410,1704,1704,
 Nemesis (USA)	GB	DMG	mbc1	moving	-	rule	same	0	3470	1128,3145,11832,12757,3145
 Nemesis II (Japan) (En)	GB	DMG	mbc1	moving	-	rule	same	0	3574	1704,4525,4525,1625,0
 Nemesis II - The Return of the Hero (Europe)	GB	DMG	mbc1	moving	-	rule	same	0	3589	1704,4773,1704,4805,4805
-Net de Get - Minigame @ 100 (Japan)	GBC	CGB	-	not run	mapper-MBC6	rule	-	-	-	-
+Net de Get - Minigame @ 100 (Japan)	GBC	CGB	mbc6	moving	sameboy-blank	eye	differs	3369	3600	2854,473,3369,10744,939
 Nettou Garou Densetsu 2 - Aratanaru Tatakai (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	near	0	3600	2120,1810,10660,3860,16534
 Nettou Real Bout Garou Densetsu Special (Japan) (SGB Enhanced)	GB	DMG	mbc1	moving	-	rule	near	0	3586	1701,4233,4233,4233,4233
 Nettou Samurai Spirits (Japan) (Rev 1) (SGB Enhanced)	GB	DMG	mbc1	moving	clock	rule	differs	1094	3542	2180,15413,15363,15182,0

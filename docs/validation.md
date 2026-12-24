@@ -1140,3 +1140,18 @@ the boot's phase, under the old pins too); Mealybug DMG 24, CGB D 20, CGB C 24 (
 - **MMM01**: the milestone 5 class had passed on its menus alone. Choosing a game on a Mani 4 in 1
   crashed; the menus' logged register writes, read by Pan Docs `MMM01.md`, showed two misreadings
   in the class (the mask's bit positions, and which half of the bits the lower bank keeps).
+
+## MBC7, MBC6 and TAMA5 (2026-12-23)
+
+- **All three** are built from documents and other people's readings of real cartridges
+  ([cartridge.md](cartridge.md), rule by rule). Nothing here was measured on a cartridge by this
+  project, and no test program that was checked on one was found.
+- **docboy's test suite** (MIT, `e417e4e7`, `source/cgb/mbc/mbc7/`) is a detector: its 17 MBC7 programs
+  were built unchanged and 17 of 17 pass. They touch the enables, the sample's latch, the seven
+  EEPROM instructions and the ROM bank; no line of them is in this repository. The suite has nothing
+  for the other two chips.
+- **SameBoy** (`c458e7c`, closed box), nothing pressed: the 3 MBC7 dumps are the same at 600, 960 and
+  1,500 (they wait on a still page). With the MBC6 and the TAMA5
+  games it shows an empty screen, so it judges neither. Nothing was tuned to it.
+- **The games themselves** are the widest check there is of the MBC6 and the TAMA5, and a
+  game that runs shows only that the parts it uses are close enough for it.

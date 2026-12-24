@@ -9,9 +9,10 @@ one for each licensed No-Intro dump on each machine row it is for: 2,150 on the 
 for both is run on both. **Each run:** the real boot ROM, 3,600 frames of 70,224 cycles from power-on,
 nothing pressed, no save, every RAM byte 0; pictures at frames 600, 960, 1,500, 2,400 and 3,600.
 
-**Changed since:** 27 of the runs were done again on 2026-12-23, on this repository's own board at
-`b8e8370`, after the HuC1, the HuC3 and Mani's menus were added. The counts below include them; the
-section "Built since the sweep" lists them.
+**Changed since:** 32 of the 35 runs that failed were done again on 2026-12-23, on this repository's own
+board, once their chips were added: 27 at `b8e8370` (HuC1, HuC3, Mani's menus) and 5 with the chips as at `6565960`
+(3 MBC7, 1 MBC6, 1 TAMA5). The counts below include them; the section "Built since the
+sweep" lists them.
 
 Not in the set: Unl, Proto, Beta, Demo, Sample, Aftermarket, Pirate and Program dumps.
 
@@ -30,30 +31,32 @@ Not in the set: Unl, Proto, Beta, Demo, Sample, Aftermarket, Pirate and Program 
 
 | At 60 s | Game Boy | Game Boy Color | All |
 | --- | ---: | ---: | ---: |
-| moving (the picture changed after frame 2,400) | 1,493 | 1,027 | 2,520 |
-| still title, menu, language choice or notice | 639 | 396 | 1,035 |
-| **came up** | **2,132** | **1,423** | **3,555** |
-| not run: the cartridge's chip is not built | 4 | 4 | 8 |
+| moving (the picture changed after frame 2,400) | 1,494 | 1,028 | 2,522 |
+| still title, menu, language choice or notice | 639 | 399 | 1,038 |
+| **came up** | **2,133** | **1,427** | **3,560** |
+| not run: the camera, not built then | 3 | 0 | 3 |
 | the game's own "Game Boy Color only" page | 12 | 0 | 12 |
 | the boot ROM refuses the cartridge | 1 | 1 | 2 |
 | garbled (a Color game on a Game Boy) | 1 | 0 | 1 |
-| **not up** | **18** | **5** | **23** |
+| **not up** | **17** | **1** | **18** |
 | **runs** | **2,150** | **1,428** | **3,578** |
 
 No run ended in an error, a locked CPU or a blank screen from start to end. The 15 runs in the
-"Color only", "refuses" and "garbled" lines show in SameBoy too, so 8 runs (8 dumps) are left that
-the board fails, each with a chip it lacks. On 2026-12-22 they were 35 (28 dumps): 3,528 came up.
+"Color only", "refuses" and "garbled" lines show in SameBoy too, so but for the 3
+cameras no run is left that only this board fails. On 2026-12-22 there were 35 (28 dumps): 3,528 came up. Coming up is not the same as a
+chip done right: the chips added since rest on documents, and parts of them are stand-ins.
 
-Against SameBoy, frames 600, 960 and 1,500, 3,570 runs:
+Against SameBoy, frames 600, 960 and 1,500, 3,575 runs:
 
 | Result | Game Boy | Game Boy Color | All |
 | --- | ---: | ---: | ---: |
-| same: equal at all three | 1,595 | 972 | 2,567 |
+| same: equal at all three | 1,595 | 975 | 2,570 |
 | near: equal to a SameBoy picture within 30 frames | 493 | 410 | 903 |
 | differs at first; same or near once both start with equal RAM | 38 | 17 | 55 |
 | differs still | 20 | 25 | 45 |
+| SameBoy's picture is blank at all three, this board's is not | 1 | 1 | 2 |
 
-SameBoy fills its RAM at random at power-on; this board starts from zeros. Every run that differed was
+SameBoy fills its RAM at random at power-on; this board starts from zeros. Every run that differed in the sweep was
 therefore repeated: SameBoy four more times, SameBoy with its RAM zeroed, and the board with its RAM
 filled with $FF and with random bytes. For all 55 the board's own picture moves with the fill too.
 
@@ -74,9 +77,12 @@ ran them (real boot ROM, 3,600 frames, nothing pressed), and looked at by eye:
 | HuC1 (type $FF) | 11 | 9 | 11 | 6 same, 5 near |
 | HuC3 (type $FE) | 12 | 7 | 12 | 3 same, 9 near |
 | MMM01 with Mani's menu (type $11) | 4 | 4 | 4 | 4 same |
-| MBC7, camera, TAMA5, MBC6 | 8 | 8 | not run as the sweep runs; built later that day | |
+| MBC7 (type $22) | 3 | 3 | 3 | 3 same |
+| MBC6 (type $20) | 1 | 1 | 1 | SameBoy stays blank: no comparison |
+| TAMA5 (type $FD) | 1 | 1 | 1 | SameBoy stays blank: no comparison |
+| Camera (type $FC) | 3 | 3 | not run as the sweep runs; built last | |
 
-The last line's chips are in the board now ([cartridge.md](cartridge.md)); the counts above are from before them.
+The camera is in the board now ([cartridge.md](cartridge.md)); the counts above are from before it.
 The three camera dumps were run by themselves with scripted keys: title, menu, viewfinder, and a
 photograph taken and saved in each (OBSERVED, by eye, compared with nothing).
 
@@ -93,9 +99,18 @@ Scripted key presses took these further (OBSERVED, judged by eye, compared with 
 - Mani 4 in 1: all 16 games of the four cartridges start from the menu and answer to the keys. With the board's
   MMM01 as it was before 2026-12-23 the menus showed, but the chosen game crashed (8 of 8 tried).
   The first game of *Momotarou Collection 2*, also an MMM01, starts too.
+- MBC7: *Kirby Tilt 'n' Tumble*: laid flat and calibrated, into the first stage, where Kirby rolls right,
+  left, up and down as the tilt is set; an option changed in the menu is still changed after a
+  restart from the save file. *Command Master*: a name entered, into the story.
+- MBC6: *Net de Get*: past the title into its room and the first talk. It can download nothing here.
+- TAMA5: *Game de Hakken!! Tamagotchi - Osutchi to Mesutchi*: the clock's page, an egg chosen and named,
+  the egg hatched, the game's clock going on; after a restart from the save file "Continue", the same
+  pet and the clock a minute on.
 
-43 other runs (41 on other chips) were compared before and after, with keys pressed, picture by
-picture: the 41 are identical; the two MMM01 cartridges differ, by the correction.
+When the HuC1, the HuC3 and Mani's menus were added, 43 other runs (41 on other chips) were compared
+before and after, with keys pressed, picture by picture: the 41 are identical; the two MMM01
+cartridges differ, by the correction. The MBC7, the MBC6 and the TAMA5 change no line that another
+cartridge runs, so that comparison was not repeated.
 
 ## Since the last sweep
 
@@ -124,15 +139,13 @@ board at `fea49a4`.
 
 | Group | Runs | Dumps | Signature (what the runs showed; OBSERVED where SameBoy is compared) | Examples | Rerun | Next experiment |
 | --- | ---: | ---: | --- | --- | --- | --- |
-| mapper-MBC7 | 3 | 3 | type $22 | Kirby Tilt 'n' Tumble, Korokoro Kirby, Command Master | not rerun | `MBC7.md`; needs a tilt input |
 | mapper-camera | 3 | 3 | type $FC | Game Boy Camera, Pocket Camera | built 2026-12-23, see above | a sweep run |
-| mapper-TAMA5 | 1 | 1 | type $FD | Game de Hakken!! Tamagotchi | not rerun | |
-| mapper-MBC6 | 1 | 1 | type $20 | Net de Get | not rerun | `MBC6.md` |
 | bad-header | 2 | 2 | the header checksum is wrong (and in the test cartridge the logo too); the boot ROM never ends | Shantae (GBA Enhanced) (Switch), CGB Test Cartridge [b] | not rerun | none: SameBoy stops there too |
 | phase | 21 | 21 | the same scene, with a random or animated part (rain, sparkles, snow, a pet's walk) at another point | Link's Awakening DX on the Game Boy (10 dumps), Nakayoshi Pet 3-5, Doraemon no Study Boy | not rerun | none planned: a picture cannot settle it |
 | line | 12 | 12 | the first difference is one to eight whole or part lines: a change made while the picture is drawn lands on another line or dot | Dragon Warrior / Quest Monsters 2 (5), Hamster Paradise 2 (2), Tyrannosaurus Tex, Beyblade, Lodoss, Love Hina Party, Kaeru no Tame ni | 1 of 1 the same | Tyrannosaurus Tex: 7 dots of line 0 (152-158), the same in every picture from frame 372 on. Log the write on both sides and the dot it lands on |
 | clock | 9 | 9 | equal pictures at other frame numbers, after a spell with the LCD off or at a white checkpoint | Samurai Shodown (3), Monopoly (2), Tarzan, Macross 7, Puchi Carat, Sanrio Carnival | not rerun | none planned: see below |
 | steady | 3 | 3 | a part of the picture stands different, or a demo does, and no fill changes it | Baby Felix Halloween (letter colours), Pro Darts (32 dots in two tiles), LEGO Alpha Team | not rerun | Pro Darts: which writes to those two tiles does mode 3 refuse? |
+| sameboy-blank | 2 | 2 | SameBoy (`c458e7c`) shows an empty screen at 600, 960 and 1,500 | Net de Get (MBC6), Game de Hakken!! Tamagotchi - Osutchi to Mesutchi (TAMA5) | | none: this detector has nothing to say about them |
 
 **clock.** SameBoy's frame count falls behind its own clock when a game switches the LCD off, and the
 board's checkpoints are fixed in time. In Samurai Shodown the two are 96.9 frames apart by frame 960
@@ -167,7 +180,7 @@ A "ram" game may come out as same: SameBoy's RAM is new each time.
 
 ## How the runs were sorted, and how well
 
-This is the sweep of 2026-12-22 as it was run; the 27 runs of 2026-12-23 were all judged by eye.
+This is the sweep of 2026-12-22 as it was run; the 32 runs of 2026-12-23 were all judged by eye.
 
 | The rule said | Runs checked by eye | Agreed | Otherwise |
 | --- | ---: | ---: | --- |
@@ -192,25 +205,11 @@ commonest colour at each of the five checkpoints, of 23,040).
 
 ## The runs that did not come up
 
-### MBC7 (3 runs, 3 dumps)
-
-- Command Master (Japan): Color
-- Kirby - Tilt 'n' Tumble (USA): Color
-- Korokoro Kirby (Japan): Color
-
 ### Camera (3 runs, 3 dumps; the chip was built on 2026-12-23, after these runs)
 
 - Game Boy Camera (USA, Europe) (SGB Enhanced): Game Boy
 - Game Boy Camera Gold (USA) (SGB Enhanced): Game Boy
 - Pocket Camera (Japan) (Rev 1) (SGB Enhanced): Game Boy
-
-### TAMA5 (1 run, 1 dump)
-
-- Game de Hakken!! Tamagotchi - Osutchi to Mesutchi (Japan) (SGB Enhanced): Game Boy
-
-### MBC6 (1 run, 1 dump)
-
-- Net de Get - Minigame @ 100 (Japan): Color
 
 ### Refused by the boot ROM (2 runs, 2 dumps)
 

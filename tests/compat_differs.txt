@@ -1,5 +1,5 @@
 # the 2026-12-22 library sweep, DMG row, every dump: {'differs': 62, 'near': 486, 'same': 1583, 'unsupported': 19}
-# with the 2026-12-23 rerun of the HuC1, HuC3 and Mani dumps: {'differs': 58, 'near': 493, 'same': 1595, 'unsupported': 4}
+# with the 2026-12-23 reruns of the dumps whose chips were built then: {'differs': 59, 'near': 493, 'same': 1595, 'unsupported': 3}
 # (gameboy-rust-fast 6e77644, not public, whose reference is gameboy-python 3d1d93e; docs/compatibility.md)
 # dump, pixels at best at the worst of frames 600, 960, 1500, board, cause (docs/compatibility.md)
 Alien Olympics (Europe).zip	197 px	mbc1	ram
@@ -17,6 +17,7 @@ Dino Breeder 3 - Gaia Fukkatsu (Japan) (SGB Enhanced) (GB Compatible).zip	1022 p
 Doraemon 2 - Animal Planet Densetsu (Japan).zip	2586 px	mbc1	ram
 Doraemon no Study Boy 1 - Shou 1 Kokugo Kanji (Japan).zip	740 px	mbc1	phase
 Doraemon no Study Boy 2 - Shou 1 Sansuu Keisan (Japan).zip	10547 px	mbc1	phase
+Game de Hakken!! Tamagotchi - Osutchi to Mesutchi (Japan) (SGB Enhanced).zip	20551 px	tama5	sameboy-blank
 God Medicine - Fantasy Sekai no Tanjou (Japan).zip	4 px	mbc1	ram
 God Medicine - Fukkokuban (Japan) (SGB Enhanced).zip	12 px	mbc1	ram
 Golf Ou - The King of Golf (Japan) (SGB Enhanced) (GB Compatible).zip	18 px	mbc5	ram

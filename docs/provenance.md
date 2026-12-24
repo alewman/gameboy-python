@@ -15,6 +15,15 @@ apart from them.
 - **Run, not copied:** docboy's test suite (MIT, `e417e4e7`), its nine HuC3 programs, built in a
   scratch folder; SameBoy as a closed box, for pictures. No emulator's source was opened.
 
+## MBC7, MBC6 and TAMA5 (2026-12-23)
+
+- **Used, facts only:** Pan Docs `MBC7.md` and `MBC6.md` (CC0, at the
+  pin); Microchip's data sheet DS21712C for the 93LC46/56/66 (the maker's copyright; from the Wayback
+  Machine); the gbdev forum's threads 448 (MBC7), 544 (MBC6) and 469 (TAMA5) (no licence stated). Five
+  code listings in the threads were cut out before reading.
+- **Run, not copied:** docboy's 17 MBC7 programs (MIT, `e417e4e7`), built in a scratch folder; SameBoy as
+  a closed box, for pictures. No emulator's source was opened.
+
 ## The Game Boy Camera (2026-12-23)
 
 `cartridge/camera.py`, its tests and docs/cartridge.md "The Camera" were written from scratch from two

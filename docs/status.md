@@ -24,6 +24,30 @@ missing: how the N bit changes a capture's time.
 **Owed by the Rust tiers:** the chip, `set_phi`, and the camera in their state files. **Owed here:** a way for the
 frontend to supply light, and a compatibility sweep of the three dumps.
 
+## MBC7, MBC6 and TAMA5 (2026-12-23, at `6565960`)
+
+Built, a commit each: the MBC7 with its tilt sensor and EEPROM (`545283d`), the MBC6 with its flash
+(`cdbc512`) and the TAMA5 with its processor's commands and its clock (`6565960`). The rules, their evidence and the stand-ins are
+in [cartridge.md](cartridge.md). No test program checked on one of these chips is known, so all three
+rest on documents; the TAMA5 rests on forum posts alone. The tilt is two numbers on the cartridge
+that a frontend may set; none does yet.
+
+| Check | Command | Count |
+| --- | --- | --- |
+| Unit tests | `python -m pytest -q tests/test_mbc7.py tests/test_mbc6.py tests/test_tama5.py` | 82 passed on CPython 3.14 and on PyPy 3.11 (26, 23, 33) |
+| Seeded faults in the new rules | scratch script | 152 of 152 caught by the chip's own test file (MBC7 50, MBC6 47, TAMA5 55); 1 more, in the MBC6, changes nothing that can be seen and is not counted |
+| Which chip each image gets, before and after, 4,918 images of the six Game Boy sets | scratch script | 5 change, all refused before: 3 MBC7, 1 MBC6, 1 TAMA5 |
+| Their 5 runs that failed the sweep | scratch script on `compat_sweep.py`'s functions | 5 came up; compatibility.md |
+| docboy's 17 MBC7 programs, a detector | scratch script | 17 of 17 |
+
+One cartridge object moved to a second board loses its clock's time since the last command: a limit,
+stated in cartridge.md, with a test each for the HuC3 and the TAMA5.
+
+**Owed by the Rust tiers:** the three chips, the two tilt numbers as an input, the EEPROM's
+programming time on the board's cycles, the save layouts (the MBC6's and
+the TAMA5's trailers, the MBC7's byte order), `tick_to` before a save, and the three chips in their
+state files. This comes on top of the list below.
+
 ## HuC1, HuC3 and Mani's menus (2026-12-23, at `228975f`)
 
 Built: the HuC1 and the HuC3 (`cartridge/huc.py`), Mani's 4 in 1 menus as MMM01s, the MMM01's masks
@@ -64,7 +88,7 @@ in their state files (a new format number there). Their reference is still `b298
 - **The library sweep of 2026-12-22** is in [compatibility.md](compatibility.md) (run on the Rust
   tier, 3,578 runs): 3,528 came up, 31 need a chip that is not built, 4 Mani multicarts start the
   wrong program, 15 stop as they do in SameBoy. The two `tests/compat_differs*.txt` lists are its.
-  Since the section above: 3,555 came up, 8 need a chip that is not built.
+  Since the sections above: 3,560 came up; the 3 camera dumps have not been run again as the sweep ran them.
 - **The game sweep before it** is November 2026 (validation.md): original Game Boy titles at `401ac36`, 1,281 same, 349 near, 67 different,
   18 unsupported, 1 error, 722 skipped; Color titles at `9d1e640`, 791 same, 282 near, 45
   different, 12 unsupported, 1,308 skipped; 32 of the 45 still different at `efdde44`

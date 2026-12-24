@@ -1,5 +1,5 @@
 # the 2026-12-22 library sweep, CGB row, every dump: {'differs': 42, 'near': 403, 'same': 971, 'unsupported': 12}
-# with the 2026-12-23 rerun of the HuC1, HuC3 and Mani dumps: {'differs': 42, 'near': 410, 'same': 972, 'unsupported': 4}
+# with the 2026-12-23 reruns of the dumps whose chips were built then: {'differs': 43, 'near': 410, 'same': 975}
 # (gameboy-rust-fast 6e77644, not public, whose reference is gameboy-python 3d1d93e; docs/compatibility.md)
 # dump, pixels at best at the worst of frames 600, 960, 1500, board, cause (docs/compatibility.md)
 Aqualife (Japan) (SGB Enhanced) (GB Compatible).zip	1419 px	mbc5	ram
@@ -31,6 +31,7 @@ Moorhuhn 2 - Die Jagd geht weiter (Germany).zip	80 px	mbc5	ram
 Nakayoshi Pet Series 3 - Kawaii Koinu (Japan).zip	1406 px	mbc5	phase
 Nakayoshi Pet Series 4 - Kawaii Koneko (Japan).zip	20385 px	mbc5	phase
 Nakayoshi Pet Series 5 - Kawaii Hamster 2 (Japan).zip	18607 px	mbc5	phase
+Net de Get - Minigame @ 100 (Japan).zip	3369 px	mbc6	sameboy-blank
 Other Life - Azure Dreams GB (Japan) (SGB Enhanced) (GB Compatible).zip	154 px	mbc5	ram
 Pokemon de Panepon (Japan).zip	138 px	mbc5	ram
 Pokemon Puzzle Challenge (Europe) (En,Fr,De,Es,It).zip	505 px	mbc5	ram
