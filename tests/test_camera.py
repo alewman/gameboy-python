@@ -182,6 +182,17 @@ def test_ram_is_locked_for_writing_only():
     assert cart.read(0xA123, 0) == 2
 
 
+def test_assumed_only_0a_opens_the_ram():
+    """Not even another value whose low four bits are $A; and any of them shuts it again."""
+    cart = camera()
+    for value in range(0x100):
+        cart.write(0x0000, 0x0A, 0)
+        cart.write(0xA000, 1, 0)
+        cart.write(0x0000, value, 0)
+        cart.write(0xA000, 2, 0)
+        assert cart.read(0xA000, 0) == (2 if value == 0x0A else 1), hex(value)
+
+
 # -- registers -----------------------------------------------------------------------
 
 
@@ -490,6 +501,16 @@ def test_inverted():
     assert level(cart, 100, level=INVERT) == 0  # nothing below 0 V
 
 
+@pytest.mark.parametrize("mode", [0, VERTICAL, BOTH])
+def test_inverted_with_n_set(mode):
+    """N makes the chip ignore P and M, not I: "V Enh. Inv." and "2D Enh. Inv." (p. 14). Without an
+    edge mode: assumed."""
+    swing = 100 * 0x800 * UNIT * 10 ** (14 / 20)
+    for trigger in (0b001, POSITIVE, 0b101):
+        got = level(camera(), 100, trigger=trigger, gain=N | mode, level=INVERT | 4)
+        assert near(got, 2.0 - swing)
+
+
 def test_assumed_what_bits_1_and_2_of_a000_mean():
     """Bit 1 weighs the pixel +1 (register P), bit 2 -1 (M): the data sheet's positive picture is
     P 01, M 00 and its negative P 00, M 01 (p. 15); neither, or both, leave the dark level."""
@@ -568,6 +589,15 @@ def test_even_light_has_no_edges_even_at_the_rim(at):
     """All 128 columns are effective (p. 10); assumed: the rim's missing neighbour equals it."""
     for mode in EDGES:
         assert near(level(camera(), 90, at=at, gain=N | mode, level=EXTRACT | 0x71), 0.5)
+
+
+@pytest.mark.parametrize("mode", [VERTICAL, BOTH])
+@pytest.mark.parametrize("above", [0, 255])
+def test_assumed_a_dark_row_is_no_neighbour(mode, above):
+    """Row 5, the first that sees, over even light: no edge, whatever falls on the dark rows."""
+    scene = bytes([above]) * (5 * 128) + bytes([90]) * (123 * 128)
+    got = level(camera(), 0, scene=scene, at=(64, 5), gain=N | mode, level=EXTRACT | 0x24)
+    assert near(got, 2.0)
 
 
 # -- the light -----------------------------------------------------------------------

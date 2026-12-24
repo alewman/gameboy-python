@@ -63,7 +63,8 @@ FULL_PIXEL = SWING * 1000 // GAINS[0]
 
 #: FITTED: the voltage that reads as 256 in the controller, whose converter no document describes.
 #: OBSERVED: to find its black level the game tries Vref 2.5 V first for a limit of $D5, and 1.5 V
-#: for $7E, $7D and $6A. Each is the nearest Vref there is only if this lies between 3.02 and 3.30 V
+#: for $7F, $7E, $7D and $6A. Each is the nearest Vref there is only if this lies between 3.02 and
+#: 3.30 V
 FULL_SCALE = 3_150_000_000
 
 
@@ -102,7 +103,8 @@ def sense(light: Sequence[int], registers: Sequence[int], quarters: int) -> list
     # sheet's positive (P 01, M 00) and negative (P 00, M 01) settings (p. 15). OBSERVED: the game
     # sets bit 1 alone, for positive pictures. HYPOTHESIS: VH alone chooses the formula
     weight = 1 if mode & 0x80 else (trigger >> 1 & 1) - (trigger >> 2 & 1)
-    if edge & 0x08:  # DOC p. 11: I inverts
+    # DOC p. 11: I inverts; p. 14: also with N set (its table's "V Enh. Inv." and others)
+    if edge & 0x08:
         weight = -weight
     # DOC p. 12-13: Vref and the offset, whose bit 5 is the sign (set for plus). HYPOTHESIS: Z,
     # which sets the dark level right, finds nothing to correct here
@@ -115,7 +117,9 @@ def sense(light: Sequence[int], registers: Sequence[int], quarters: int) -> list
     for i in range(DARK_ROWS * SIDE, PIXELS):
         p = pixels[i]
         # DOC p. 10: twice the pixel less its two neighbours, for each direction that is on.
-        # HYPOTHESIS: at the rim the missing neighbour is as bright as the pixel
+        # HYPOTHESIS: at the rim the missing neighbour is as bright as the pixel. The dark rows are
+        # no neighbours, so the first row that sees is a rim too: DOC p. 10 counts two rows fewer
+        # where a formula needs the rows above and below
         x = i % SIDE
         difference = 0
         if horizontal:
@@ -138,8 +142,9 @@ def dither(volts: Sequence[int], matrix: Sequence[int]) -> bytes:
     """The controller's part: a shade for each pixel kept, as the Game Boy's tiles, 16 to a row.
 
     DOC Pan Docs: 4 x 4 places of three bytes each, sorted by rows, for contrast and dithering.
-    HYPOTHESIS: the voltage is read as 8 bits, and the shade is the number of the three limits it is
-    below. OBSERVED: the game shows shade 0 as white and gives each place three rising limits.
+    HYPOTHESIS: the voltage is read as 8 bits; the three bytes are limits, and the shade is the
+    number of them it is below; a pixel's place is its column and row modulo 4.
+    OBSERVED: the game shows shade 0 as white and gives each place three rising limits.
     """
     tiles = bytearray(KEPT // 4)
     for i in range(KEPT):
@@ -181,8 +186,8 @@ class PocketCamera(Cartridge):
     player sees the scene. Any host may set it at any time.
 
     HYPOTHESIS: any value but $0A locks the RAM; bits 6-7 of the ROM bank and 5-7 of the RAM bank do
-    nothing; a stopped capture stands still, exposure and all, and loses the clock it was in; bit 0
-    written as 1 during a capture changes nothing.
+    nothing, nor do writes to $6000-$7FFF; a stopped capture stands still, exposure and
+    all, and loses the clock it was in; bit 0 written as 1 during a capture changes nothing.
     STAND-INS: the light is the one at the start of the capture; there is no noise; the RAM takes
     writes whatever PHI is (DOC: a real one only while PHI is high).
     NOT MODELLED: Pan Docs says a capture's time also depends on N, and not by how much in the part
@@ -226,6 +231,8 @@ class PocketCamera(Cartridge):
     # ----- the capture ------------------------------------------------------------------------
 
     def set_phi(self, phi_t: int, t: int) -> None:
+        """HYPOTHESIS: a capture under way goes on at the new speed from here; its light stays as
+        the speed at its start made it."""
         self.tick_to(t)
         self.phi_t = phi_t
 
@@ -234,7 +241,8 @@ class PocketCamera(Cartridge):
         if self.unfinished:
             return
         steps = self.registers[2] << 8 | self.registers[3]
-        # the light gathered follows the real time: at double speed a step is half as long
+        # HYPOTHESIS, from DOC Pan Docs' advice to double the steps at double speed: the light
+        # gathered follows the real time, and a step is then half as long
         volts = sense(self._light, self.registers[:6], steps * self.phi_t)
         self.taken = dither(volts, self.registers[6:])
         self.clock = self.stored = 0

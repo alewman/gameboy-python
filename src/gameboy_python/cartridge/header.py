@@ -31,6 +31,8 @@ CARTRIDGE_TYPES: dict[int, tuple[str, bool, bool, bool, bool]] = {
     0x1E: ("mbc5", True, True, False, True),
     0x20: ("mbc6", True, True, False, False),
     0x22: ("mbc7", True, True, False, True),
+    # $FC: the name and code are this project's own table's (scripts/count_mbcs.py); that it has RAM
+    # is Pan Docs' camera page, which also speaks of a saved backup, so a battery
     0xFC: ("camera", True, True, False, False),
     0xFD: ("tama5", True, True, True, False),
     0xFE: ("huc3", True, True, True, False),

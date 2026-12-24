@@ -19,18 +19,26 @@ apart from them.
 
 `cartridge/camera.py`, its tests and docs/cartridge.md "The Camera" were written from scratch from two
 sources, for facts only: Mitsubishi's data sheet of the M64282FP (ver. 1.1E, 1998-05-21; not committed),
-and the prose of Pan Docs' camera page (CC0; compiled by Antonio Niño Díaz). That page holds sample code
-that its text says was taken from GiiBiiAdvance, a GPL emulator. All code blocks and code-like lines
-were therefore filtered out by a script before the writer received the page; what was left had three
-names from the code in its sentences and no code. The writer replaced an earlier version whose author had
-seen the page whole, and did not open that version, its history or its reviews, the page itself, any of
-its copies, or any emulator's camera source, and made no search for any. Nor were the Rust tiers opened.
+and the prose of Pan Docs' camera page, compiled by Antonio Niño Díaz. The writer
+replaced an earlier version whose author had seen the page whole, and did not open that version, its
+history or its reviews, the page itself, any of its copies, or any emulator's camera source, and made no
+search for any. Nor were the Rust tiers opened.
+
+**The prose file** (not committed; SHA-256 `6a74e654ef43aded0f1e85c280eeda04a19bfdaf38d9f0484908d5529c89f951`)
+was made by the coordinator of this work on 2026-12-23, whose record of it this paragraph gives. Its source is
+`src/Gameboy_Camera.md` of github.com/gbdev/pandocs, last changed by commit
+`4ff0e07f740cdd089b7cb36ad10ddd28f9ba735d` (2026-09-14). That repository's licence file is CC0-1.0, but the
+page also carries a GPL-2.0 listing, taken, as its text says, from the emulator GiiBiiAdvance. So a script
+dropped every fenced, indented, `<pre>`, `<code>` and `<details>` block unseen, and sentences it had cut by
+mistake were put back. Tables and figures inside those blocks went with them. What the writer received had
+three names from the code in its sentences and no code. No link in the prose was followed.
 
 The writer is a language model (Claude Opus 5.6). What it was trained on is not known in detail and may
 include that page and such emulators, so "not opened" is a statement about this work, not about its
 training. Each rule is therefore derived in cartridge.md from the two sources or from what the game was
-seen to do; where neither gave an answer (how N changes a capture's time) the gap was left and named,
-and not filled from memory.
+seen to do; where neither gave an answer (how N changes a capture's time) the gap was left and named.
+In that one place the writer thought it recalled a figure for the formula that had been removed. It did
+not use it, and reported this; the gap is still open.
 
 The game itself was run as a closed box, for the registers it writes and the RAM it reads.
 

@@ -17,7 +17,8 @@ missing: how the N bit changes a capture's time.
 | --- | --- | --- |
 | Unit tests | `python -m pytest -q tests/test_camera.py` | 141 passed on CPython 3.14 and on PyPy 3.11 |
 | Seeded faults in the new rules | scratch script | 89 of 90 caught by `tests/test_camera.py`; the last (a reading held at 256, not 255) changes nothing, as no limit is over 255. Three were missed at first and got a test each |
-| Every test | `python -m pytest -q`, PyPy 3.11, run in parts by file | 1,476 of 1,476 passed (1,335 before, and the 141 of `tests/test_camera.py`) |
+| The same after the follow-up of 2026-12-24 (tags, documents, three rules tested) | as above | 149 passed on both; 4 more faults, 4 caught |
+| Every test (before the follow-up) | `python -m pytest -q`, PyPy 3.11, run in parts by file | 1,476 of 1,476 passed (1,335 before, and the 141 of `tests/test_camera.py`) |
 | The three dumps, with keys | scratch script | menu, viewfinder, a photograph taken and saved in each; cartridge.md |
 
 **Owed by the Rust tiers:** the chip, `set_phi`, and the camera in their state files. **Owed here:** a way for the

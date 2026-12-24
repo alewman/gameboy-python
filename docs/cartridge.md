@@ -138,7 +138,7 @@ MAME also lists unlicensed boards we do not count (`rom_sachen1/2`,
 | MBC7 | below | none checked on the chip is known; docboy's 17 programs | documents only |
 | MBC6 | below | none checked on the chip is known | documents only |
 | TAMA5 | below | none is known | other people's readings only |
-| Camera | below | none checked on the cartridge is known; the game's own black level search | documents only, two constants fitted |
+| Camera | below | none checked on the cartridge is known; the game's own black level search | documents only, one constant fitted |
 
 GBCTR's MBC1 chapter (327 lines) is the authority for MBC1 corner cases
 (zero-adjustment of BANK1, banks $20/$40/$60 reachable only through $0000 in
@@ -298,7 +298,7 @@ a cartridge.** What it was written from:
 | the six edge formulas, the ratios, the gains, Vref, the offset, the inversion | DOC (p. 10-14) |
 | edges, then gain, then level | DOC (Pan Docs) |
 | each pixel is written as it is read; the last eight rows are left out | DOC (Pan Docs) |
-| 4 x 4 places of three limits, by rows | DOC (Pan Docs) |
+| the dither matrix is 4 x 4 places of three bytes, by rows | DOC (Pan Docs); what the bytes do, and which pixel has which place: H11 |
 | the picture lies at $A100 of bank 0 as 16 x 14 tiles; shade 0 is the bright one; the limits of a place rise | OBSERVED |
 
 **HYPOTHESIS**, the simplest reading where the documents are silent or disagree:
@@ -308,24 +308,29 @@ a cartridge.** What it was written from:
 | H1 | bits 1 and 2 of A000 are the 1-D filter's P0 and M0: 01 positive, 10 negative, 00 and 11 nothing but the dark level. OBSERVED: the game writes $03 | the four values on a cartridge |
 | H2 | a capture takes 90 clocks of setting up, the exposure and 16,384 of reading, and the controller adds no pause | timing A000 |
 | H3 | N does not change that time. Pan Docs says it does; by how much was in the part cut out, so this is **known to be incomplete** | the same, with N set |
-| H4 | VH alone chooses the edge formula. N makes the sensor ignore P and M (DOC p. 10), so bits 1 and 2 of A000; the settings the data sheet does not list (N without VH1; VH1 without N and P 02, M 05) follow the same rule | those settings on a cartridge |
+| H4 | VH alone chooses the edge formula. N makes the sensor ignore P and M (DOC p. 10), so bits 1 and 2 of A000, but not I: its table inverts the vertical and 2-D modes with N set (DOC p. 14); the settings the data sheet does not list (N without VH1; VH1 without N and P 02, M 05) follow the same rule | those settings on a cartridge |
 | H5 | without an edge mode the E register does nothing | the same |
 | H6 | the first eight rows go to $A000-$A0FF of bank 0. Pan Docs has the controller leave them out, but the game reads $A002, $A004, $A006 and $A008 after each capture of its black level search, has not written them, and moves Vref and the offset by them | the RAM of a cartridge after a capture |
-| H7 | the five rows the data sheet does not count (128 x 123 pixels, p. 3) are the first five and are black; the game's search needs rows 1-4 to be so | the same |
+| H7 | the five rows the data sheet does not count (128 x 123 pixels, p. 3) are the first five and are black; the game's search needs rows 1-4 to be so. They are no neighbours: the first row that sees is a rim (H10). The data sheet counts two rows fewer, 121 of 123, where a formula needs the rows above and below (p. 10), so the first and the last row that see have not both; and black rows taken as neighbours would draw an edge along an even scene. Only row 5 is touched, which is not in the picture | the same, with an edge mode |
 | H8 | a pixel is full where it fills the output's 2 V at 14 dB; the amplified signal stops 2 V from the dark level, the output at 0 V and 5 V | a series of exposures |
 | H9 | Z finds nothing to correct: the dark level is always Vref and the offset | Z 00 against 10, lens covered |
 | H10 | at the picture's rim a missing neighbour is as bright as the pixel | the outer columns with an edge mode |
-| H11 | the controller reads the voltage as 8 bits, from 0 V up; a shade is the number of limits the reading is below, and equal is not below | a cartridge with even limits |
+| H11 | the controller reads the voltage as 8 bits, from 0 V up; a place's three bytes are limits, and a shade is the number of them the reading is below, equal not being below; the pixel in column *x* and row *y* has place (*x* mod 4, *y* mod 4), counted from the sensor's first pixel. OBSERVED in favour of limits: the game writes them rising, and searches with one value in all 48 | a matrix with one odd place, over even light |
 | H12 | a stopped capture stands still, exposure and all, and loses the clock it was in; writing 1 during a capture changes only bits 1 and 2 as they read | stopping one during the exposure |
-| H13 | any value but $0A locks the RAM; the bank registers' upper bits do nothing; registers past A035 do nothing | writes on a cartridge |
+| H13 | any value but $0A locks the RAM; the bank registers' upper bits do nothing; writes to $6000-$7FFF do nothing; registers past A035 do nothing | writes on a cartridge |
 | H14 | at double speed PHI changes with the switch and runs on through its halt; a step gathers half the light, by the speed at the capture's start | a Color cartridge program |
 
 **FITTED:** one number, the voltage that reads as 256, is 3.15 V. After power-on the game looks for its
 black level (OBSERVED): it takes pictures at exposure $0010 with one limit in all 48 places, and halves
 its way through the offset until the dark rows cross that limit. It starts at Vref 2.5 V for a limit of
-$D5, and at 1.5 V for $7E, $7D and $6A. If each start is the nearest Vref to the answer, the full scale is
+$D5, and at 1.5 V for $7F, $7E, $7D and $6A. If each start is the nearest Vref to the answer, the full scale is
 over 3.02 V (or $6A would be nearer 1.0 V) and under 3.30 V (or $D5 would be nearer 3.0 V). Any value
 from about 1.8 to 4.2 V lets the search end. That the game's start is near the answer is itself a HYPOTHESIS.
+
+After each search from 2.5 V ($D5, three gains) the game takes one more picture, with the limit $80 in all 48
+places, bits 6-7 of A005 (Z) at 0, and the offset beside the one it found ($24 after $A5). What it wants
+from that picture is not known. The dark rows here read about $D5 in it, well over the limit; it took no part
+in the fit.
 
 **STAND-INS:** how much light a unit of `light` is (255 just fills the output at the lowest gain in $0800
 steps, Pan Docs' value for a room with good light by day); the scene does not move during a capture; no
