@@ -5,6 +5,21 @@ Every gate (rung) of this board: the command, its count, and the commit and date
 (methodology, "Documents"). The history behind each number is in [validation.md](validation.md);
 what the board is and how to run it is in the [README](../README.md).
 
+## Everything together (2026-12-24, code at `478e695`)
+
+The new camera (`61256f6`) with the other cartridge chips' documents and a code review's fixes, which were
+written beside an earlier camera and brought here without it. The sections below were each
+measured before this.
+
+| Check | Command | Count |
+| --- | --- | --- |
+| The files that touch the change: camera, board, frontend, HuC, MBC6, MBC7, TAMA5, fetch script, import and layout tests | `python -m pytest -q`, those files, PyPy 3.11 | 300 passed; 4 of the frontend's skipped, as the test programs were not there |
+| Tests in the repository | `python -m pytest --collect-only -q` | 1,540 |
+| Every test | `python -m pytest -q`, PyPy 3.11 | running when this was written |
+
+**Where to go on:** the result of every test; the three camera dumps run as the sweep runs them, then the
+totals of [compatibility.md](compatibility.md) and the README.
+
 ## The Game Boy Camera (2026-12-23, on `6565960`)
 
 Built: the camera's cartridge (`cartridge/camera.py`), written from the sensor's data sheet and the prose
