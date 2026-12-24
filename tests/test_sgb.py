@@ -472,13 +472,17 @@ DONKEY_KONG = NO_INTRO / "Nintendo - Game Boy" / "Donkey Kong (World) (Rev 1) (S
 @pytest.mark.slow
 @pytest.mark.skipif(not DONKEY_KONG.exists(), reason="set NO_INTRO_DIR to a No-Intro set")
 def test_donkey_kong_title_with_border() -> None:
-    """Skip-boot, 600 frames: the title screen with the game's border and palettes. The digest
+    """Skip-boot, 600 pictures: the title screen with the game's border and palettes. The digest
     is this module's own picture (a regression check); docs/sgb.md has the comparison with the
-    real BIOS on snes-python, which this frame point matched pixel for pixel when recorded."""
+    real BIOS on snes-python, which this frame point matched pixel for pixel when recorded.
+
+    Pictures (VBlanks) are counted, not frames: the game has the LCD off for 67 frames of time."""
     with zipfile.ZipFile(DONKEY_KONG) as archive:
         rom = archive.read(archive.namelist()[0])
     sgb = SuperGameBoy(GameBoy(load_cartridge(rom), MACHINES["sgb"]))
-    sgb.gb.run_frames(600)
+    pictures = sgb.gb.ppu.frames + 600
+    while sgb.gb.ppu.frames < pictures:
+        sgb.gb.run_frames(1)
     assert sgb.enabled and sgb.border_loaded
     words = sgb.render()
     assert hashlib.sha1(rgb_bytes(words)).hexdigest() == DONKEY_KONG_600
