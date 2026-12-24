@@ -14,12 +14,13 @@ comments, documents and tests only.
 
 | Check | Command | Count |
 | --- | --- | --- |
-| The files that touch the change: camera, board, frontend, HuC, MBC6, MBC7, TAMA5, fetch script, import and layout tests | `python -m pytest -q`, those files, PyPy 3.11 | 300 passed; 4 of the frontend's skipped, as the test programs were not there |
+| The files that touch the change, at `2e86ed9`: camera, board, frontend, cartridges, HuC, MBC6, MBC7, TAMA5, fetch script, import, layout and DMG 0 tests | `python -m pytest -q`, those files, PyPy 3.11 | 390 passed |
+| The camera, board, frontend, import and layout tests, at `2e86ed9` | the same, CPython 3.14 | 184 passed, 1 skipped (pygame is not installed there) |
 | Tests in the repository | `python -m pytest --collect-only -q` | 1,548 with the test programs fetched, 1,239 without |
 | The three camera dumps as the sweep runs them (real boot ROM, 3,600 frames, nothing pressed) | scratch script on `compat_sweep.py`'s functions | 3 came up, each showing its title and near SameBoy's pictures (equal within 28 frames at 600, 960 and 1,500) |
-| Every test | `python -m pytest -q`, PyPy 3.11 | begun on 2026-12-24 at `0e4dbd1`; no total is claimed until it ends |
+| Every test | `python -m pytest -q`, PyPy 3.11 | 1,548 passed, none failed or skipped, at `0e4dbd1` on 2026-12-24 (1 h 53 min, one process on a busy machine; cores sm83-python `40c387f` and gb-apu-python `98d785a`). Since then `src` has changed only in comments, docstrings and the text of one install message |
 
-**Where to go on:** the result of every test.
+**Where to go on:** nothing is left open in this section; what the camera still lacks is in the next one.
 
 ## The Game Boy Camera (2026-12-23, on `6565960`)
 
