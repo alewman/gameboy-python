@@ -24,6 +24,13 @@ missing: how the N bit changes a capture's time.
 **Owed by the Rust tiers:** the chip, `set_phi`, and the camera in their state files. **Owed here:** a way for the
 frontend to supply light, and a compatibility sweep of the three dumps.
 
+## The page that is not fetched (2026-12-23, `93dfdef`)
+
+`scripts/fetch_references.py` leaves out Pan Docs' `Gameboy_Camera.md`, which
+ends in a listing from a GPL emulator, and calls it an error in a tree fetched earlier:
+`tests/test_fetch_references.py`, 2 passed on CPython 3.14 and PyPy 3.11, 4 of 4 seeded faults caught;
+Pan Docs fetched for real once, the page absent from the tree and from the clone's store.
+
 ## A code review's findings (2026-12-23, at `80b44bb`)
 
 Changed: a `run_frames` frame with the LCD off is a frame of time; a VRAM DMA ends when its

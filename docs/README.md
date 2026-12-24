@@ -138,7 +138,8 @@ full commit SHAs: Pan Docs, GBCTR, the test suites, SameBoy, docboy). msinger's 
 and GateBoy were used until 2026-11-26 and are set aside for furrtek's wishes, their lineage's root
 author ([provenance.md](provenance.md) "Author respect"). Closed-box and unlicensed emulator source
 (Gambatte's emulator, GateBoy, giibiiadvance, mooneye-gb) is not fetched (the owner's rule of
-2026-11-24; provenance.md). It needs `git` and `curl`.
+2026-11-24; provenance.md), nor Pan Docs' `Gameboy_Camera.md`, which ends in a listing from
+giibiiadvance. It needs `git` and `curl`.
 
     python scripts/fetch_references.py            # everything missing
     python scripts/fetch_references.py --verify   # check what is present

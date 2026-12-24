@@ -116,6 +116,10 @@ python -m pytest -q                  # the suites against the committed pass lis
 python scripts/smoke.py              # the quick check between edits
 ```
 
+`smoke.py` prints failures as they come and nothing else until its last line. On PyPy it took 24
+minutes with `--jobs 1` on a busy machine (2026-12-23); CPython took about three times as long on five
+of its programs. It starts 16 jobs unless told otherwise.
+
 ## Where it sits in the family
 
 This is one of a family of emulators that keeps three versions of each part. The Python one
@@ -151,4 +155,5 @@ tests (Matt Currie), SameSuite and SameBoy (Lior Halphon), each cited where it i
 msinger's dmg-sim, dmg-schematics and gbdoc and GateBoy were used until 2026-11-26 and are set
 aside for furrtek's wishes, their lineage's root author
 ([docs/provenance.md](docs/provenance.md) "Author respect"). Closed-box and unlicensed emulator
-source (Gambatte's emulator, GateBoy, giibiiadvance, mooneye-gb) is not fetched.
+source (Gambatte's emulator, GateBoy, giibiiadvance, mooneye-gb) is not fetched, nor the one page of
+Pan Docs that ends in a listing from giibiiadvance.

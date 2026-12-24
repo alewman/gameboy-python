@@ -1090,7 +1090,8 @@ Aubrey's rule of 2026-11-24: an MIT repository does not download or keep the sou
 anything the family's `sources.md` marks closed box only, nor copyleft or unlicensed emulator
 code. Pins removed from `scripts/pinned_repos.json`, trees moved aside unopened,
 out of the repository (not deleted):
-giibiiadvance (https://github.com/AntonioND/giibiiadvance @ `ccb40c3c`, GPL-3.0), mooneye-gb
+giibiiadvance (https://github.com/AntonioND/giibiiadvance @ `ccb40c3c`, GPL-2.0 by its LICENSE.txt;
+this said GPL-3.0 until 2026-12-23), mooneye-gb
 (https://github.com/wilbertpol/mooneye-gb @ `b78dd21f`, GPL-3.0), and GateBoy's three trees,
 metroboy (`36797ad4`), metrolib (`617e42fe`) and metron (`4ef5607b`) (aappleby, no licence
 file). gambatte-core (`5a41a68c`, GPL-2.0) keeps only its test suite (`test/hwtests`, the
