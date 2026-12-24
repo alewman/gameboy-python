@@ -44,6 +44,7 @@ class Cartridge(Protocol):
     def tick_to(self, t: int) -> None: ...      # RTC and other clocked parts catch up lazily
     def vin(self, t: int) -> int: ...           # audio in; 0 for every MBC here
     def save_ram(self) -> bytes | None: ...     # battery-backed RAM (+ RTC) to persist
+    def load_ram(self, data: bytes) -> bool: ...  # False: not this cartridge's save ("Save data")
     def set_phi(self, phi_t: int, t: int) -> None: ...  # PHI's length; since 2026-12-23, for the camera
     # an input is an attribute the host sets: the MBC7's tilt_x and tilt_y, the camera's light
     # optional, by capability: rumble()
@@ -154,6 +155,15 @@ GBCTR's MBC1 chapter (327 lines) is the authority for MBC1 corner cases
 (zero-adjustment of BANK1, banks $20/$40/$60 reachable only through $0000 in
 mode 1, RAM banking in mode 0); Pan Docs `MBC1.md` agrees and is easier to
 read.
+
+**Images whose size is not a power of two** (homebrew, or a dump with its end cut off). A mapper
+drives address lines, so its bank mask is a power of two: the next one up from the image's size. What
+lies past the image's end reads $FF, the byte of an erased chip and the usual filling. HYPOTHESIS;
+SameBoy reads the same (OBSERVED: images of 3, 5 and 6 banks on an MBC1, MBC3 and MBC5). An MMM01's
+menu is the last 32 KiB of the image itself.
+
+**The MBC3's part of a second** starts again when the seconds are written, also while the clock is
+halted (OBSERVED: SameBoy with its clock on emulated time); a write of the minutes leaves it alone.
 
 **MMM01, corrected 2026-12-23.** The menus always showed, but no chosen game could start: the ROM
 Bank Mask was read from register bits 1-5 without moving it down to bits 0-4, and $0000-$3FFF (and
@@ -404,6 +414,17 @@ the frontend writes `<rom>.sav`. For the RTC, use the de facto 48-byte
 trailer layout that SameBoy, BGB and mGBA share (SameBoy
 `Core/save_state.c`/`mbc.c`; UNVERIFIED which emulators agree byte for byte:
 check before promising compatibility).
+
+An MBC3 with a clock also takes the older 44-byte trailer, whose time of saving has four bytes
+instead of eight (DOC: BGB's page <https://bgb.bircd.org/rtcsave.html>), and always writes 48. The
+trailer is found by the file's size: 44 or 48 bytes over this cartridge's RAM, or over a multiple of
+8 KiB, so a file made for another RAM size gives its clock and what RAM there is. Each register takes
+only the bits it has. Bare RAM is accepted, and the clock starts from 0.
+
+**A file that is not this cartridge's save** (another size, or something after the RAM that is not
+understood) is loaded as far as it fits, `load_ram` returns False, and the frontend says so. It is
+never written over: the first save renames it to `<rom>.sav.old` (`.old2` and on if that is taken).
+If it is no longer there by then, the save is simply written.
 
 An MBC7 saves its EEPROM, 256 or 512 bytes: the words in order, each low byte first. No document
 gives an order, so another program's file may have the bytes of each word the other way round.

@@ -207,4 +207,10 @@ transfer rate and APU frequencies do not (same section). Judges: Gambatte
 `interrupt/*` (CGB).
 
 HDMA ($FF51–$FF55): general-purpose (all at once, CPU halted) or 16 bytes per
-HBlank; timing per `pandocs/CGB_Registers.md` and SameSuite `dma/`.
+HBlank; timing per `pandocs/CGB_Registers.md` and SameSuite `dma/`. What stops it early, and what
+$FF55 reads then: [undocumented-behavior.md](undocumented-behavior.md) C11 and C12.
+
+**A frame** of `GameBoy.run_frames` ends at the VBlank. With the LCD off there is none, and a frame is
+then 70,224 T-cycles of time, as it always is in `frontend.py`. So N frames can be fewer than N
+pictures: Donkey Kong on an SGB takes 667 to its 600th. Until 2026-12-23 `run_frames`, and `--frames`
+of the command line and of `scripts/sgb_picture.py`, counted pictures. `gb.ppu.frames` still does.

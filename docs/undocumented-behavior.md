@@ -107,6 +107,24 @@ the first write is unknown". Both can hold (the boot ROM does not write it;
 power-on contents are whatever they are); model it as power-on noise, and
 the skip-boot path loads $FF.
 
+**C11. $FF55 after an HBlank transfer is stopped.** Pan Docs (`CGB_Registers.md`): it then returns
+"how many $10 blocks remained (minus 1)", with bit 7 set. SameBoy (closed box, a program made here,
+2026-12-23) returns the value just written with bit 7 set, whatever remained: 16 blocks stopped after
+five by writing $00 read $80, by writing $05 read $85. This board does the same as SameBoy. No test
+program at hand decides: with Pan Docs' reading built instead, the same 177 of the 245 Gambatte ROMs of
+`dma` and `irq_precedence` that use the DMA pass. A console could settle it.
+
+**C12. A VRAM DMA destination that overflows.** Pan Docs: "the transfer stops prematurely", without
+saying which address overflows. It is the 16-bit counter, not VRAM's end (TEST ROM: Gambatte's
+`dma_dst_wrap_1` and `_2`, captured on a Color, write the same registers but for the high destination
+byte, $DF and $FF, whose top three bits choose no address; only the second transfer stops). So past
+$9FFF it goes on at $8000, and past $FFFF it ends. **That a transfer to $9FF0, the one a game would
+meet, goes on at $8000 is inferred** from the 16-bit counter that explains both programs: neither
+starts there, and no hardware verdict at hand does. SameBoy does the same (OBSERVED: closed box, a
+program made here, 2 to 6 blocks to $9FE0 and $9FF0, general-purpose and HBlank). $FF55 after a stop
+reads the blocks that were left, minus 1, with bit 7 set, and a new transfer goes on at $8000
+(OBSERVED: SameBoy).
+
 ## Open items
 
 1. Which system-counter bit clocks the serial port (Mooneye says only "a big

@@ -24,6 +24,27 @@ missing: how the N bit changes a capture's time.
 **Owed by the Rust tiers:** the chip, `set_phi`, and the camera in their state files. **Owed here:** a way for the
 frontend to supply light, and a compatibility sweep of the three dumps.
 
+## A code review's findings (2026-12-23, at `80b44bb`)
+
+Changed: a `run_frames` frame with the LCD off is a frame of time; a VRAM DMA ends when its
+destination passes $FFFF (`d6ccea4`); an MBC3's clock trailer may be 44 bytes, is never put into the
+RAM, and gives each register only its bits; images of any size reach all their banks; the seconds of a
+halted MBC3 clock; a save file that does not fit is renamed, not written over (`d17a9df`); the session is
+saved when that file was moved away during play (`ee3c886`). What each
+rests on: [validation.md](validation.md), the section of the same name.
+
+These counts were measured on the same code with an earlier camera beside it, which is no longer here.
+
+| Check | Command | Count |
+| --- | --- | --- |
+| The Donkey Kong picture | in `tests/test_sgb.py` | was pinned at 600 `run_frames` frames, and is now at the 600th picture, with the same digest ([timing.md](timing.md), "A frame") |
+| Gambatte's hardware verdicts, CGB-04c on `cgb-c` | `python scripts/gambatte_dmg08.py --cgb --machine cgb-c --skip-boot` | 2,893 of 3,221 (was 2,892; `dma_dst_wrap_2` gained), each directory's count that of `tests/gambatte_cgb04c_pass.txt` |
+| Seeded faults in the new rules | scratch script | 50 of 50 caught by the unit tests (6 of them in the last fix); 1 more changes nothing that can be seen and is not counted |
+| Sizes of the 3,064 licensed dumps of the Game Boy and Color sets | scratch script | all powers of two, so none is filled up; 9 unlicensed, pirate, prototype, demo and beta dumps are |
+
+**Owed by the Rust tiers:** all of the above that they have a counterpart for: the DMA's end, the bank
+masks, the clock trailers, the halted seconds, the frame with the LCD off and the kept save.
+
 ## MBC7, MBC6 and TAMA5 (2026-12-23, at `6565960`)
 
 Built, a commit each: the MBC7 with its tilt sensor and EEPROM (`545283d`), the MBC6 with its flash
@@ -123,7 +144,7 @@ through `NO_INTRO_DIR`, and the cores installed at their pins.
 | The suites after the SGB skip-boot hand-off (`_skip_boot_sgb`, the `sgb2` row's `boot_disable_value` $FF, `tests/test_mooneye_sgb.py`: Mooneye's S tests on both rows from skip-boot and from the real boot ROMs; docs/sgb.md) | `python -m pytest -q` | **1,211 passed** (pygame now installed: the frontend test runs), 0 failed; the new file 12 passed and 4 expected failures (`boot_div-S`, `boot_div2-S` from skip-boot on both rows) | `b298d24`, 2026-12-09 |
 | Smoke, between edits | `python scripts/smoke.py` (`tests/smoke.txt`) | pytest 169/169, Gambatte DMG 141/144, CGB 242/253 (as listed); 0 regressions, 0 gains | `adb82c5`, 2026-12-02 |
 | Gambatte's hardware verdicts, DMG-08 | `python scripts/gambatte_dmg08.py --skip-boot` (the pass list's start) | 1,695 of 1,784, the set of `tests/gambatte_dmg08_pass.txt` exactly; from the real boot ROM (no `--skip-boot`) the same 1,695 | `adb82c5`, 2026-12-02 |
-| Gambatte's hardware verdicts, CGB-04c on `cgb-c` | `python scripts/gambatte_dmg08.py --cgb --machine cgb-c --skip-boot` | 2,892 of 3,221, the set of `tests/gambatte_cgb04c_pass.txt` exactly; from the real boot ROM 2,895: the same set and three `m2int_m3stat/nobg` ROMs (`m2int_nobg_m3stat_1`, `_2`, `m2int_nobg_scx7_m3stat_1`) that pass only from the boot's phase, under the old pins too | `adb82c5`, 2026-12-02 |
+| Gambatte's hardware verdicts, CGB-04c on `cgb-c` | `python scripts/gambatte_dmg08.py --cgb --machine cgb-c --skip-boot` | 2,892 of 3,221 (2,893 since 2026-12-23, above), the set `tests/gambatte_cgb04c_pass.txt` then held, exactly; from the real boot ROM 2,895: the same set and three `m2int_m3stat/nobg` ROMs (`m2int_nobg_m3stat_1`, `_2`, `m2int_nobg_scx7_m3stat_1`) that pass only from the boot's phase, under the old pins too | `adb82c5`, 2026-12-02 |
 | GB Emulator Shootout | `python scripts/shootout.py` | 257 of 258 (left: daid `speed_switch_timing_ly`, GBC; SGB tests skipped) | `adb82c5`, 2026-12-02 |
 | The sound core's streams, old pin against new | scratch script, see below | 31 of 31 ROMs identical | `adb82c5`, 2026-12-02 |
 | Licensed No-Intro dumps against SameBoy | `python scripts/compat_sweep.py` | not run on this tier; the sweep of 2026-12-22 ran on the fast Rust fork: 3,555 of 3,578 runs came up ([compatibility.md](compatibility.md)); differences in `tests/compat_differs*.txt` | on this tier, last: validation.md |

@@ -90,7 +90,7 @@ leaves. Battery saves are kept in `NAME.sav` beside the game.
 
 | Test | Its answers came from | Passing shows | It cannot show |
 | --- | --- | --- | --- |
-| Gambatte's test suite | results its author captured on two real consoles (a DMG-CPU C, a Color revision C) | 1,695 of 1,784 on the original, 2,892 of 3,221 on the Color: interrupt and picture timing as those two units did it | other revisions; the 418 that fail are open |
+| Gambatte's test suite | results its author captured on two real consoles (a DMG-CPU C, a Color revision C) | 1,695 of 1,784 on the original, 2,893 of 3,221 on the Color: interrupt and picture timing as those two units did it | other revisions; the 417 that fail are open |
 | Mooneye, blargg, AGE, GBMicrotest (481) | test programs whose verdicts their authors checked on named consoles | timers, interrupts, memory timing, the OAM corruption bug, cartridge chips, on the models each names | what no program probes |
 | Mealybug Tearoom pictures | its author's own emulator, which he believes correct; photos of real screens accompany them | mid-line register changes pixel for pixel: 24 of 24 original, 20 of 21 and 24 of 27 Color | hardware truth directly: the expected pictures are emulator output |
 | SameSuite, dmg-acid2, cgb-acid2, cgb-acid-hell | test programs by emulator authors, with stated hardware results or reference photos | Color sound outputs sample by sample; picture composition | timing (the acid tests) |

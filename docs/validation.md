@@ -1155,3 +1155,18 @@ the boot's phase, under the old pins too); Mealybug DMG 24, CGB D 20, CGB C 24 (
   games it shows an empty screen, so it judges neither. Nothing was tuned to it.
 - **The games themselves** are the widest check there is of the MBC6 and the TAMA5, and a
   game that runs shows only that the parts it uses are close enough for it.
+
+## A code review's findings (2026-12-23)
+
+- **`run_frames` with the LCD off** never saw a VBlank and ran to its limit of 50 million steps. A
+  frame is now 70,224 T-cycles there ([timing.md](timing.md)).
+- **The VRAM DMA's end past $FFFF** (TEST ROM: Gambatte `dma_dst_wrap_2`, gained; `_1` and
+  `dma_src_wrap` kept). A build that ended at $9FFF lost `dma_dst_wrap_1` and `dma_src_wrap`.
+  [undocumented-behavior.md](undocumented-behavior.md) C12.
+- **$FF55 after a stop** was reported as differing from Pan Docs. It does; SameBoy differs from Pan
+  Docs in the same way, and no Gambatte ROM tells the two apart, so nothing was changed (C11).
+- **Detector programs made here**, run on this board and on SameBoy (`c458e7c`, closed box): the DMA's
+  wrap, overflow and stop; every bank of 3, 5 and 6 bank images on an MBC1, MBC3 and MBC5; the MBC3's
+  part of a second, with SameBoy's clock on emulated time. They agree after the changes.
+- **The clock's trailers** (DOC: BGB's page, [cartridge.md](cartridge.md) "Save data"): no file from
+  another emulator was at hand, so the 44-byte layout was tried only on files made here.
