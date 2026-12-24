@@ -11,7 +11,7 @@ nothing pressed, no save, every RAM byte 0; pictures at frames 600, 960, 1,500, 
 
 **Changed since:** the 35 runs that failed were done again on 2026-12-23 and 24, on this repository's own
 board, once their chips were added: 27 at `b8e8370` (HuC1, HuC3, Mani's menus), 5 with the chips as at `6565960`
-(3 MBC7, 1 MBC6, 1 TAMA5) and the 3 cameras at `478e695`. The counts below include them; the section "Built since the
+(3 MBC7, 1 MBC6, 1 TAMA5) and the 3 cameras at `0842d10`. The counts below include them; the section "Built since the
 sweep" lists them.
 
 Not in the set: Unl, Proto, Beta, Demo, Sample, Aftermarket, Pirate and Program dumps.

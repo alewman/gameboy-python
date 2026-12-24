@@ -5,16 +5,17 @@ Every gate (rung) of this board: the command, its count, and the commit and date
 (methodology, "Documents"). The history behind each number is in [validation.md](validation.md);
 what the board is and how to run it is in the [README](../README.md).
 
-## Everything together (2026-12-24, code at `478e695`)
+## Everything together (2026-12-24, code at `0842d10`)
 
-The new camera (`61256f6`) with the other cartridge chips' documents and a code review's fixes, which were
+The new camera (`2673351`) with the other cartridge chips' documents and a code review's fixes, which were
 written beside an earlier camera and brought here without it. The sections below were each
-measured before this.
+measured before this. The dumps and every test were run before the camera's follow-up `2673351`, which changes
+comments, documents and tests only.
 
 | Check | Command | Count |
 | --- | --- | --- |
 | The files that touch the change: camera, board, frontend, HuC, MBC6, MBC7, TAMA5, fetch script, import and layout tests | `python -m pytest -q`, those files, PyPy 3.11 | 300 passed; 4 of the frontend's skipped, as the test programs were not there |
-| Tests in the repository | `python -m pytest --collect-only -q` | 1,540 |
+| Tests in the repository | `python -m pytest --collect-only -q` | 1,548 |
 | The three camera dumps as the sweep runs them (real boot ROM, 3,600 frames, nothing pressed) | scratch script on `compat_sweep.py`'s functions | 3 came up, each showing its title and near SameBoy's pictures (equal within 28 frames at 600, 960 and 1,500) |
 | Every test | `python -m pytest -q`, PyPy 3.11 | running when this was written |
 
@@ -39,20 +40,20 @@ missing: how the N bit changes a capture's time.
 **Owed by the Rust tiers:** the chip, `set_phi`, and the camera in their state files. **Owed here:** a way for the
 frontend to supply light.
 
-## The page that is not fetched (2026-12-23, `93dfdef`)
+## The page that is not fetched (2026-12-23, `2d2ba10`)
 
 `scripts/fetch_references.py` leaves out Pan Docs' `Gameboy_Camera.md`, which
 ends in a listing from a GPL emulator, and calls it an error in a tree fetched earlier:
 `tests/test_fetch_references.py`, 2 passed on CPython 3.14 and PyPy 3.11, 4 of 4 seeded faults caught;
 Pan Docs fetched for real once, the page absent from the tree and from the clone's store.
 
-## A code review's findings (2026-12-23, at `80b44bb`)
+## A code review's findings (2026-12-23, at `8214efe`)
 
 Changed: a `run_frames` frame with the LCD off is a frame of time; a VRAM DMA ends when its
-destination passes $FFFF (`d6ccea4`); an MBC3's clock trailer may be 44 bytes, is never put into the
+destination passes $FFFF (`e2e9b84`); an MBC3's clock trailer may be 44 bytes, is never put into the
 RAM, and gives each register only its bits; images of any size reach all their banks; the seconds of a
-halted MBC3 clock; a save file that does not fit is renamed, not written over (`d17a9df`); the session is
-saved when that file was moved away during play (`ee3c886`). What each
+halted MBC3 clock; a save file that does not fit is renamed, not written over (`bdee5f9`); the session is
+saved when that file was moved away during play (`4974d63`). What each
 rests on: [validation.md](validation.md), the section of the same name.
 
 These counts were measured on the same code with an earlier camera beside it, which is no longer here.
