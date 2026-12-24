@@ -18,7 +18,8 @@ the skip-boot state.
 
 Saves: the cartridge's battery memory is read from ``NAME.sav`` beside the image at power-on and
 written there on quit and power cycle (raw RAM; an MBC3's clock follows as the 48-byte trailer
-BGB, SameBoy and mGBA share, a HuC3's as this repository's own trailer: docs/cartridge.md).
+BGB, SameBoy and mGBA share; the clocks of a HuC3 and a TAMA5 and the flash of an MBC6 as this
+repository's own trailers: docs/cartridge.md).
 """
 
 from __future__ import annotations
