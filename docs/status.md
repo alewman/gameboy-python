@@ -15,10 +15,10 @@ measured before this.
 | --- | --- | --- |
 | The files that touch the change: camera, board, frontend, HuC, MBC6, MBC7, TAMA5, fetch script, import and layout tests | `python -m pytest -q`, those files, PyPy 3.11 | 300 passed; 4 of the frontend's skipped, as the test programs were not there |
 | Tests in the repository | `python -m pytest --collect-only -q` | 1,540 |
+| The three camera dumps as the sweep runs them (real boot ROM, 3,600 frames, nothing pressed) | scratch script on `compat_sweep.py`'s functions | 3 came up, each showing its title and near SameBoy's pictures (equal within 28 frames at 600, 960 and 1,500) |
 | Every test | `python -m pytest -q`, PyPy 3.11 | running when this was written |
 
-**Where to go on:** the result of every test; the three camera dumps run as the sweep runs them, then the
-totals of [compatibility.md](compatibility.md) and the README.
+**Where to go on:** the result of every test.
 
 ## The Game Boy Camera (2026-12-23, on `6565960`)
 
@@ -37,7 +37,7 @@ missing: how the N bit changes a capture's time.
 | The three dumps, with keys | scratch script | menu, viewfinder, a photograph taken and saved in each; cartridge.md |
 
 **Owed by the Rust tiers:** the chip, `set_phi`, and the camera in their state files. **Owed here:** a way for the
-frontend to supply light, and a compatibility sweep of the three dumps.
+frontend to supply light.
 
 ## The page that is not fetched (2026-12-23, `93dfdef`)
 
@@ -131,7 +131,7 @@ in their state files (a new format number there). Their reference is still `b298
 - **The library sweep of 2026-12-22** is in [compatibility.md](compatibility.md) (run on the Rust
   tier, 3,578 runs): 3,528 came up, 31 need a chip that is not built, 4 Mani multicarts start the
   wrong program, 15 stop as they do in SameBoy. The two `tests/compat_differs*.txt` lists are its.
-  Since the sections above: 3,560 came up; the 3 camera dumps have not been run again as the sweep ran them.
+  Since the sections above: 3,563 came up, and no dump in it needs a chip that is not built.
 - **The game sweep before it** is November 2026 (validation.md): original Game Boy titles at `401ac36`, 1,281 same, 349 near, 67 different,
   18 unsupported, 1 error, 722 skipped; Color titles at `9d1e640`, 791 same, 282 near, 45
   different, 12 unsupported, 1,308 skipped; 32 of the 45 still different at `efdde44`

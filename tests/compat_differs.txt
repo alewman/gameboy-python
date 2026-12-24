@@ -1,5 +1,5 @@
 # the 2026-12-22 library sweep, DMG row, every dump: {'differs': 62, 'near': 486, 'same': 1583, 'unsupported': 19}
-# with the 2026-12-23 reruns of the dumps whose chips were built then: {'differs': 59, 'near': 493, 'same': 1595, 'unsupported': 3}
+# with the 2026-12-23 and 24 reruns of the dumps whose chips were built then: {'differs': 59, 'near': 496, 'same': 1595}
 # (gameboy-rust-fast 6e77644, not public, whose reference is gameboy-python 3d1d93e; docs/compatibility.md)
 # dump, pixels at best at the worst of frames 600, 960, 1500, board, cause (docs/compatibility.md)
 Alien Olympics (Europe).zip	197 px	mbc1	ram

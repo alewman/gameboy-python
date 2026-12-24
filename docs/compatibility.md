@@ -9,9 +9,9 @@ one for each licensed No-Intro dump on each machine row it is for: 2,150 on the 
 for both is run on both. **Each run:** the real boot ROM, 3,600 frames of 70,224 cycles from power-on,
 nothing pressed, no save, every RAM byte 0; pictures at frames 600, 960, 1,500, 2,400 and 3,600.
 
-**Changed since:** 32 of the 35 runs that failed were done again on 2026-12-23, on this repository's own
-board, once their chips were added: 27 at `b8e8370` (HuC1, HuC3, Mani's menus) and 5 with the chips as at `6565960`
-(3 MBC7, 1 MBC6, 1 TAMA5). The counts below include them; the section "Built since the
+**Changed since:** the 35 runs that failed were done again on 2026-12-23 and 24, on this repository's own
+board, once their chips were added: 27 at `b8e8370` (HuC1, HuC3, Mani's menus), 5 with the chips as at `6565960`
+(3 MBC7, 1 MBC6, 1 TAMA5) and the 3 cameras at `478e695`. The counts below include them; the section "Built since the
 sweep" lists them.
 
 Not in the set: Unl, Proto, Beta, Demo, Sample, Aftermarket, Pirate and Program dumps.
@@ -31,27 +31,26 @@ Not in the set: Unl, Proto, Beta, Demo, Sample, Aftermarket, Pirate and Program 
 
 | At 60 s | Game Boy | Game Boy Color | All |
 | --- | ---: | ---: | ---: |
-| moving (the picture changed after frame 2,400) | 1,494 | 1,028 | 2,522 |
+| moving (the picture changed after frame 2,400) | 1,497 | 1,028 | 2,525 |
 | still title, menu, language choice or notice | 639 | 399 | 1,038 |
-| **came up** | **2,133** | **1,427** | **3,560** |
-| not run: the camera, not built then | 3 | 0 | 3 |
+| **came up** | **2,136** | **1,427** | **3,563** |
 | the game's own "Game Boy Color only" page | 12 | 0 | 12 |
 | the boot ROM refuses the cartridge | 1 | 1 | 2 |
 | garbled (a Color game on a Game Boy) | 1 | 0 | 1 |
-| **not up** | **17** | **1** | **18** |
+| **not up** | **14** | **1** | **15** |
 | **runs** | **2,150** | **1,428** | **3,578** |
 
 No run ended in an error, a locked CPU or a blank screen from start to end. The 15 runs in the
-"Color only", "refuses" and "garbled" lines show in SameBoy too, so but for the 3
-cameras no run is left that only this board fails. On 2026-12-22 there were 35 (28 dumps): 3,528 came up. Coming up is not the same as a
+"Color only", "refuses" and "garbled" lines show in SameBoy too, so
+no run is left that only this board fails. On 2026-12-22 there were 35 (28 dumps): 3,528 came up. Coming up is not the same as a
 chip done right: the chips added since rest on documents, and parts of them are stand-ins.
 
-Against SameBoy, frames 600, 960 and 1,500, 3,575 runs:
+Against SameBoy, frames 600, 960 and 1,500, 3,578 runs:
 
 | Result | Game Boy | Game Boy Color | All |
 | --- | ---: | ---: | ---: |
 | same: equal at all three | 1,595 | 975 | 2,570 |
-| near: equal to a SameBoy picture within 30 frames | 493 | 410 | 903 |
+| near: equal to a SameBoy picture within 30 frames | 496 | 410 | 906 |
 | differs at first; same or near once both start with equal RAM | 38 | 17 | 55 |
 | differs still | 20 | 25 | 45 |
 | SameBoy's picture is blank at all three, this board's is not | 1 | 1 | 2 |
@@ -80,10 +79,9 @@ ran them (real boot ROM, 3,600 frames, nothing pressed), and looked at by eye:
 | MBC7 (type $22) | 3 | 3 | 3 | 3 same |
 | MBC6 (type $20) | 1 | 1 | 1 | SameBoy stays blank: no comparison |
 | TAMA5 (type $FD) | 1 | 1 | 1 | SameBoy stays blank: no comparison |
-| Camera (type $FC) | 3 | 3 | not run as the sweep runs; built last | |
+| Camera (type $FC) | 3 | 3 | 3 | 3 near (their title) |
 
-The camera is in the board now ([cartridge.md](cartridge.md)); the counts above are from before it.
-The three camera dumps were run by themselves with scripted keys: title, menu, viewfinder, and a
+The three camera dumps were also run with scripted keys: title, menu, viewfinder, and a
 photograph taken and saved in each (OBSERVED, by eye, compared with nothing).
 
 What the chips do, from which documents, and what is only a stand-in: [cartridge.md](cartridge.md).
@@ -139,7 +137,6 @@ board at `fea49a4`.
 
 | Group | Runs | Dumps | Signature (what the runs showed; OBSERVED where SameBoy is compared) | Examples | Rerun | Next experiment |
 | --- | ---: | ---: | --- | --- | --- | --- |
-| mapper-camera | 3 | 3 | type $FC | Game Boy Camera, Pocket Camera | built 2026-12-23, see above | a sweep run |
 | bad-header | 2 | 2 | the header checksum is wrong (and in the test cartridge the logo too); the boot ROM never ends | Shantae (GBA Enhanced) (Switch), CGB Test Cartridge [b] | not rerun | none: SameBoy stops there too |
 | phase | 21 | 21 | the same scene, with a random or animated part (rain, sparkles, snow, a pet's walk) at another point | Link's Awakening DX on the Game Boy (10 dumps), Nakayoshi Pet 3-5, Doraemon no Study Boy | not rerun | none planned: a picture cannot settle it |
 | line | 12 | 12 | the first difference is one to eight whole or part lines: a change made while the picture is drawn lands on another line or dot | Dragon Warrior / Quest Monsters 2 (5), Hamster Paradise 2 (2), Tyrannosaurus Tex, Beyblade, Lodoss, Love Hina Party, Kaeru no Tame ni | 1 of 1 the same | Tyrannosaurus Tex: 7 dots of line 0 (152-158), the same in every picture from frame 372 on. Log the write on both sides and the dot it lands on |
@@ -180,7 +177,7 @@ A "ram" game may come out as same: SameBoy's RAM is new each time.
 
 ## How the runs were sorted, and how well
 
-This is the sweep of 2026-12-22 as it was run; the 32 runs of 2026-12-23 were all judged by eye.
+This is the sweep of 2026-12-22 as it was run; the 35 runs of 2026-12-23 and 24 were all judged by eye.
 
 | The rule said | Runs checked by eye | Agreed | Otherwise |
 | --- | ---: | ---: | --- |
@@ -204,12 +201,6 @@ comparison); `last_change` (the last frame whose picture was new); `lit_600_3600
 commonest colour at each of the five checkpoints, of 23,040).
 
 ## The runs that did not come up
-
-### Camera (3 runs, 3 dumps; the chip was built on 2026-12-23, after these runs)
-
-- Game Boy Camera (USA, Europe) (SGB Enhanced): Game Boy
-- Game Boy Camera Gold (USA) (SGB Enhanced): Game Boy
-- Pocket Camera (Japan) (Rev 1) (SGB Enhanced): Game Boy
 
 ### Refused by the boot ROM (2 runs, 2 dumps)
 
