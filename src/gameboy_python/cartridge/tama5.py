@@ -72,7 +72,8 @@ class Clock:
 
     def tick_to(self, t: int) -> None:
         """Bring the time up to ``t``. A ``t`` below the last one is a new power-on (the board
-        counts from 0 again): the clock goes on from where it was."""
+        counts from 0 again): the clock goes on from where it was. As for a HuC3, a host that
+        moves one cartridge object to another board calls this with the old board's ``t`` first."""
         passed = t - self.now if t >= self.now else t
         self.now = t
         if self.counting:

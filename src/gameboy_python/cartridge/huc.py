@@ -153,7 +153,11 @@ class HuC3(Cartridge):
 
     def tick_to(self, t: int) -> None:
         """Bring the clock up to ``t``. A ``t`` below the last one is a new power-on (the board
-        counts from 0 again): the clock goes on from where it was."""
+        counts from 0 again): the clock goes on from where it was.
+
+        The chip hears the time only here and when it is given a command. A host that moves one
+        cartridge object from board to board calls this with the old board's ``t`` first, or the
+        time since the last command is lost (docs/cartridge.md "The connector")."""
         self.phase += t - self.now if t >= self.now else t
         self.now = t
         if self.phase >= MINUTE_T:

@@ -101,16 +101,19 @@ def test_huc1_ram_cannot_be_switched_off():
 def test_huc1_infrared_register_replaces_the_ram():
     cart = huc1()
     cart.write(0xA000, 0x77, 0)
+    cart.write(0xB000, 0x55, 0)
+    before = bytes(cart.ram)
     cart.write(0x1FFF, 0x0E, 0)
     assert cart.read(0xA000, 0) == cart.read(0xBFFF, 0) == 0xC0
     cart.write(0xB000, 0x01, 0)
+    assert cart.ram == before  # the write went to the transmitter alone
     assert cart.ir_led and cart.read(0xA000, 0) == 0xC0  # it does not see its own light
     cart.write(0xB000, 0x00, 0)
     assert not cart.ir_led
     cart.light = True
     assert cart.read(0xA000, 0) == 0xC1
     cart.write(0x0000, 0x00, 0)
-    assert cart.read(0xA000, 0) == 0x77 and cart.read(0xB000, 0) == 0
+    assert cart.read(0xA000, 0) == 0x77 and cart.read(0xB000, 0) == 0x55
 
 
 def test_huc1_saves_its_ram_alone():
@@ -349,6 +352,22 @@ def test_huc3_clock_goes_on_over_a_new_power_on():
     assert clock(cart, MINUTE_T - 11)[0] == 2
     assert clock(cart, MINUTE_T - 10)[0] == 3
     assert cart._clock_minutes() < CLOCK_RANGE
+
+
+def test_huc3_moved_to_a_second_board():
+    """The host brings the clock up to the old board's time first; without that the time since the
+    last command is lost, a limit docs/cartridge.md states."""
+    for told, minutes in ((True, 5), (False, 2)):
+        cart = huc3()
+        cart.tick_to(0)
+        old = GameBoy(cart)
+        old.t = 3 * MINUTE_T  # three minutes in which the game gives no command
+        if told:
+            cart.tick_to(old.t)
+        new = GameBoy(cart)
+        assert new.t < MINUTE_T
+        cart.tick_to(2 * MINUTE_T)
+        assert cart._clock_minutes() == minutes
 
 
 # -- states --------------------------------------------------------------------------

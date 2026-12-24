@@ -46,7 +46,17 @@ class Cartridge(Protocol):
     def save_ram(self) -> bytes | None: ...     # battery-backed RAM (+ RTC) to persist
     def set_phi(self, phi_t: int, t: int) -> None: ...  # PHI's length; since 2026-12-23, for the camera
     # an input is an attribute the host sets: the MBC7's tilt_x and tilt_y, the camera's light
+    # optional, by capability: rumble()
 ```
+
+**One cartridge object in a second board.** A cartridge hears the time only when it is spoken to: a
+HuC3 or a TAMA5 when it is given a command, or by `tick_to`. A new board counts from 0, which the
+chip sees as a `t` below its last one. It cannot know how long the old board ran on after its last
+command, so a host that moves one object from board to board calls `cartridge.tick_to(old.t)` first;
+without that the clock loses this time (`tests/test_huc.py` and `tests/test_tama5.py` hold both
+cases). `frontend.py` builds a new cartridge from the save at each power cycle, after a `tick_to`. The
+MBC7 keeps no clock and loses nothing lasting: an EEPROM that was programming can look busy once more
+when the new board's count passes the same 16 ms or less.
 
 `address` is the full 16-bit external-bus address; `t` the board's T-cycle
 count when the access lands. The board calls `read`/`write` for **every**

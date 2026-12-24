@@ -267,6 +267,20 @@ def test_the_clock_goes_on_after_a_power_cycle():
     assert time(cart, SECOND - 5) == "97 04 10 3 21 38 00"
 
 
+def test_moved_to_a_second_board():
+    """The host brings the clock up to the old board's time first; without that the time since the
+    last command is lost, a limit docs/cartridge.md states."""
+    for told, after in ((True, "05"), (False, "02")):
+        cart = tama5()
+        set_time(cart, "97 04 10 3 21 37 00")
+        old = GameBoy(cart)
+        old.t = 3 * SECOND  # three seconds in which the game gives no command
+        if told:
+            cart.tick_to(old.t)
+        assert GameBoy(cart).t < SECOND
+        assert time(cart, 2 * SECOND) == f"97 04 10 3 21 37 {after}"
+
+
 def test_a_copy_of_the_board_carries_the_chip():
     gb = GameBoy(used())
     twin = copy.deepcopy(gb)
