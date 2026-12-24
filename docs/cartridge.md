@@ -158,7 +158,8 @@ read.
 
 **Images whose size is not a power of two** (homebrew, or a dump with its end cut off). A mapper
 drives address lines, so its bank mask is a power of two: the next one up from the image's size. What
-lies past the image's end reads $FF, the byte of an erased chip and the usual filling. HYPOTHESIS;
+lies past the image's end reads $FF, the byte of an erased chip and the usual filling (an image under
+32 KiB is first filled up to that with $00). HYPOTHESIS;
 SameBoy reads the same (OBSERVED: images of 3, 5 and 6 banks on an MBC1, MBC3 and MBC5). An MMM01's
 menu is the last 32 KiB of the image itself.
 

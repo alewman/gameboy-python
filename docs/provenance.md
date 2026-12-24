@@ -70,9 +70,9 @@ the Excluded row).
 
 The fetched trees and builds (`reference/src/dmg-sim`, `dmg-schematics`, `gbdoc`,
 `reference/build-gateboy`, `reference/trash/excluded-2026-11-12/DMG-CPU-Inside`) moved
-unopened to `/data/backup/gameboy-python-furrtek-lineage-2026-11-26/`. `reference/build-iverilog`
+unopened out of the repository on 2026-11-26. `reference/build-iverilog`
 (Icarus Verilog, GPL-2.0, built only for dmg-sim) is not in the lineage; with nothing left to
-simulate it moved to `/data/backup/gameboy-python-cleanup-2026-12-02/` on 2026-12-02, beside 520
+simulate it was moved out too on 2026-12-02, beside 520
 stale `reference/build/compat_rom_*.tmp` copies `scripts/compat_sweep.py` had left. The repository's history before 2026-11-19 was reset to one commit, so earlier uses
 are known from the documents only.
 

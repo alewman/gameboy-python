@@ -50,7 +50,7 @@ his repository, not of its derivatives, which were. What they were used for, and
 each fact now: [provenance.md](provenance.md) "Author respect". Their pins (and Icarus
 Verilog's, which existed only to build dmg-sim) left `scripts/pinned_repos.json`, and the
 fetched trees and builds (with a copy of DMG-CPU-Inside left in `reference/trash/` since
-2026-11-12) moved unopened to `/data/backup/gameboy-python-furrtek-lineage-2026-11-26/`.
+2026-11-12) were moved unopened out of the repository.
 
 What is left at die level is Gekkio's `gb-research/sm83-cpu-core` (VHDL, the SM83 alone,
 traced from his own photographs of an SGB-CPU 01 die): sm83-python's die judge (its rung 5);

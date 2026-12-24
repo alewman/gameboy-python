@@ -9,15 +9,15 @@ what the board is and how to run it is in the [README](../README.md).
 
 The new camera (`2673351`) with the other cartridge chips' documents and a code review's fixes, which were
 written beside an earlier camera and brought here without it. The sections below were each
-measured before this. The dumps and every test were run before the camera's follow-up `2673351`, which changes
+measured before this. The dumps were run before the camera's follow-up `2673351`, which changes
 comments, documents and tests only.
 
 | Check | Command | Count |
 | --- | --- | --- |
 | The files that touch the change: camera, board, frontend, HuC, MBC6, MBC7, TAMA5, fetch script, import and layout tests | `python -m pytest -q`, those files, PyPy 3.11 | 300 passed; 4 of the frontend's skipped, as the test programs were not there |
-| Tests in the repository | `python -m pytest --collect-only -q` | 1,548 |
+| Tests in the repository | `python -m pytest --collect-only -q` | 1,548 with the test programs fetched, 1,239 without |
 | The three camera dumps as the sweep runs them (real boot ROM, 3,600 frames, nothing pressed) | scratch script on `compat_sweep.py`'s functions | 3 came up, each showing its title and near SameBoy's pictures (equal within 28 frames at 600, 960 and 1,500) |
-| Every test | `python -m pytest -q`, PyPy 3.11 | running when this was written |
+| Every test | `python -m pytest -q`, PyPy 3.11 | begun on 2026-12-24 at `0e4dbd1`; no total is claimed until it ends |
 
 **Where to go on:** the result of every test.
 

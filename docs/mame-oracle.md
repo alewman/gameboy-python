@@ -49,8 +49,7 @@ dbg:command("go")
 
 The trace file itself (MAME's disassembly of each instruction) goes to /dev/null since
 2026-12-07: the boot ROM is console firmware, run and observed, never disassembled or
-read. The earlier run's `cpu.trace` was moved out of the repository unopened
-(/data/backup/firmware-traces-2026-12-07/gameboy-python/).
+read. The earlier run's `cpu.trace` was moved out of the repository unopened.
 
 `error.log` lands in the **working directory**, not under `-homepath`
 (the script runs MAME with `cwd` set to the output directory). Measured:

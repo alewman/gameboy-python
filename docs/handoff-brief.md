@@ -12,7 +12,7 @@ it; each board is validated against hardware-tier test programs, with MAME
 and other emulators as detectors only. `sms-python` (Master System, on
 z80-python), `megadrive-python` and `famicom-python` (NES, on 6502-python;
 docs-only like this repository, `f93efa0`) are the boards to model this one
-on. `sm83-python` (`/data/emu/sm83-python`) is the CPU core this board embeds;
+on. `sm83-python` (<https://github.com/alewman/sm83-python>) is the CPU core this board embeds;
 it is being built from its own brief in parallel, and its bus contract was
 agreed with this board in mind.
 

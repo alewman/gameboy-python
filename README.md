@@ -50,7 +50,8 @@ behaving as a Game Boy inside is a HYPOTHESIS no unit has tested.
 ## A short example
 
 Python 3.11 or newer; PyPy 3.11 is the intended interpreter, CPython works, more slowly. The
-two cores are installed with it, from GitHub at fixed commits.
+two cores are installed with it, from GitHub at fixed commits. This project is not on PyPI: the package
+named `gameboy-python` there is another author's.
 
 ```console
 git clone https://github.com/alewman/gameboy-python && cd gameboy-python
@@ -66,7 +67,7 @@ from gameboy_python.image import write_png
 
 rom = Path(sys.argv[1]).read_bytes()  # a game or test program you supply
 gb = GameBoy(load_cartridge(rom))  # no boot ROM given: starts in the state it leaves
-gb.run_frames(60)  # one second of the console's time
+gb.run_frames(60)  # 60 pictures: about a second, less if the program turns the LCD off and on
 assert gb.cpu.pc >= 0x0100  # the program is running
 assert len(gb.ppu.frame) == 160 * 144  # the last finished picture, one shade a pixel
 write_png(Path("frame.png"), gb.ppu.frame)
@@ -97,17 +98,17 @@ leaves. Battery saves are kept in `NAME.sav` beside the game.
 | GB Emulator Shootout list | the leaderboard's expected pictures | 257 of 258, scored as the leaderboard scores | more than the suites above: it is a selection of them |
 | Licensed games against SameBoy, picture for picture | another emulator, run without changing it | most titles identical at three checkpoints; each difference is listed | which side is right |
 
-Counts: the suites are held by `python -m pytest`, 1,211 tests, last run in full at `b298d24`
-on 2026-12-09 (PyPy 3.11; one line of a fetch script has changed since); the Gambatte, Mealybug
-and Shootout counts were measured at `adb82c5` on 2026-12-02. The last game comparison is the
+Counts: the suites are held by `python -m pytest`, 1,548 tests collected with the test programs fetched; last run in full: see
+[docs/status.md](docs/status.md). Gambatte's Color count is of 2026-12-23; its count on the original, and the Mealybug
+and Shootout counts, were measured at `adb82c5` on 2026-12-02. The last game comparison is the
 library sweep of 2026-12-22, run on the family's fast Rust fork of this board (not public): of
 3,578 runs, one for each licensed dump on each machine it is for, 3,563 come up with nothing
 pressed (35 of them run again on this board once their chips were built); against SameBoy 2,570 are the same, 906
 near, and 45 still differ once both start with equal RAM
 ([docs/compatibility.md](docs/compatibility.md)). The last comparison run on this Python board
 itself was in November 2026 ([docs/status.md](docs/status.md)).
-Faults put in on purpose are recorded here for the Mega Duck row only (4 of 4 caught);
-gameboy-rust runs them over the whole board.
+Faults put in on purpose are recorded in docs/status.md for the Mega Duck row, the cartridge chips built
+since 2026-12-23, the fixes after a code review and the fetch script; gameboy-rust runs them over the whole board.
 [docs/status.md](docs/status.md) has every command, count, commit and date.
 
 ```console

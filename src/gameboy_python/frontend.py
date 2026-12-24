@@ -455,7 +455,7 @@ def main(argv: list[str] | None = None) -> int:
         import pygame
         import pygame._sdl2.controller
     except ImportError:
-        parser.error("the window needs pygame-ce: pip install 'gameboy-python[frontend]'")
+        parser.error("the window needs pygame-ce: in the checkout, pip install -e '.[frontend]'")
     if sys.implementation.name != "pypy":
         print("note: CPython runs this board several times slower than PyPy.", file=sys.stderr)
     # Not pygame.init(): its mixer would take the audio device the frontend opens.

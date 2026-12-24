@@ -22,9 +22,10 @@ class Cartridge:
 
     def __init__(self, rom: bytes, header: Header) -> None:
         self.header = header
+        # An image under 32 KiB, the least a cartridge has, is filled up to that with $00.
         rom = bytes(rom) + bytes(max(0, 0x8000 - len(rom)))
-        # A bank mask is a number of address lines, so a power of two: an image of another size
-        # (homebrew, or one trimmed) is filled up to the next with $FF, an erased chip's bytes.
+        # A bank mask is a number of address lines, so a power of two: a larger image of another
+        # size (homebrew, or one trimmed) is filled up to the next with $FF, an erased chip's bytes.
         # HYPOTHESIS; SameBoy reads the same (OBSERVED). Every licensed dump is a power of two.
         self.rom = rom + b"\xff" * ((1 << (len(rom) - 1).bit_length()) - len(rom))
         self.ram = bytearray(header.ram_bytes)

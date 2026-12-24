@@ -987,7 +987,7 @@ class GameBoy:
 
         The destination counts in 16 bits: past $9FFF it goes on at $8000, past $FFFF the
         transfer ends with blocks left (TEST ROM: Gambatte dma_dst_wrap_1 and _2, $DFF0 and
-        $FFF0; Pan Docs: "if the destination address overflows, the transfer stops"). That $9FF0
+        $FFF0; Pan Docs says that the transfer stops when the address overflows). That $9FF0
         does as $DFF0 is inferred from the counter; no test ROM here has it (OBSERVED: SameBoy).
         $FF55 after a stop reads what was left with bit 7 set (OBSERVED: SameBoy)."""
         dma_dots = 4 if self.double_speed else 2  # units a byte takes: 4 make an M-cycle
@@ -1031,7 +1031,9 @@ class GameBoy:
 
     def run_frames(self, frames: int) -> None:
         """Run ``frames`` frames. Each ends when the PPU completes a picture (VBlank); with the
-        LCD off none comes, and a frame is then DOTS_PER_FRAME T-cycles of time."""
+        LCD off none comes, and a frame is then DOTS_PER_FRAME T-cycles of time. Where the LCD
+        is off for a while and on again, one frame can end by time and the next soon after it, at
+        the late VBlank: two frames for one picture. For a length of time, count ``self.t``."""
         for _ in range(frames):
             before, end = self.ppu.frames, self.t + DOTS_PER_FRAME
             while self.ppu.frames == before and self.t < end:

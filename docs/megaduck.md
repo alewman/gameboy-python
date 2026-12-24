@@ -91,7 +91,7 @@ Not run: rung 5 (Duck-linked test ROMs; none exist yet), MAME audio samples agai
 
 ## Open (megaduck-python's U and C numbers)
 
-- U1, U4, U5, U6: the probes D1-D3 in `/data/emu/PROBE-QUEUE.md`, for the day a Duck and a flash
+- U1, U4, U5, U6: the probes D1-D3 of the family's probe queue (not public), for the day a Duck and a flash
   cart exist (no unit on hand).
 - U2 the crystal (4,194,304 Hz assumed, as MAME); U7 power-on contents; U9 MD2's 0; C1 MD1's
   decode width; C3 MAME's `fixedbank` flag (its source unread).
