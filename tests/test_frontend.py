@@ -2,12 +2,16 @@
 """The frontend (frontend.py): its conversions without pygame, and a window driven headless
 (SDL's dummy drivers) through dmg-acid2, with a save written beside the image."""
 
+import sys
 import zipfile
 from array import array
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import pytest
 
+from gameboy_python import frontend
 from gameboy_python.frontend import (
     PALETTES,
     WORDS,
@@ -63,6 +67,43 @@ def test_a_save_that_does_not_fit_is_kept(tmp_path: Path, capsys: pytest.Capture
     assert sorted(p.name for p in tmp_path.iterdir()) == [
         "game.gb", "game.sav", "game.sav.old", "game.sav.old2",
     ]  # fmt: skip
+
+
+@pytest.mark.parametrize("ending", ["quit", "F5"])
+def test_the_session_is_saved_when_the_kept_file_is_gone(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, ending: str
+) -> None:
+    """The player moves the file that did not fit away during play. ``main`` runs for real, with
+    pygame's names stood in for and no window."""
+    pygame = MagicMock(K_ESCAPE=27, K_F3=3, K_F5=5, QUIT=1, KEYDOWN=2)
+    for name in ("pygame", "pygame._sdl2", "pygame._sdl2.controller"):
+        monkeypatch.setitem(sys.modules, name, pygame)
+    rom, save, away = clock_cartridge(tmp_path), tmp_path / "game.sav", tmp_path / "away.sav"
+    save.write_bytes(b"\x11" * 0x2000)
+
+    def play(self: frontend.Frontend) -> None:
+        self.console.cartridge.ram[:] = b"\x44" * 0x8000
+        save.rename(away)
+        if ending == "F5":
+            assert self._handle(SimpleNamespace(type=pygame.KEYDOWN, key=pygame.K_F5))
+            assert save.read_bytes()[:0x8000] == self.console.cartridge.ram == b"\x44" * 0x8000
+
+    monkeypatch.setattr(frontend.Frontend, "run", play)
+    assert frontend.main([str(rom), "--boot", "skip", "--no-audio"]) == 0
+    assert save.read_bytes()[:0x8000] == b"\x44" * 0x8000
+    assert away.read_bytes() == b"\x11" * 0x2000
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["away.sav", "game.gb", "game.sav"]
+
+
+def test_the_session_s_own_save_is_not_set_aside(tmp_path: Path) -> None:
+    save = tmp_path / "game.sav"
+    rom = clock_cartridge(tmp_path)
+    save.write_bytes(b"\x11" * 0x2000)
+    console = Console(rom, boot="skip")
+    save.unlink()
+    console.save()
+    console.save()
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["game.gb", "game.sav"]
 
 
 @pytest.mark.parametrize("extra", [0, 44, 48])

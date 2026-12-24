@@ -241,10 +241,10 @@ class Console:
         if data is None:
             return
         save = save_path(self.rom)
-        if self.keep_save:
+        if self.keep_save and save.exists():  # the player may have moved it away meanwhile
             aside = set_aside(save)
             print(f"the {save.name} that did not fit is now {aside.name}", file=sys.stderr)
-            self.keep_save = False
+        self.keep_save = False
         save.write_bytes(data)
 
     def screenshot(self, path: Path) -> None:
