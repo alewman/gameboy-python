@@ -452,6 +452,9 @@ class GameBoy:
             self._div_hold = not self.cpu.ime
             self.double_speed = not self.double_speed
             self.ppu.double_speed = self.double_speed
+            # PHI is the CPU's clock (Pan Docs' camera page: 2.097152 MHz at double speed).
+            # HYPOTHESIS: it changes here, and runs on through the switch's halt
+            self.cartridge.set_phi(2 if self.double_speed else 4, self.t)
             self.ppu.ly_lead = SWITCH_LY_LEAD if self.double_speed else 0
             self.key1 = 0
             # the PPU runs IRQ_LEAD dots ahead of the access in single speed, none in double

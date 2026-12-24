@@ -10,6 +10,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from typing import Protocol
 
+from gameboy_python.cartridge.camera import PocketCamera
 from gameboy_python.cartridge.header import Header, parse_header
 from gameboy_python.cartridge.huc import HuC1, HuC3
 from gameboy_python.cartridge.mbc import MBC1, MBC2, MBC3, MBC5, MMM01, Cartridge
@@ -27,6 +28,7 @@ class CartridgeConnector(Protocol):
     def read(self, address: int, t: int) -> int | None: ...
     def write(self, address: int, value: int, t: int) -> None: ...
     def tick_to(self, t: int) -> None: ...
+    def set_phi(self, phi_t: int, t: int) -> None: ...
     def vin(self, t: int) -> int: ...
     def save_ram(self) -> bytes | None: ...
 
@@ -73,6 +75,8 @@ def load_cartridge(rom: bytes, clock: Callable[[], float] | None = None) -> Cart
         return MBC6(rom, header)
     if header.board == "mbc7":
         return MBC7(rom, header)
+    if header.board == "camera":
+        return PocketCamera(rom, header)
     if header.board == "tama5":
         return TAMA5(rom, header)
     if header.board == "huc1" and header.checksum_ok:
@@ -99,6 +103,7 @@ __all__ = [
     "Header",
     "HuC1",
     "HuC3",
+    "PocketCamera",
     "load_cartridge",
     "load_megaduck_cartridge",
     "parse_header",

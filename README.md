@@ -26,11 +26,12 @@ quicker and still below real time. To play, use the Rust version,
 reference), the Pocket (MGB), the Super Game Boy's handheld half (SGB, SGB2) and the Game Boy
 Color in two revisions (E, the reference, and C). Cartridge types ROM-only, MBC1 and its
 multicarts, MBC2, MBC3 with its clock, MBC30, MBC5 (with rumble), and from documents alone MMM01,
-HuC1 and HuC3; the five commonest of these are 98.9 % of the licensed dumps counted in
-[docs/cartridge.md](docs/cartridge.md). Sound, battery saves, a window with keyboard and
+HuC1, HuC3 and the Game Boy Camera; the five commonest of these are 98.9 % of the licensed
+dumps counted in [docs/cartridge.md](docs/cartridge.md). Sound, battery saves, a window with keyboard and
 gamepad. The Welback Mega Duck (1993), a Game Boy relative, as a provisional extra row.
 
-**Not here.** The rarer cartridge types (the Pocket Camera, MBC6, MBC7, TAMA5, M161), the HuC3's
+**Not here.** The rarer cartridge types (MBC6, MBC7, TAMA5, M161), a lens for the Game Boy
+Camera (it sees a fixed test picture unless a program supplies the light), the HuC3's
 tones and alarms, a second console on the link cable, the printer, an infrared port with anything
 on the other side, and the Game Boy Advance's Game Boy mode. No boot ROM, game or other Nintendo
 material is included.

@@ -44,7 +44,8 @@ class Cartridge(Protocol):
     def tick_to(self, t: int) -> None: ...      # RTC and other clocked parts catch up lazily
     def vin(self, t: int) -> int: ...           # audio in; 0 for every MBC here
     def save_ram(self) -> bytes | None: ...     # battery-backed RAM (+ RTC) to persist
-    # optional, by capability: rumble(), set_tilt(), camera_frame()
+    def set_phi(self, phi_t: int, t: int) -> None: ...  # PHI's length; since 2026-12-23, for the camera
+    # an input is an attribute the host sets: the MBC7's tilt_x and tilt_y, the camera's light
 ```
 
 `address` is the full 16-bit external-bus address; `t` the board's T-cycle
@@ -82,7 +83,7 @@ Sample, Demo, Program):
 | HuC1 | 9 | 0.3 | 99.2 | built 2026-12-23 |
 | MBC1M (multicart wiring, header says MBC1) | 8 | 0.3 | 99.4 | 3 |
 | HuC3 | 7 | 0.2 | 99.7 | built 2026-12-23 |
-| Pocket Camera | 3 | 0.1 | 99.8 | later |
+| Pocket Camera | 3 | 0.1 | 99.8 | built 2026-12-23 |
 | MBC7 (tilt) | 3 | 0.1 | 99.9 | built 2026-12-23 |
 | MMM01 (menu header in the last 32 KiB) | 2 | 0.1 | 99.9 | built; corrected 2026-12-23 |
 | TAMA5, MBC6 | 1 each | | 100.0 | built 2026-12-23 |
@@ -137,7 +138,7 @@ MAME also lists unlicensed boards we do not count (`rom_sachen1/2`,
 | MBC7 | below | none checked on the chip is known; docboy's 17 programs | documents only |
 | MBC6 | below | none checked on the chip is known | documents only |
 | TAMA5 | below | none is known | other people's readings only |
-| Camera (not built) | `pandocs/*.md`; GBCTR chapters are stubs (5–9 lines each) | none pinned | |
+| Camera | below | none checked on the cartridge is known; the game's own black level search | documents only, two constants fitted |
 
 GBCTR's MBC1 chapter (327 lines) is the authority for MBC1 corner cases
 (zero-adjustment of BANK1, banks $20/$40/$60 reachable only through $0000 in
@@ -273,6 +274,113 @@ which its authors call unfinished). This is the least certain board here.
 hours and minutes, which a real one goes on giving after a direct write to the clock, is not there;
 no buzzer; an alarm does nothing; no time passes while the console is off.
 
+## The Camera
+
+`cartridge/camera.py` (2026-12-23): the Game Boy Camera and Pocket Camera (type $FC), a MAC-GBD
+controller, 128 KiB of RAM and a Mitsubishi M64282FP image sensor. **Nothing here has been checked on
+a cartridge.** What it was written from:
+
+- DOC, with a page: Mitsubishi's data sheet of the sensor, ver. 1.1E of 1998-05-21, 18 pages (SHA-256
+  `11f906fc55ff8ecb55a75b5dbf007b3cd5d48a22ffef6cf240f69cf7a4c1e5e8`).
+- DOC, Pan Docs: the prose of its camera page. The page also holds program code; it was cut out by a
+  script before the page was read for this ([provenance.md](provenance.md)). Some tables and formulas
+  went with it, among them the ones for a capture's time and for where the picture lies in the RAM.
+- OBSERVED: what the game (*Game Boy Camera*, USA/Europe) writes to and reads from this cartridge.
+  That shows what the game expects of the hardware, not what the hardware does.
+
+| Camera | Evidence |
+| --- | --- |
+| $2000: ROM bank, 6 bits, 0 allowed; $4000: RAM bank, 4 bits, or with bit 4 the registers, again every $80 bytes | DOC (Pan Docs) |
+| $0A to $0000 opens the RAM for writing; reading it, and the registers, need nothing | DOC (Pan Docs) |
+| A000 reads back three bits, bit 0 as "working"; every other register reads 0 | DOC (Pan Docs) |
+| bit 0 starts a capture; written 0 it stops it and opens the RAM; written 1 again it goes on with the old settings; during it the RAM reads 0 and takes no writes | DOC (Pan Docs) |
+| A001-A005 are the sensor's registers 1, 2, 3, 7 and 0 | DOC (Pan Docs, p. 9) |
+| the six edge formulas, the ratios, the gains, Vref, the offset, the inversion | DOC (p. 10-14) |
+| edges, then gain, then level | DOC (Pan Docs) |
+| each pixel is written as it is read; the last eight rows are left out | DOC (Pan Docs) |
+| 4 x 4 places of three limits, by rows | DOC (Pan Docs) |
+| the picture lies at $A100 of bank 0 as 16 x 14 tiles; shade 0 is the bright one; the limits of a place rise | OBSERVED |
+
+**HYPOTHESIS**, the simplest reading where the documents are silent or disagree:
+
+| | What was chosen | What would settle it |
+| --- | --- | --- |
+| H1 | bits 1 and 2 of A000 are the 1-D filter's P0 and M0: 01 positive, 10 negative, 00 and 11 nothing but the dark level. OBSERVED: the game writes $03 | the four values on a cartridge |
+| H2 | a capture takes 90 clocks of setting up, the exposure and 16,384 of reading, and the controller adds no pause | timing A000 |
+| H3 | N does not change that time. Pan Docs says it does; by how much was in the part cut out, so this is **known to be incomplete** | the same, with N set |
+| H4 | VH alone chooses the edge formula. N makes the sensor ignore P and M (DOC p. 10), so bits 1 and 2 of A000; the settings the data sheet does not list (N without VH1; VH1 without N and P 02, M 05) follow the same rule | those settings on a cartridge |
+| H5 | without an edge mode the E register does nothing | the same |
+| H6 | the first eight rows go to $A000-$A0FF of bank 0. Pan Docs has the controller leave them out, but the game reads $A002, $A004, $A006 and $A008 after each capture of its black level search, has not written them, and moves Vref and the offset by them | the RAM of a cartridge after a capture |
+| H7 | the five rows the data sheet does not count (128 x 123 pixels, p. 3) are the first five and are black; the game's search needs rows 1-4 to be so | the same |
+| H8 | a pixel is full where it fills the output's 2 V at 14 dB; the amplified signal stops 2 V from the dark level, the output at 0 V and 5 V | a series of exposures |
+| H9 | Z finds nothing to correct: the dark level is always Vref and the offset | Z 00 against 10, lens covered |
+| H10 | at the picture's rim a missing neighbour is as bright as the pixel | the outer columns with an edge mode |
+| H11 | the controller reads the voltage as 8 bits, from 0 V up; a shade is the number of limits the reading is below, and equal is not below | a cartridge with even limits |
+| H12 | a stopped capture stands still, exposure and all, and loses the clock it was in; writing 1 during a capture changes only bits 1 and 2 as they read | stopping one during the exposure |
+| H13 | any value but $0A locks the RAM; the bank registers' upper bits do nothing; registers past A035 do nothing | writes on a cartridge |
+| H14 | at double speed PHI changes with the switch and runs on through its halt; a step gathers half the light, by the speed at the capture's start | a Color cartridge program |
+
+**FITTED:** one number, the voltage that reads as 256, is 3.15 V. After power-on the game looks for its
+black level (OBSERVED): it takes pictures at exposure $0010 with one limit in all 48 places, and halves
+its way through the offset until the dark rows cross that limit. It starts at Vref 2.5 V for a limit of
+$D5, and at 1.5 V for $7E, $7D and $6A. If each start is the nearest Vref to the answer, the full scale is
+over 3.02 V (or $6A would be nearer 1.0 V) and under 3.30 V (or $D5 would be nearer 3.0 V). Any value
+from about 1.8 to 4.2 V lets the search end. That the game's start is near the answer is itself a HYPOTHESIS.
+
+**STAND-INS:** how much light a unit of `light` is (255 just fills the output at the lowest gain in $0800
+steps, Pan Docs' value for a room with good light by day); the scene does not move during a capture; no
+noise, no infrared, no charge gathered while reading; the RAM takes writes whatever PHI is.
+
+### The arithmetic
+
+All of it is in whole numbers, nanovolts, so that a transcription can match it exactly; each division
+rounds down, towards minus infinity. For a pixel with light *L* (0-255) after *S* steps:
+
+1. *p* = min(*L* x 4*S* x 191 nV, 2 V / 5.012). At double speed 2*S* takes the place of 4*S*: a step is 16
+   clocks of PHI, and those are half as long. 191 nV is 2 V / (255 x $0800 x 4 x 5.012).
+2. The edge *d* (p. 10) is 2*p* less the left and right neighbours, or less the upper and lower ones, or
+   the sum of both, which is the data sheet's 4*p* less all four. With the ratio *a* (50 to 500 %, in
+   quarters), extraction gives *d a* and enhancement *p* + *d a*.
+3. Times the gain, 10^(dB/20), kept in thousandths: 14 dB is 5.012. (Pan Docs gives 5.01, 10.00, 19.95 and 39.81
+   for the game's four.) Held within 2 V either way (p. 3: 2.0 Vp-p).
+4. Times +1 or -1: P or M (H1), turned round by I. The data sheet's table has a negative picture with both
+   M and I set (p. 15), which this makes positive again; its text (p. 8) names them as two separate ways.
+5. Plus Vref (0.5 V a step) and the offset (32 mV a step, either way), held within 0 and 5 V.
+6. Times 256 / 3.15 V, at most 255, and compared with the three limits at (*x* mod 4, *y* mod 4).
+
+### The clocks
+
+The sensor's clock is PHI / 2 (Pan Docs), so two M-cycles. From the data sheet's waveforms:
+
+| Part | Clocks | From |
+| --- | ---: | --- |
+| reset | 1 | p. 16 |
+| eight registers of 3 address and 8 data bits | 88 | p. 8, 9 and 16 |
+| START | 1 | p. 17 |
+| exposure | 8 a step | p. 12: 16 us, and p. 3: 500 kHz; Pan Docs: 16 PHI clocks |
+| reading | 16,384 | p. 17: one clock for each of (0,0) to (127,127) |
+
+So 32,948 + 16*S* M-cycles: 31 ms for the reading and the setting up, and up to a second for the light.
+
+### The light
+
+`light` on the cartridge is 16,384 numbers from 0 to 255 (any bytes or list), 128 to a row, the top left
+first. The first eight rows and the last eight are not in the picture. A host may set it at any time; the next
+capture uses it. Without one there is a test picture of this repository's own, always the same. No
+frontend here sets it yet.
+
+### Run on the games
+
+*Game Boy Camera* (USA, Europe) on `dmg-b` from the skip-boot state, 1,900 frames on PyPy with the built-in
+light and four presses of A after START (2026-12-23, OBSERVED): the title, the menu, SHOOT, the viewfinder
+with the picture the right way up and light where the light is, a photograph taken and saved ("30 left"
+becomes "29 left"). It made 200 captures: 94 for its black level, which end near the limits they look for, and 106 for the
+viewfinder, whose exposure it moves by itself until it stands about $029F. Every write to A000 was $03.
+*Pocket Camera* (Japan) and *Game Boy Camera Gold* (USA) do the same in 1,700 frames.
+
+This shows that the choices above fit together and fit the game. It cannot show that a cartridge makes
+them.
+
 ## Save data
 
 Battery RAM (`+BATTERY` types; MBC2's internal RAM) and the MBC3 RTC are
@@ -288,6 +396,8 @@ gives an order, so another program's file may have the bytes of each word the ot
 An MBC6 saves its RAM alone until something is in its flash; then the tag `MBC6`, 1, 0, 0, 0, a byte
 for sector 0's protection, the 256 hidden bytes and the 1 MiB of flash follow. This repository's own
 layout.
+
+A camera saves its 128 KiB of RAM alone.
 
 A TAMA5 saves its 32 bytes of RAM, then 65: the tag `TAMA5`, 1, 0, 0; a byte with the clock's two
 switches; its 52 nybbles, a byte each; and the T-cycles into the running second (four bytes, low

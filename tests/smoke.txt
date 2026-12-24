@@ -9,6 +9,7 @@ pytest tests/test_pictures.py::test_mealybug_dmg_blob
 pytest tests/test_blargg.py::test_cpu_instrs_individual[02-interrupts]
 pytest tests/test_blargg.py::test_timing_serial
 pytest tests/test_blargg.py::test_oam_bug
+pytest tests/test_camera.py
 pytest tests/test_huc.py
 pytest tests/test_mbc6.py
 pytest tests/test_mbc7.py

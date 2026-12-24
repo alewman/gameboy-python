@@ -74,7 +74,11 @@ ran them (real boot ROM, 3,600 frames, nothing pressed), and looked at by eye:
 | HuC1 (type $FF) | 11 | 9 | 11 | 6 same, 5 near |
 | HuC3 (type $FE) | 12 | 7 | 12 | 3 same, 9 near |
 | MMM01 with Mani's menu (type $11) | 4 | 4 | 4 | 4 same |
-| MBC7, camera, TAMA5, MBC6 | 8 | 8 | 0, still refused | |
+| MBC7, camera, TAMA5, MBC6 | 8 | 8 | not run as the sweep runs; built later that day | |
+
+The last line's chips are in the board now ([cartridge.md](cartridge.md)); the counts above are from before them.
+The three camera dumps were run by themselves with scripted keys: title, menu, viewfinder, and a
+photograph taken and saved in each (OBSERVED, by eye, compared with nothing).
 
 What the chips do, from which documents, and what is only a stand-in: [cartridge.md](cartridge.md).
 
@@ -121,7 +125,7 @@ board at `fea49a4`.
 | Group | Runs | Dumps | Signature (what the runs showed; OBSERVED where SameBoy is compared) | Examples | Rerun | Next experiment |
 | --- | ---: | ---: | --- | --- | --- | --- |
 | mapper-MBC7 | 3 | 3 | type $22 | Kirby Tilt 'n' Tumble, Korokoro Kirby, Command Master | not rerun | `MBC7.md`; needs a tilt input |
-| mapper-camera | 3 | 3 | type $FC | Game Boy Camera, Pocket Camera | not rerun | `Gameboy_Camera.md`; needs a picture source |
+| mapper-camera | 3 | 3 | type $FC | Game Boy Camera, Pocket Camera | built 2026-12-23, see above | a sweep run |
 | mapper-TAMA5 | 1 | 1 | type $FD | Game de Hakken!! Tamagotchi | not rerun | |
 | mapper-MBC6 | 1 | 1 | type $20 | Net de Get | not rerun | `MBC6.md` |
 | bad-header | 2 | 2 | the header checksum is wrong (and in the test cartridge the logo too); the boot ROM never ends | Shantae (GBA Enhanced) (Switch), CGB Test Cartridge [b] | not rerun | none: SameBoy stops there too |
@@ -194,7 +198,7 @@ commonest colour at each of the five checkpoints, of 23,040).
 - Kirby - Tilt 'n' Tumble (USA): Color
 - Korokoro Kirby (Japan): Color
 
-### Camera (3 runs, 3 dumps)
+### Camera (3 runs, 3 dumps; the chip was built on 2026-12-23, after these runs)
 
 - Game Boy Camera (USA, Europe) (SGB Enhanced): Game Boy
 - Game Boy Camera Gold (USA) (SGB Enhanced): Game Boy

@@ -15,6 +15,25 @@ apart from them.
 - **Run, not copied:** docboy's test suite (MIT, `e417e4e7`), its nine HuC3 programs, built in a
   scratch folder; SameBoy as a closed box, for pictures. No emulator's source was opened.
 
+## The Game Boy Camera (2026-12-23)
+
+`cartridge/camera.py`, its tests and docs/cartridge.md "The Camera" were written from scratch from two
+sources, for facts only: Mitsubishi's data sheet of the M64282FP (ver. 1.1E, 1998-05-21; not committed),
+and the prose of Pan Docs' camera page (CC0; compiled by Antonio Niño Díaz). That page holds sample code
+that its text says was taken from GiiBiiAdvance, a GPL emulator. All code blocks and code-like lines
+were therefore filtered out by a script before the writer received the page; what was left had three
+names from the code in its sentences and no code. The writer replaced an earlier version whose author had
+seen the page whole, and did not open that version, its history or its reviews, the page itself, any of
+its copies, or any emulator's camera source, and made no search for any. Nor were the Rust tiers opened.
+
+The writer is a language model (Claude Opus 5.6). What it was trained on is not known in detail and may
+include that page and such emulators, so "not opened" is a statement about this work, not about its
+training. Each rule is therefore derived in cartridge.md from the two sources or from what the game was
+seen to do; where neither gave an answer (how N changes a capture's time) the gap was left and named,
+and not filled from memory.
+
+The game itself was run as a closed box, for the registers it writes and the RAM it reads.
+
 ## Author respect (2026-11-26)
 
 This is respect, not law. furrtek objects to AI use of his work, and the family sets his work

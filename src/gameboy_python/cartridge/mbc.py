@@ -39,6 +39,10 @@ class Cartridge:
     def tick_to(self, t: int) -> None:
         """Clocked parts (the MBC3 RTC) catch up lazily; none here."""
 
+    def set_phi(self, phi_t: int, t: int) -> None:
+        """The connector's clock, PHI, now has ``phi_t`` T-cycles of real time in a cycle: 4, or 2
+        at double speed. Only the camera counts it."""
+
     def vin(self, t: int) -> int:
         """The audio-in pin: no licensed board here drives it."""
         return 0

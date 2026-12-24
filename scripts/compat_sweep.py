@@ -35,7 +35,7 @@ be run rarely and never twice for the same answer:
 Statuses: ``same`` (equal at every checkpoint), ``near`` (equal to one of SameBoy's pictures
 within 30 frames of the checkpoint: an animation phase), ``differs`` (N pixels at best, at the
 worst checkpoint), ``error`` (the board raised), ``unsupported`` (a board not built yet:
-camera/MBC6/MBC7/TAMA5/...).
+MBC6/MBC7/TAMA5/...).
 """
 
 from __future__ import annotations

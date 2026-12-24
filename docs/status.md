@@ -5,6 +5,24 @@ Every gate (rung) of this board: the command, its count, and the commit and date
 (methodology, "Documents"). The history behind each number is in [validation.md](validation.md);
 what the board is and how to run it is in the [README](../README.md).
 
+## The Game Boy Camera (2026-12-23, on `6565960`)
+
+Built: the camera's cartridge (`cartridge/camera.py`), written from the sensor's data sheet and the prose
+of Pan Docs alone ([provenance.md](provenance.md)), and `set_phi` on the connector, which the board calls when
+the speed switches. **Nothing in it was checked on a cartridge**, and no test program checked on one is
+known. [cartridge.md](cartridge.md) "The Camera" has 14 HYPOTHESIS rules, one FITTED number, and one thing known to be
+missing: how the N bit changes a capture's time.
+
+| Check | Command | Count |
+| --- | --- | --- |
+| Unit tests | `python -m pytest -q tests/test_camera.py` | 141 passed on CPython 3.14 and on PyPy 3.11 |
+| Seeded faults in the new rules | scratch script | 89 of 90 caught by `tests/test_camera.py`; the last (a reading held at 256, not 255) changes nothing, as no limit is over 255. Three were missed at first and got a test each |
+| Every test | `python -m pytest -q`, PyPy 3.11, run in parts by file | 1,476 of 1,476 passed (1,335 before, and the 141 of `tests/test_camera.py`) |
+| The three dumps, with keys | scratch script | menu, viewfinder, a photograph taken and saved in each; cartridge.md |
+
+**Owed by the Rust tiers:** the chip, `set_phi`, and the camera in their state files. **Owed here:** a way for the
+frontend to supply light, and a compatibility sweep of the three dumps.
+
 ## HuC1, HuC3 and Mani's menus (2026-12-23, at `228975f`)
 
 Built: the HuC1 and the HuC3 (`cartridge/huc.py`), Mani's 4 in 1 menus as MMM01s, the MMM01's masks
