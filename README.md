@@ -101,8 +101,8 @@ Counts: the suites are held by `python -m pytest`, 1,211 tests, last run in full
 on 2026-12-09 (PyPy 3.11; one line of a fetch script has changed since); the Gambatte, Mealybug
 and Shootout counts were measured at `adb82c5` on 2026-12-02. The last game comparison is the
 library sweep of 2026-12-22, run on the family's fast Rust fork of this board (not public): of
-3,578 runs, one for each licensed dump on each machine it is for, 3,555 come up with nothing
-pressed and 8 need a cartridge chip that is not built; against SameBoy 2,567 are the same, 903
+3,578 runs, one for each licensed dump on each machine it is for, 3,563 come up with nothing
+pressed (35 of them run again on this board once their chips were built); against SameBoy 2,570 are the same, 906
 near, and 45 still differ once both start with equal RAM
 ([docs/compatibility.md](docs/compatibility.md)). The last comparison run on this Python board
 itself was in November 2026 ([docs/status.md](docs/status.md)).
