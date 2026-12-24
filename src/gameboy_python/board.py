@@ -987,8 +987,9 @@ class GameBoy:
 
         The destination counts in 16 bits: past $9FFF it goes on at $8000, past $FFFF the
         transfer ends with blocks left (TEST ROM: Gambatte dma_dst_wrap_1 and _2, $DFF0 and
-        $FFF0; Pan Docs: "if the destination address overflows, the transfer stops"). $FF55 then
-        reads what was left with bit 7 set (OBSERVED: SameBoy)."""
+        $FFF0; Pan Docs: "if the destination address overflows, the transfer stops"). That $9FF0
+        does as $DFF0 is inferred from the counter; no test ROM here has it (OBSERVED: SameBoy).
+        $FF55 after a stop reads what was left with bit 7 set (OBSERVED: SameBoy)."""
         dma_dots = 4 if self.double_speed else 2  # units a byte takes: 4 make an M-cycle
         self.hdma_due = False
         self._hdma_wait(HDMA_START_DS if self.double_speed else HDMA_START)

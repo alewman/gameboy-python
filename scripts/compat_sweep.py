@@ -235,8 +235,8 @@ def run(args: tuple[Path, tuple[int, ...], str]) -> dict:
         return {**out, "status": "error", "detail": repr(e)[:120]}
     try:
         gb = GameBoy(cart, MACHINES[machine], boot_rom=boot)
-        # SameBoy counts 70,224-cycle frames from power-on, LCD off or not; the board's
-        # run_frames counts VBlanks, so line the two up by time instead
+        # SameBoy counts 70,224-cycle frames from power-on, LCD off or not; a run_frames frame
+        # ends early at a VBlank after the LCD was off, so line the two up by time instead
         mine = []
         blank = gb.ppu._blank()
         flashes = 0

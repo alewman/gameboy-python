@@ -98,7 +98,8 @@ SEAM = (0x9FE0, 0x9FF0, 0x8000, 0x8010, 0x8020)
 
 @pytest.mark.parametrize("destination", [0x9FE0, 0xDFE0, 0x7FE0, 0x1FE0])
 def test_a_destination_past_9fff_goes_on_at_8000(destination):
-    """Gambatte's dma_dst_wrap_1 on the Color it was captured on ($DFF0)."""
+    """Gambatte's dma_dst_wrap_1 on the Color it was captured on ($DFF0). The other destinations
+    are inferred from the 16-bit counter: no hardware verdict here has them."""
     gb = after(OFF + to_vram(destination, 3) + keep(0x55, 0x80))
     assert blocks(gb, *SEAM) == [1, 2, 3, 4, 0]
     assert gb.hram[0] == 0xFF

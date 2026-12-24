@@ -12,7 +12,8 @@ Use::
 
     gb = GameBoy(cartridge, MACHINES["sgb"], boot_rom=...)
     sgb = SuperGameBoy(gb)        # takes the joypad and PPU taps; nothing else changes
-    gb.run_frames(600)
+    while gb.ppu.frames < 600:    # to the 600th picture
+        gb.run_frames(1)          # to the next VBlank, or a frame of time with the LCD off
     words = sgb.render()          # 256 x 224 SNES colours (BGR555), rows top to bottom
 
 Only a Game Boy with an attached ``SuperGameBoy`` runs any of this: the DMG and CGB rows, and an
