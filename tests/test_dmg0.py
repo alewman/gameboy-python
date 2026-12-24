@@ -16,7 +16,10 @@ from gameboy_python.machines import MACHINES
 from gameboy_python.testrom import run_mooneye
 from tests.mooneye_meta import ROMS
 
-pytestmark = pytest.mark.slow
+pytestmark = [
+    pytest.mark.slow,
+    pytest.mark.skipif(ROMS is None, reason="run scripts/fetch_references.py"),
+]
 
 BOOT, LABEL = find_boot_rom("DMG0")
 needs_boot = pytest.mark.skipif(
