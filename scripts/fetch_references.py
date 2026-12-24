@@ -12,7 +12,8 @@ Nothing fetched here is committed (see .gitignore). Two pin files drive it:
   Zip archives are unpacked next to themselves (the c-sp bundle into
   ``tests/test_roms/gbtr/``), and the RGBDS tarball into its directory.
 - ``scripts/pinned_repos.json``: one entry per git repository, cloned shallow at
-  the pinned revision (sparse where the entry lists paths).
+  the pinned revision (sparse where the entry lists paths; a path after ``!`` is left out, and
+  finding it in a tree fetched earlier is an error).
 
 Building SameBoy from these trees is described in docs/validation.md; this script only
 fetches.
@@ -127,6 +128,10 @@ def fetch_repos(verify_only: bool) -> int:
             if head != entry["rev"]:
                 print(f"ERROR: {entry['path']} is at {head}, pinned {entry['rev']}")
                 problems += 1
+            for pattern in entry["sparse"]:
+                if pattern.startswith("!/") and (path / pattern[2:]).exists():
+                    print(f"ERROR: {entry['path']}{pattern[1:]} must not be here; move it away")
+                    problems += 1
             continue
         if verify_only:
             print(f"missing: {entry['path']}")

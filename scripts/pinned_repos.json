@@ -170,9 +170,12 @@
   "url": "https://github.com/gbdev/pandocs",
   "rev": "0191af06ac49661587dcde3d57a241a626b8df75",
   "date": "2026-10-03T00:54:21+02:00",
-  "sparse": [],
-  "license": "CC0-1.0",
-  "note": "Pan Docs source (src/*.md); the primary programming reference"
+  "sparse": [
+   "/*",
+   "!/src/Gameboy_Camera.md"
+  ],
+  "license": "CC0-1.0, but for the page left out",
+  "note": "Pan Docs source (src/*.md); the primary programming reference. src/Gameboy_Camera.md is left out: it ends in a listing from a GPL-2.0 emulator, and this MIT repository fetches no GPL emulator source"
  },
  {
   "path": "reference/src/rtc3test",
